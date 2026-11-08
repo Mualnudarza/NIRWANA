@@ -1,0 +1,156 @@
+---
+title: Catatan Keputusan Arsitektur (ADR) — MUALNURDARZA
+version: 1.0.0
+date: 2026-11-01
+status: verified
+type: canonical-registry
+owner: ORKESTRATOR
+tags:
+  - architecture-decisions
+  - adr
+  - governance
+  - change-control
+---
+
+# CATATAN KEPUTUSAN ARSITEKTUR (ADR)
+
+Dokumen ini merekam keputusan penting arsitektur sistem, konteks perumusan, alternatif yang dipertimbangkan, serta dampak operasional dan keamanannya bagi vault `MUALNURDARZA`.
+
+---
+
+## Indeks Keputusan Arsitektur
+
+| Nomor ADR | Judul Keputusan | Status | Tanggal Pengesahan | Komponen Terkait |
+|---|---|---|---|---|
+| `ADR-001` | Adopsi Arsitektur Sistem V2 dan Pembentukan Direktori ARCHITECTURE/ | `Accepted` | 2026-11-01 | Inti Sistem, CLAUDE.md, Workflows |
+| `ADR-002` | Pemisahan Tanggung Jawab WORKFLOWS & ARCHITECTURE serta Standardisasi RAG SECOND-BRAIN/WIKI | `Accepted` | 2026-11-01 | WORKFLOWS, WIKI, RAG, Skrip Sinkronisasi |
+| `ADR-003` | Isolasi Repositori Lingkungan AI NIRWANA dan Pengecualian Artefak Deliverables/Biner | `Accepted` | 2026-11-08 | .gitignore, Git Remote, DELIVERABLES, TEMPLATES, SCRIPTS |
+
+---
+
+## ADR-002: Pemisahan Tanggung Jawab WORKFLOWS & ARCHITECTURE serta Standardisasi RAG SECOND-BRAIN/WIKI
+
+- **Status**: `Accepted`
+- **Tanggal**: 2026-11-01
+- **Pemilik Keputusan**: ORKESTRATOR & KURATOR
+- **Komponen Terdampak**: `WORKFLOWS/`, `SECOND-BRAIN/WIKI/`, `TEMPLATES/`, `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py`, `CLAUDE.md`
+
+### 1. Konteks Masalah
+1. Terdapat ketidakjelasan batas tanggung jawab antara folder `ARCHITECTURE/` (blueprint sistem kanonikal) dan folder `WORKFLOWS/` (aturan tata kelola operasional).
+2. Direktori `SECOND-BRAIN/WIKI/` tercemar oleh 15 berkas stub otomatis dan 5 berkas dokumentasi sistem yang redundan dengan dokumen di `ARCHITECTURE/`.
+3. Catatan rintisan di `WIKI/` tidak memiliki struktur semantik terstandar yang siap diindeks oleh sistem RAG (*Retrieval-Augmented Generation*).
+
+### 2. Keputusan yang Diambil (Hasil Wawancara GRILL-ME)
+1. **Mempertahankan Pemisahan Direktori WORKFLOWS/**:
+   - `ARCHITECTURE/` berfungsi murni sebagai cetak biru sistem, spesifikasi arsitektur, inventaris runtime, dan registri wewenang (What/Structure).
+   - `WORKFLOWS/` berfungsi sebagai repositori Standard Operating Procedure (SOP) dan pedoman operasional baku bagi 10 agen dan pengguna (How/Process).
+   - Dokumen metodologi operasional sistem (`KERANGKA-JELAS.md` dan `KERANGKA-SPESIFIKASI-AI-CODING.md`) dipindahkan dari `SECOND-BRAIN/WIKI/` ke `WORKFLOWS/`.
+2. **Pembersihan Total SECOND-BRAIN/WIKI/**:
+   - Seluruh catatan usang, stub kosong, dan duplikasi sistem di `SECOND-BRAIN/WIKI/` dikosongkan total 100% sehingga direktori bersih (hanya menyisakan `.gitkeep`).
+   - Riwayat catatan lama tetap aman dan dapat ditelusuri melalui komit Git.
+3. **Penegakan Format RAG Semantik Baku**:
+   - Menerbitkan `TEMPLATES/TEMPLATE-CATATAN-WIKI-RAG.md` sebagai acuan pembuatan catatan baru.
+   - Mewajibkan metadata YAML frontmatter lengkap (`id`, `title`, `type`, `tags`, `aliases`, `created`, `updated`, `status`, `summary`).
+   - Mewajibkan pemisahan heading hierarkis semantik (`## 1. Definisi Operasional`, `## 2. Konteks Penggunaan & Relevansi`, `## 3. Catatan Terkait / Rujukan Silang`).
+4. **Penyelarasan Skrip Pemeliharaan Harian**:
+   - Membatasi cakupan auto-stub `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` agar tidak menjadikan penyebutan konsep pada `DELIVERABLES/` sebagai pemicu stub liar di `WIKI/`.
+   - Mengintegrasikan template RAG baku ke dalam pembuat stub otomatis.
+
+### 3. Alternatif yang Dipertimbangkan
+- *Menggabungkan WORKFLOWS ke ARCHITECTURE/SOP/*: Ditolak untuk mempertahankan kedalaman hierarki direktori root yang seimbang dan keterbacaan instruksi operasional harian.
+- *Mempertahankan catatan lama di WIKI/*: Ditolak oleh pengguna demi memastikan WIKI bersih murni sebelum diisi kembali oleh catatan baru berstandar RAG.
+
+### 4. Konsekuensi dan Dampak
+- **Positif**: `SECOND-BRAIN/WIKI/` menjadi bersih total dan siap menampung catatan berstruktur RAG. Zero broken wikilinks tercapai secara deterministik.
+- **Negatif / Mitigasi**: Catatan riset masa lalu perlu dipanggil kembali dari riwayat Git jika hendak diaktifkan ulang sebagai catatan berstandar RAG.
+
+---
+
+## ADR-001: Adopsi Arsitektur Sistem V2 dan Pembentukan Direktori ARCHITECTURE/
+
+- **Status**: `Accepted`
+- **Tanggal**: 2026-11-01
+- **Pemilik Keputusan**: ORKESTRATOR
+- **Komponen Terdampak**: `CLAUDE.md`, `ARCHITECTURE/`, `WORKFLOWS/`, `SCRIPTS/`, `SECOND-BRAIN/`
+
+### 1. Konteks Masalah
+Pada iterasi awal arsitektur MUALNURDARZA, terjadi beberapa kelemahan struktural:
+1. Dokumen arsitektur utama tersimpan di dalam folder `DELIVERABLES/`, mencampurkan dokumen hasil kerja proyek dengan spesifikasi arsitektur kanonikal vault.
+2. Tidak adanya pemisahan tegas antara arsitektur logis (*logical planes*) dengan arsitektur penerapan (*deployment/runtime*).
+3. ORKESTRATOR merangkap sebagai pelaksana intake sekaligus penilai akhir (*quality gate*) tanpa ulasan independen.
+4. Terjadi diskrepansi antara jumlah skill yang terpasang di disk lokal dengan yang terdaftar pada prompt runtime global.
+5. Skrip otomasi pemeliharaan memiliki hardcoded path sesi VM lama yang rentan gagal jika dieksekusi di sesi berbeda.
+
+### 2. Keputusan yang Diambil
+1. Mengadopsi model **Lima Logical Planes** (Interaction, Agent Control, Capability, Execution, Persistence) sesuai cetak biru MUALNURDARZA V2.
+2. Membentuk direktori khusus **`ARCHITECTURE/`** di tingkat teratas vault sebagai rumah kanonikal dokumen arsitektur dan berkas registri modular:
+   - `ARSITEKTUR-SISTEM.md` (Spesifikasi arsitektur target)
+   - `RUNTIME-INVENTORY.md` (Inventaris lingkungan eksekusi aktual)
+   - `AGENT-CATALOG.md` (Spesifikasi peran 10 agen spesialis)
+   - `SKILL-REGISTRY.md` (Rekonsiliasi 48 skill global dan 44 skill lokal)
+   - `MCP-REGISTRY.md` (Katalog 9 server MCP dan matriks izin operasi)
+   - `SECURITY-GOVERNANCE.md` (Zona kepercayaan Z0-Z4 dan klasifikasi data)
+   - `VAULT-GOVERNANCE.md` (Tata kelola folder, penamaan, dan Obsidian rules)
+   - `AUTOMATION-REGISTRY.md` (Katalog tugas terjadwal dan guardrails)
+   - `ARCHITECTURE-DECISIONS.md` (Dokumen ini)
+3. Memperbaiki skrip pemeliharaan harian `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` dengan deteksi jalur mount dinamis.
+4. Menyelaraskan pedoman inti `CLAUDE.md` untuk merujuk pada direktori `ARCHITECTURE/`.
+
+### 3. Alternatif yang Dipertimbangkan
+- *Mempertahankan dokumen arsitektur di DELIVERABLES/*: Ditolak karena melanggar prinsip pemisahan antara artefak terbitan proyek dengan tata kelola inti vault.
+- *Menggabungkan seluruh spesifikasi ke dalam satu berkas raksasa CLAUDE.md*: Ditolak karena membebani context window sistem dan melanggar prinsip modularitas least-privilege.
+
+### 4. Konsekuensi dan Dampak
+- **Positif**: Seluruh komponen, agen, skill, dan MCP memiliki batas wewenang yang eksplisit dan berbasis bukti (*evidence-based*). Tata kelola dokumen menjadi rapi dan mudah diaudit.
+- **Negatif / Risiko**: Memerlukan pemeliharaan teratur pada berkas registri setiap kali ada penambahan skill atau server MCP baru.
+
+### 5. Validasi
+- Seluruh berkas registry modular telah dibuat di `ARCHITECTURE/` dan diverifikasi integritas sintaks serta kepatuhan *zero-emoji*.
+- Pengujian eksekusi skrip pemeliharaan mandiri mengonfirmasi direktori `ARCHITECTURE/` terlindungi dari karantina liar.
+
+---
+
+## ADR-003: Isolasi Repositori Lingkungan AI NIRWANA dan Pengecualian Artefak Deliverables/Biner
+
+- **Status**: `Accepted`
+- **Tanggal**: 2026-11-08
+- **Pemilik Keputusan**: ORKESTRATOR & PEREKAYASA
+- **Komponen Terdampak**: `.gitignore`, Git Remote `origin`, `DELIVERABLES/`, `RESOURCE/`, `TEMPLATES/`, `SCRIPTS/`
+
+### 1. Konteks Masalah
+1. Pengguna memerlukan cadangan (*backup*) lingkungan kerja sistem AI (definisi 10 Agen, 44 Skill, SOP Workflows, blueprint Architecture, Second Brain, template kode, dan skrip utilitas) ke repositori GitHub `https://github.com/Mualnudarza/NIRWANA.git`.
+2. Repositori kerja lokal sebelumnya memuat artefak proyek di folder `DELIVERABLES/` (termasuk puluhan berkas PDF tesis) dan folder `RESOURCE/` serta `TEMPLATES/DOKUMEN-TRAINING/` yang berukuran besar (>1 GB) dalam format dokumen biner (.docx, .pdf, .xlsx).
+3. Mendorong seluruh direktori vault secara membabi-buta ke GitHub akan membebani bandwidth, melanggar batas ukuran wajar repositori, serta mencampurkan lingkungan AI (*Environment*) dengan berkas hasil kerja klien/pribadi (*Deliverables*).
+4. Terdapat 16 berkas skrip Python pengujian sementara di root direktori yang mengotori struktur repositori.
+
+### 2. Keputusan yang Diambil (Hasil Wawancara GRILL-ME)
+1. **Penetapan Repositori NIRWANA sebagai Origin Utama**:
+   - URL `https://github.com/Mualnudarza/NIRWANA.git` dijadikan remote `origin` utama.
+   - Cabang default diselaraskan menjadi `main` (`git branch -M main`).
+2. **Isolasi Mutlak DELIVERABLES/**:
+   - Seluruh riwayat pelacakan berkas di `DELIVERABLES/` dilepas dari indeks Git (`git rm -r --cached DELIVERABLES/`) tanpa menghapus berkas fisik lokal.
+   - Folder `DELIVERABLES/` dimasukkan ke dalam `.gitignore` secara permanen sehingga seluruh hasil kerja proyek tetap aman di mesin lokal dan tidak bocor ke repositori remote.
+3. **Penyaringan Berkas Biner (Markdown-Only Policy for Docs)**:
+   - Folder biner `RESOURCE/` (657 MB), `TEMPLATES/DOKUMEN-TRAINING/` (399 MB), `TEMPLATES/DOKUMEN-DWP/`, dan `TEMPLATES/DOKUMEN-FORMAL/` dikecualikan total dari Git.
+   - Format biner `*.docx`, `*.xlsx`, `*.pptx`, dan `*.pdf` diabaikan secara global via `.gitignore`.
+   - Repositori NIRWANA murni melacak template berbasis teks/Markdown (seperti `AI-CODING-SPECS/`, `MOM/`, slide HTML, dan template Markdown individual).
+4. **Penyertaan SECOND-BRAIN/**:
+   - Direktori `SECOND-BRAIN/` (`WIKI/`, `LOGS/`, `INBOX/`) tetap disertakan dalam Git sebagai basis pengetahuan berjejaring dan memori kerja AI.
+5. **Restrukturisasi Skrip Root ke SCRIPTS/BPMN-TOOLS/**:
+   - Sebanyak 16 berkas skrip Python pengujian/generator di root dipindahkan ke direktori `SCRIPTS/BPMN-TOOLS/`.
+   - Aturan `/*.py` ditambahkan ke `.gitignore` untuk mencegah skrip sementara mencemari root repositori di masa mendatang.
+
+### 3. Alternatif yang Dipertimbangkan
+- *Membuat repositori Git terpisah di folder baru*: Ditolak karena menambah overhead sinkronisasi manual antar-folder lokal.
+- *Membuat cabang orphan tanpa riwayat*: Ditolak karena pengguna menyetujui pembersihan tracking cache langsung pada cabang utama.
+- *Menyertakan seluruh materi biner di RESOURCE/*: Ditolak karena ukuran repositori akan membengkak >1 GB dan melanggar prinsip repositori lingkungan yang ramping.
+
+### 4. Konsekuensi dan Dampak
+- **Positif**: Repositori GitHub NIRWANA berukuran sangat ramping (~16 MB), bersih dari artefak biner dan deliverable, cepat di-clone, serta berfungsi murni sebagai cadangan lingkungan sistem AI.
+- **Negatif / Mitigasi**: Pengguna harus mengelola cadangan berkas deliverable dan materi biner (RESOURCE) secara terpisah di luar repositori Git NIRWANA.
+
+---
+
+## Rujukan Dokumen Terkait
+- Arsitektur Sistem V2: [[ARSITEKTUR-SISTEM]]
+- Pedoman Operasional Sistem: [[CLAUDE.md]]

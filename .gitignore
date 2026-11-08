@@ -1,0 +1,42 @@
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+*.tmp
+__pycache__/
+*.pyc
+
+# Obsidian local workspace state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Local tool caches & virtual environments
+TOOLS/SKILL-SPECTOR/.venv/
+TOOLS/SKILL-SPECTOR/.uv-cache/
+
+# Local session settings
+.claude/settings.local.json
+
+# ==============================================================================
+# NIRWANA ENVIRONMENT ISOLATION RULES (ADR-003)
+# ==============================================================================
+
+# Deliverables & Staging (Semua artefak resmi, laporan, dan hasil kerja proyek)
+DELIVERABLES/
+
+# External Resources & Raw Data (>650 MB materi biner eksternal)
+RESOURCE/
+
+# Template Dokumen Biner Non-Markdown (Hanya template Markdown yang dilacak)
+TEMPLATES/DOKUMEN-DWP/
+TEMPLATES/DOKUMEN-FORMAL/
+TEMPLATES/DOKUMEN-TRAINING/
+
+# Format Dokumen Biner Global
+*.docx
+*.xlsx
+*.pptx
+*.pdf
+
+# Pola Skrip Python Sementara Lepas di Root Direktori
+/*.py

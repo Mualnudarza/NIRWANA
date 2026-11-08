@@ -1,0 +1,3 @@
+[submodule "TOOLS/SKILL-SPECTOR"]
+	path = TOOLS/SKILL-SPECTOR
+	url = https://github.com/NVIDIA/SkillSpector.git
