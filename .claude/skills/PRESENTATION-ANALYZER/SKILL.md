@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "PRESENTATION-ANALYZER"
 description: Membedah berkas presentasi (PowerPoint .pptx atau dokumen slide .pdf) menjadi buku naskah telaah mendalam format Markdown yang mengalir, komprehensif, bebas transkrip mentah, dilengkapi studi kasus industri nyata, kerangka kerja manajerial atau formula kuantitatif kontekstual (anti-rumus pseudo), diagram alur, simulasi tanya-jawab kritis (Q&A defense), dan tautan neuron Obsidian wikilinks.
 ---

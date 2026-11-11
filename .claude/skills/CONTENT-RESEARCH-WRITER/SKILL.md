@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "CONTENT-RESEARCH-WRITER"
 description: "Assists in researching and drafting structured, high-quality written content, reports, and articles with citations."
 ---

@@ -1,6 +1,6 @@
 ---
 name: GRILL-ME
-description: Wawancara terstruktur tanpa henti untuk membedah, menguji, dan menajamkan ide, keputusan teknis, atau rancangan sistem berbasis pohon keputusan (Design Tree), putaran babak (Frontier), dan widget interaktif AskUserQuestion.
+description: Wawancara terstruktur tanpa henti untuk membedah dan menajamkan ide, keputusan teknis, atau rancangan sistem via Design Tree, Frontier, dan AskUserQuestion.
 ---
 
 # PROSEDUR OPERASIONAL SKILL: GRILL-ME

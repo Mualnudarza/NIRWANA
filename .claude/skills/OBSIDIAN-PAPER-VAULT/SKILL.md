@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "OBSIDIAN-PAPER-VAULT"
 description: Use when turning a folder of research PDFs into Obsidian notes, even if Obsidian is not named. Writes one templated literature note per paper and extracts cross-linked atomic concept notes, never overwriting existing ones. A .bib or Zotero library is /lit-sync.
 metadata:

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "SKILL-CREATOR"
 description: Panduan kanonikal pembuatan, pembaruan, dan audit mutu modul skill AI di MUALNURDARZA. Gunakan saat merancang skill baru, memutakhirkan skill eksis, atau mengimpor skill eksternal ke .claude/skills/.
 ---
@@ -19,7 +20,8 @@ Setiap modul skill WAJIB memenuhi syarat berikut:
    - Contoh terlarang: `skill-creator`, `myNewSkill`, `skill_pencatat_data_harian_panjang`.
 2. **YAML Frontmatter Wajib pada `SKILL.md`**:
    - `name`: sama persis dengan nama direktori (`UPPERCASE-KEBAB`).
-   - `description`: kalimat pemicu eksplisit (*what it does* + *when to use*) agar terdeteksi akurat oleh router agen.
+   - `description`: kalimat pemicu eksplisit (*what it does* + *when to use*) padat (target <= 200 karakter agar anggaran total frontmatter aktif <= 12.000 karakter).
+   - `disable-model-invocation: true`: wajib untuk skill utilitas/manual slash-command agar bernilai 0 token konteks saat startup.
 3. **Hierarki Progressive Disclosure (Anti-Bloat / YAGNI)**:
    - Pertahankan `SKILL.md` fokus pada alur eksekusi dan aturan wajib (target di bawah 250 baris).
    - Pisahkan ke subdirektori hanya jika dibutuhkan nyata:

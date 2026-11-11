@@ -1,6 +1,6 @@
 ---
 name: DESIGN-TASTE
-description: Standar art direction frontend anti-AI-slop berbasis riset 247 situs kurasi galeri. Menghilangkan elemen generik bawaan AI dan menegakkan aturan desain berbasis keputusan tegas untuk landing page dan layar aplikasi.
+description: Standar art direction frontend anti-AI-slop berbasis 247 situs kurasi untuk kualitas layout, tipografi, dan UI landing page/aplikasi.
 ---
 
 # PANDUAN STANDAR ART DIRECTION FRONTEND: DESIGN-TASTE

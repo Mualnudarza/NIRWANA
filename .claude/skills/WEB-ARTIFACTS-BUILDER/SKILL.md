@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "WEB-ARTIFACTS-BUILDER"
 description: Membangun prototipe aplikasi web interaktif satu berkas menggunakan React, Tailwind CSS, Lucide icons, dan pola komponen shadcn/ui.
 ---

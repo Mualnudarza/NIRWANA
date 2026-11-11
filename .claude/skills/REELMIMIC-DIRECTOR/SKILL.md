@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "REELMIMIC-DIRECTOR"
 description: Panduan orkestrasi lini produksi video animasi 2D, analisis dekonstruksi video acuan, perancangan storyboard, dan pengawasan multi-agent ReelMimic untuk agen SUTRADARA.
 ---

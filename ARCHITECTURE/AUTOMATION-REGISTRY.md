@@ -1,7 +1,7 @@
 ---
 title: Registri Otomasi dan Tata Kelola Tugas Terjadwal — MUALNURDARZA
-version: 1.0.0
-date: 2026-11-01
+version: 1.1.0
+date: 2026-11-11
 status: verified
 type: canonical-registry
 owner: PEREKAYASA
@@ -63,6 +63,8 @@ Setiap otomasi yang memodifikasi sistem berkas wajib menerapkan lapisan pengaman
    Skrip otomasi dilarang keras mencetak atau menuliskan karakter emoji ke stdout maupun berkas log.
 6. **No Secrets Logging**:
    Log hanya mencatat ringkasan jumlah berkas dan nama tautan dalam teks berformat backtick tanpa menyimpan kredensial, isi dokumen sensitif, atau tautan hantu berformat kurung siku ganda.
+7. **Context Anti-Regression Guardrails**:
+   Skrip memeriksa ukuran `CLAUDE.md` (`<= 10.240 B`), kebersihan `.mcp.json` (bebas UTF-8 BOM dan bebas `rea`), status `ENABLE_TOOL_SEARCH=true`, anggaran frontmatter skill aktif (`<= 12.000` char), serta isolasi direktori skill induk (`0` modul liar) pada setiap siklus harian.
 
 ---
 

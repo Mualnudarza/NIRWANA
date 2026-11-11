@@ -27,6 +27,7 @@ Dokumen ini merekam keputusan penting arsitektur sistem, konteks perumusan, alte
 | `ADR-003` | Isolasi Repositori Lingkungan AI NIRWANA dan Pengecualian Artefak Deliverables/Biner | `Accepted` | 2026-11-08 | .gitignore, Git Remote, DELIVERABLES, TEMPLATES, SCRIPTS |
 | `ADR-004` | Penegakan Isolasi Akses Vault-Only dan Pemisahan Runtime Junction CLI | `Accepted` | 2026-11-11 | .claude/settings.json, SCRIPTS/VAULT-ISOLATION-HOOK.py, PASANG-JUNCTION-CLAUDE.bat |
 | `ADR-005` | Migrasi SINKRONISASI-VAULT-HARIAN ke Mode Report-Only 3-Tingkat dan Standardisasi Log SYNC-YYYYMMDD | `Accepted` | 2026-11-11 | SCRIPTS/SINKRONISASI-VAULT-HARIAN.py, SECOND-BRAIN/LOGS/, AUTOMATION-REGISTRY.md |
+| `ADR-006` | Remediasi Kebocoran Konteks dan Optimasi Auto-Compact Claude Code CLI | `Accepted` | 2026-11-11 | .mcp.json, .claude/settings.json, CLAUDE.md, .claude/skills/, CLI/ Junction, SINKRONISASI-VAULT-HARIAN.py |
 
 ---
 
@@ -198,6 +199,34 @@ Pada iterasi awal arsitektur MUALNURDARZA, terjadi beberapa kelemahan struktural
 1. Mengubah `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` ke mode *report-only* dengan klasifikasi triase 3-tingkat (Tingkat 1 Remap, Tingkat 2 Delink, Tingkat 3 Kandidat Wiki), menyaring blok kode berpagar, mengaudit Zero-Quote Policy, serta menambahkan opsi `--dry-run`.
 2. Mengganti format berkas log harian menjadi `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md` dengan nama target terformat backtick agar log tidak pernah melahirkan tautan rusak baru.
 3. Memigrasikan seluruh 9 log historis dan menyelaraskan jadwal task `daily-vault-sync` agar memakai jalur dinamis tanpa ketergantungan path hardcoded.
+
+---
+
+## ADR-006: Remediasi Kebocoran Konteks dan Optimasi Auto-Compact Claude Code CLI
+
+- **Status**: `Accepted`
+- **Tanggal**: 2026-11-11
+- **Pemilik Keputusan**: ORKESTRATOR & PEREKAYASA
+- **Komponen Terdampak**: `.mcp.json`, `.claude/settings.json`, `CLAUDE.md`, `.claude/skills/*/SKILL.md`, `skills-lock.json`, `E:\WORKSPACE\.claude\skills\`, `E:\WORKSPACE\.system-claude\`, `SCRIPTS/REMEDIASI-COMPACT-HOST.ps1`, `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py`
+
+### 1. Konteks Masalah
+1. Sesi Claude Code CLI mengalami *auto-compact* dini akibat penyuntikan konteks startup berlebih dari 5 sumber sekaligus:
+   - Server MCP global `rea` (`rea-agents`) menyuntikkan sekitar 127 skema tool ke setiap sesi.
+   - Berkas `.mcp.json` vault mengandung UTF-8 BOM (`EF BB BF`) yang rawan mengganggu pembacaan parser dan tidak mengaktifkan *deferred tool loading* (`ENABLE_TOOL_SEARCH=true`).
+   - Direktori induk `E:\WORKSPACE\.claude\skills\` menyimpan 19 modul liar (`47.493` karakter frontmatter, `47` commands, plus hook `SessionStart`/`PostCompact` dari `obsidian-second-brain`).
+   - Junction global `C:\Users\DARWANZA\.claude -> E:\WORKSPACE\.system-claude\CLI` menautkan `CLI\agents` dan `CLI\skills\*` sehingga 52 skill + 10 agen vault bocor ke proyek web non-vault serta berisiko terbaca ganda di dalam vault.
+   - `CLAUDE.md` vault berukuran `21.874 B` dan 51 skill aktif memakai `14.805` (`16.231` mentah) karakter frontmatter mendekati/menabrak batas `16.000` karakter.
+
+### 2. Keputusan yang Diambil
+1. **Pencabutan Total MCP `rea` & Deferred Tool Loading**: Menghapus `rea` dari global CLI, Desktop, `.mcp.json`, `.claude/settings.local.json`, Dashboard, serta `MCP-REGISTRY.md`; menulis ulang `.mcp.json` sebagai UTF-8 tanpa BOM; mengaktifkan `ENABLE_TOOL_SEARCH=true` untuk 4 MCP resmi (`exa`, `gridcraft`, `gridcraft-live`, `wordcraft`, `wordcraft-live`).
+2. **Karantina Skill Induk**: Memindahkan seluruh 19 direktori dari `E:\WORKSPACE\.claude\skills\` ke `E:\WORKSPACE\.system-claude\ARCHIVE-PARENT-SKILLS-20261111\`.
+3. **Isolasi Total Junction Global CLI (Opsi A)**: Melepas junction global `CLI\agents` dan `CLI\skills\*` agar skill dan agen `MUALNURDARZA` hanya aktif saat CLI berjalan di dalam vault; eksekusi host dikemas dalam `SCRIPTS/REMEDIASI-COMPACT-HOST.ps1`.
+4. **Perampingan `CLAUDE.md` & Anggaran Frontmatter Skill**: Memadatkan `CLAUDE.md` menjadi `7.335 B` (`-66,5%`) tanpa menghapus aturan wajib; menandai 22 skill utilitas/manual dengan `disable-model-invocation: true` dan merampingkan deskripsi 16 skill aktif sehingga beban frontmatter menyusut menjadi `5.405` karakter across 30 skill aktif; menghapus staging usang dan memperbarui hash `skills-lock.json`.
+5. **Guardrail Anti-Regresi**: Menambahkan pemeriksaan otomatis ukuran `CLAUDE.md`, kebersihan `.mcp.json`, `ENABLE_TOOL_SEARCH`, anggaran frontmatter skill, dan isolasi induk di `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` serta `MONITOR-SISTEM.ps1`.
+
+### 3. Konsekuensi dan Dampak
+- **Positif**: Beban startup konteks statis berkurang drastis, proyek web non-vault bebas kebocoran konteks Obsidian/Dasaria, dan seluruh perubahan dapat dipulihkan lewat tag Git `checkpoint-20261111-pre-compact-fix` serta `E:\WORKSPACE\.system-claude\BACKUP-20261111\`.
+- **Negatif / Mitigasi**: 22 skill bertanda `disable-model-invocation: true` tidak dipicu otomatis oleh model melainkan dipanggil eksplisit lewat `/<NAMA-SKILL>`; pembersihan berkas terproteksi sandbox (`.mcp.json`, `.claude/settings.local.json`, `CLI/`) memerlukan satu kali eksekusi `SCRIPTS/REMEDIASI-COMPACT-HOST.ps1` di PowerShell host.
 
 ---
 

@@ -1,8 +1,6 @@
 ---
 name: "REVIEW-PAPER"
-description: Use when writing a literature review article (narrative, scoping PRISMA-ScR or systematic). Scaffolds a 7-part skeleton with a scope and non-overlap statement, summary-table stubs and reporting-guideline wiring, without inventing citations. Original research is /write-paper.
-metadata:
-  triggers: "review article, scoping review, narrative review, literature review, PRISMA-ScR, write a review"
+description: Write narrative, scoping (PRISMA-ScR), or systematic literature reviews with 7-part skeleton and verified citations. Original research is /write-paper.
 ---
 
 # Review-Paper Skill

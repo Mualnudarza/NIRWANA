@@ -1,6 +1,6 @@
 ---
 name: "DOKUMEN-FORMAL-DASARIA"
-description: "Otomatis membuat atau mengonversi catatan markdown menjadi dokumen formal Dasaria (.docx) menggunakan template resmi Dasaria, background watermark autentik, cover page, margin khusus, dan hierarki font 14pt/12pt justify."
+description: Buat atau konversi catatan markdown menjadi dokumen formal Dasaria (.docx) dengan template resmi, watermark autentik, cover page, dan format 14pt/12pt justify.
 ---
 
 # Panduan Skill: Dokumen Formal Dasaria (.docx)

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "SHADCN-UI"
 description: Panduan arsitektur komponen UI modern berbasis pola shadcn/ui (Radix UI + Tailwind CSS) untuk prototipe berstandar enterprise.
 ---

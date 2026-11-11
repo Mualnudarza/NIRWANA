@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "CHANGELOG-GENERATOR"
 description: "Automatically creates user-facing changelogs from git commits by analyzing commit history and transforming technical commits into clear release notes."
 ---

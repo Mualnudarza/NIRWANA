@@ -33,7 +33,7 @@ flowchart LR
 - Direktori Kerja Pengguna: `C:\Users\DARWANZA`
 - Lokasi Vault Kanonikal: `E:\WORKSPACE\MUALNURDARZA`
 - Konfigurasi Junction Utama:
-  `C:\Users\DARWANZA\.claude` diarahkan via NTFS Junction (`mklink /J`) ke direktori runtime netral `E:\WORKSPACE\.system-claude\CLI`, sedangkan `.claude\agents` dan `.claude\skills` di dalamnya terhubung selektif ke `E:\WORKSPACE\MUALNURDARZA\.claude\agents` dan `E:\WORKSPACE\MUALNURDARZA\.claude\skills\*`.
+  `C:\Users\DARWANZA\.claude` diarahkan via NTFS Junction (`mklink /J`) ke direktori runtime netral `E:\WORKSPACE\.system-claude\CLI`. Sesuai keputusan isolasi Opsi A, junction lintas-proyek `CLI\agents` dan `CLI\skills\*` dilepas agar 10 agen dan 52 skill vault hanya termuat ketika CLI berjalan di dalam `E:\WORKSPACE\MUALNURDARZA`.
 
 ### 1.2 Spesifikasi Execution Sandbox (Linux VM)
 - Distribusi: Ubuntu 22.04 LTS (Jammy Jellyfish)
@@ -74,7 +74,7 @@ Tabel berikut memetakan representasi jalur antara lingkungan Host Windows dengan
 | Komponen | Status Runtime | Bukti Verifikasi |
 |---|---|---|
 | Repositori Git Vault | `FUNCTIONAL` | Git log dan status terverifikasi pada commit lokal |
-| Directory Junction Drive C-E | `VERIFIED` | Terkonfirmasi via `SCRIPTS/PASANG-JUNCTION-CLAUDE.bat` |
+| Directory Junction Drive C-E (Opsi A) | `CONFIGURED` | Diatur via `SCRIPTS/PASANG-JUNCTION-CLAUDE.bat` & `SCRIPTS/REMEDIASI-COMPACT-HOST.ps1` (verifikasi akhir di host via `MONITOR-SISTEM.ps1`) |
 | Bash Tool (`mcp__workspace__bash`) | `FUNCTIONAL` | Uji eksekusi perintah shell Linux berhasil |
 | Python VM Runtime | `FUNCTIONAL` | Python 3.10 merespon eksekusi skrip stdlib |
 | Scheduled Task Engine | `FUNCTIONAL` | Terdaftar 1 tugas aktif `daily-vault-sync` |

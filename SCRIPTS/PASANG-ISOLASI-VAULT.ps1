@@ -20,6 +20,9 @@ $DstTest         = Join-Path $HooksDir "TEST-VAULT-ISOLATION.py"
 
 $SettingsJson = @'
 {
+  "env": {
+    "ENABLE_TOOL_SEARCH": "true"
+  },
   "claudeMdExcludes": [
     "E:/WORKSPACE/CLAUDE.md",
     "E:\\WORKSPACE\\CLAUDE.md",

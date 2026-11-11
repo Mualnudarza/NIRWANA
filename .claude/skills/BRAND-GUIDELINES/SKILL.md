@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "BRAND-GUIDELINES"
 description: "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel."
 ---

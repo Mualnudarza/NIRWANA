@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "INVOICE-ORGANIZER"
 description: "Automatically organizes invoices and receipts for accounting and tax preparation by extracting dates, vendors, and amounts."
 ---

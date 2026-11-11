@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "PONYTAIL-AUDIT"
 description: "Audit the whole repo for over-engineering. A ranked list of what to delete, simplify, or replace with stdlib or native features."
 homepage: https://github.com/DietrichGebert/ponytail

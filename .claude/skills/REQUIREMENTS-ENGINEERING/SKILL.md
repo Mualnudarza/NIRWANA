@@ -1,6 +1,6 @@
 ---
 name: REQUIREMENTS-ENGINEERING
-description: Standar rekayasa kebutuhan formal dan perancangan sistem informasi berbasis The 4 Files Framework yang mengintegrasikan wawancara interaktif GRILL-ME pra-spesifikasi.
+description: Standar rekayasa kebutuhan sistem berbasis The 4 Files Framework dan wawancara interaktif GRILL-ME pra-spesifikasi.
 ---
 
 # PANDUAN OPERASIONAL SKILL REQUIREMENTS-ENGINEERING

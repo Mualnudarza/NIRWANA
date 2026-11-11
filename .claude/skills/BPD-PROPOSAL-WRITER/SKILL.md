@@ -1,6 +1,6 @@
 ---
 name: "BPD-PROPOSAL-WRITER"
-description: Penyusunan Brainstorming Proposal Document (BPD) resmi versi 2.0 berbasis markdown terstruktur (Bab 1 Latar Belakang & Tujuan, Bab 2 Ruang Lingkup & Solusi, Bab 3 Evaluasi Inisiatif, OKR, dan RACI).
+description: Penyusunan Brainstorming Proposal Document (BPD) v2.0 terstruktur (Latar Belakang, Ruang Lingkup & Solusi, Evaluasi Inisiatif, OKR, dan RACI).
 ---
 
 # SKILL: BRAINSTORMING PROPOSAL DOCUMENT (BPD) WRITER

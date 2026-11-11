@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: SKILL-INSPECTOR
 description: Pindai keamanan skill AI (Claude Code, MCP, folder lokal, URL repo) menggunakan NVIDIA SkillSpector sebelum diinstal ke vault. Gunakan saat diminta apakah suatu skill aman, dapat dipercaya, berbahaya, atau over-permissioned. Hasilkan laporan triage dengan verdict APPROVE / CAUTION / REJECT.
 ---

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "STRIX-PENETRATION-TESTING"
 description: Audit dan uji penetrasi keamanan dinamis (penetration testing) aplikasi web, API, atau basis kode menggunakan Strix AI Agent di atas Docker dengan validasi eksploitasi nyata (PoC).
 ---

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "PONYTAIL-HELP"
 description: >
   Quick-reference card for all ponytail modes, skills, and commands.

@@ -1,8 +1,6 @@
 ---
 name: "SEARCH-LITERATURE"
-description: Use when finding papers or building a reference list. Searches PubMed, Semantic Scholar and bioRxiv/medRxiv, includes only references verified through an API, and generates BibTeX. Auditing an existing reference list is /verify-refs.
-metadata:
-  triggers: "literature search, find papers, citation, references, bibliography, PubMed search, related work"
+description: Search PubMed, Semantic Scholar, and bioRxiv/medRxiv to build API-verified literature reference lists and BibTeX without fabricated citations.
 ---
 
 # Literature Search Skill

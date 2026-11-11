@@ -1,6 +1,6 @@
 ---
 name: "STATIC-WEB-DEV"
-description: Panduan dan standar pembuatan situs web statis berbasis HTML5, Tailwind CSS, Alpine.js, atau Astro yang dioptimasi untuk deployment GitHub Pages (github.io) dengan adaptasi desain responsif mobile-first.
+description: Panduan pembuatan situs web statis HTML5, Tailwind CSS, Alpine.js, atau Astro mobile-first untuk deployment GitHub Pages.
 ---
 
 # STATIC WEB DEV — GitHub Pages & Static Web Standards

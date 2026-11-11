@@ -23,6 +23,7 @@ Aturan:
 
 import argparse
 import glob
+import json
 import os
 import re
 import subprocess
@@ -357,6 +358,155 @@ def sweep_inbox() -> list[str]:
     )
 
 
+# ─── Modul 4B: Context Anti-Regression Guardrails ────────────────────────────
+
+CLAUDE_MD_MAX_BYTES = 10240
+SKILL_FM_WARN_CHARS = 12000
+
+
+def check_context_guardrails() -> list[dict[str, str]]:
+    """Periksa indikator regresi pembengkakan konteks sesi secara non-destruktif."""
+    checks: list[dict[str, str]] = []
+
+    # 1. Ukuran CLAUDE.md
+    claude_md = VAULT / "CLAUDE.md"
+    try:
+        size_b = claude_md.stat().st_size
+        status = "OK" if size_b <= CLAUDE_MD_MAX_BYTES else "WARN"
+        detail = f"{size_b} B (batas {CLAUDE_MD_MAX_BYTES} B)"
+        checks.append({"name": "CLAUDE.md Size", "status": status, "detail": detail})
+    except OSError as exc:
+        checks.append({"name": "CLAUDE.md Size", "status": "SKIP", "detail": f"Tidak terbaca: {exc}"})
+
+    # 2. Kebersihan .mcp.json (tanpa UTF-8 BOM dan tanpa server rea)
+    mcp_json = VAULT / ".mcp.json"
+    try:
+        raw = mcp_json.read_bytes()
+        has_bom = raw.startswith(b"\xef\xbb\xbf")
+        data = json.loads(raw.decode("utf-8-sig"))
+        servers = list(data.get("mcpServers", {}).keys())
+        has_rea = "rea" in servers
+        if has_bom or has_rea:
+            issues = []
+            if has_bom:
+                issues.append("UTF-8 BOM aktif")
+            if has_rea:
+                issues.append("server rea masih terdaftar")
+            checks.append({
+                "name": ".mcp.json Hygiene",
+                "status": "WARN",
+                "detail": f"{', '.join(issues)} (servers: {', '.join(servers)})",
+            })
+        else:
+            checks.append({
+                "name": ".mcp.json Hygiene",
+                "status": "OK",
+                "detail": f"Tanpa BOM, bebas rea ({len(servers)} server: {', '.join(servers)})",
+            })
+    except PermissionError:
+        checks.append({
+            "name": ".mcp.json Hygiene",
+            "status": "SKIP",
+            "detail": "Terproteksi sandbox Cowork; verifikasi via MONITOR-SISTEM.ps1 di host",
+        })
+    except (OSError, ValueError) as exc:
+        checks.append({"name": ".mcp.json Hygiene", "status": "WARN", "detail": f"Gagal baca: {exc}"})
+
+    # 3. ENABLE_TOOL_SEARCH di .claude/settings.json
+    settings_path = VAULT / ".claude" / "settings.json"
+    try:
+        s_data = json.loads(settings_path.read_text(encoding="utf-8"))
+        ets = str(s_data.get("env", {}).get("ENABLE_TOOL_SEARCH", "")).lower()
+        if ets == "true":
+            checks.append({
+                "name": "ENABLE_TOOL_SEARCH",
+                "status": "OK",
+                "detail": "Aktif (true) untuk deferred loading MCP",
+            })
+        else:
+            checks.append({
+                "name": "ENABLE_TOOL_SEARCH",
+                "status": "WARN",
+                "detail": f"Nilai saat ini '{ets or 'tidak diset'}' (seharusnya 'true')",
+            })
+    except PermissionError:
+        checks.append({
+            "name": "ENABLE_TOOL_SEARCH",
+            "status": "SKIP",
+            "detail": "Terproteksi sandbox Cowork; verifikasi di host",
+        })
+    except (OSError, ValueError) as exc:
+        checks.append({"name": "ENABLE_TOOL_SEARCH", "status": "WARN", "detail": f"Gagal baca: {exc}"})
+
+    # 4. Anggaran frontmatter skill aktif (.claude/skills/*/SKILL.md)
+    try:
+        active_count = 0
+        disabled_count = 0
+        active_fm_chars = 0
+        for entry in sorted(SKILLS_DIR.iterdir(), key=lambda p: p.name.lower()):
+            if not entry.is_dir():
+                continue
+            sm = entry / "SKILL.md"
+            if not sm.exists():
+                continue
+            txt = sm.read_text(encoding="utf-8", errors="ignore")
+            m = re.match(r"^---\r?\n(.*?)\r?\n---", txt, re.S)
+            if not m:
+                continue
+            fm_block = m.group(1)
+            if re.search(r"(?mi)^disable-model-invocation\s*:\s*true\b", fm_block):
+                disabled_count += 1
+            else:
+                active_count += 1
+                active_fm_chars += len(fm_block)
+        status = "OK" if active_fm_chars <= SKILL_FM_WARN_CHARS else "WARN"
+        checks.append({
+            "name": "Skill Frontmatter Budget",
+            "status": status,
+            "detail": f"{active_count} aktif ({active_fm_chars} char, batas {SKILL_FM_WARN_CHARS}), {disabled_count} manual-only",
+        })
+    except OSError as exc:
+        checks.append({"name": "Skill Frontmatter Budget", "status": "SKIP", "detail": f"Tidak terbaca: {exc}"})
+
+    # 5. Isolasi direktori skill induk (E:\WORKSPACE\.claude\skills)
+    # Di Cowork Linux VM, VAULT.parent adalah /sessions/<id>/mnt (berisi .claude/skills bawaan Cowork),
+    # sedangkan E:\WORKSPACE ter-mount di VAULT.parent / "WORKSPACE".
+    if (VAULT.parent / "WORKSPACE" / "MUALNURDARZA").exists():
+        parent_workspace = VAULT.parent / "WORKSPACE"
+    else:
+        parent_workspace = VAULT.parent
+    parent_skills = parent_workspace / ".claude" / "skills"
+    try:
+        if parent_skills.exists():
+            dirs = sorted(p.name for p in parent_skills.iterdir() if p.is_dir())
+            if dirs:
+                checks.append({
+                    "name": "Parent Skills Isolation",
+                    "status": "WARN",
+                    "detail": f"{len(dirs)} modul liar di induk workspace: {', '.join(dirs[:5])}",
+                })
+            else:
+                checks.append({
+                    "name": "Parent Skills Isolation",
+                    "status": "OK",
+                    "detail": "0 modul liar di induk workspace",
+                })
+        else:
+            checks.append({
+                "name": "Parent Skills Isolation",
+                "status": "OK",
+                "detail": "Direktori skill induk tidak ada (bersih)",
+            })
+    except OSError:
+        checks.append({
+            "name": "Parent Skills Isolation",
+            "status": "SKIP",
+            "detail": "Di luar batas isolasi sandbox; verifikasi via MONITOR-SISTEM.ps1 di host",
+        })
+
+    return checks
+
+
 # ─── Modul 5: Log Writer ──────────────────────────────────────────────────────
 
 def build_log_markdown(
@@ -366,6 +516,7 @@ def build_log_markdown(
     quoted_violations: list[tuple[str, int, str]],
     git: dict,
     inbox_items: list[str],
+    context_checks: list[dict[str, str]],
 ) -> tuple[Path, str]:
     log_filename = f"SYNC-{today_compact()}.md"
     log_path = LOGS_DIR / log_filename
@@ -496,7 +647,23 @@ def build_log_markdown(
     lines += [
         "---",
         "",
-        "## 5. RINGKASAN EKSEKUTIF",
+        "## 5. GUARDRAIL ANTI-REGRESI KONTEKS",
+        "",
+        "| Pemeriksaan | Status | Keterangan |",
+        "| :--- | :--- | :--- |",
+    ]
+    for chk in context_checks:
+        lines.append(f"| {chk['name']} | `{chk['status']}` | {chk['detail']} |")
+    lines.append("")
+
+    warn_count = sum(1 for c in context_checks if c["status"] == "WARN")
+    ok_count = sum(1 for c in context_checks if c["status"] == "OK")
+    skip_count = sum(1 for c in context_checks if c["status"] == "SKIP")
+
+    lines += [
+        "---",
+        "",
+        "## 6. RINGKASAN EKSEKUTIF",
         "",
         "```text",
         f"STATUS VAULT MUALNURDARZA -- {today_iso()}",
@@ -505,6 +672,7 @@ def build_log_markdown(
         f"[WIKILINKS]  {total_broken} tautan rusak (T1:{tier_counts[1]} T2:{tier_counts[2]} T3:{tier_counts[3]}) | 0 stub otomatis | {total_quoted} zero-quote",
         f"[INBOX]      {len(inbox_items)} item pending kristalisasi",
         f"[ROOT]       {'BERSIH' if root_ok else str(len(quarantined)) + ' dikarantina, ' + str(len(violations)) + ' perlu tinjauan'}",
+        f"[CONTEXT]    OK: {ok_count} | WARN: {warn_count} | SKIP: {skip_count}",
         f"[GIT]        Cabang: {git['branch']} | Modified: {git['modified']} | Untracked: {git['untracked']}",
         "```",
         "",
@@ -541,30 +709,35 @@ def main() -> None:
     print(f"[SINKRONISASI-VAULT-HARIAN] Mulai ({mode_label}) -- {now_wib()}")
     print(f"Vault: {VAULT}")
 
-    print("[1/5] Audit kebersihan root vault...")
+    print("[1/6] Audit kebersihan root vault...")
     violations, quarantined = audit_root(dry_run=args.dry_run)
     print(f"      Dikarantina: {len(quarantined)} | Pelanggaran manual: {len(violations)}")
 
-    print("[2/5] Pemindaian broken wikilinks & zero-quote (report-only)...")
+    print("[2/6] Pemindaian broken wikilinks & zero-quote (report-only)...")
     broken, quoted_violations = scan_wikilinks_and_quotes()
     print(f"      Tautan rusak: {len(broken)} | Pelanggaran Zero-Quote: {len(quoted_violations)}")
 
-    print("[3/5] Pemeriksaan status git...")
+    print("[3/6] Pemeriksaan status git...")
     git = git_status()
     print(f"      Cabang: {git['branch']} | Modified: {git['modified']} | Untracked: {git['untracked']}")
 
-    print("[4/5] Sweep INBOX...")
+    print("[4/6] Sweep INBOX...")
     inbox_items = sweep_inbox()
     print(f"      INBOX: {len(inbox_items)} item pending")
 
+    print("[5/6] Pemeriksaan guardrail anti-regresi konteks...")
+    context_checks = check_context_guardrails()
+    for chk in context_checks:
+        print(f"      [{chk['status']}] {chk['name']}: {chk['detail']}")
+
     log_path, log_content = build_log_markdown(
-        violations, quarantined, broken, quoted_violations, git, inbox_items
+        violations, quarantined, broken, quoted_violations, git, inbox_items, context_checks
     )
 
     if args.dry_run:
-        print(f"[5/5] [DRY-RUN] Log tidak ditulis ke disk (target: {log_path})")
+        print(f"[6/6] [DRY-RUN] Log tidak ditulis ke disk (target: {log_path})")
     else:
-        print("[5/5] Menulis log harian...")
+        print("[6/6] Menulis log harian...")
         LOGS_DIR.mkdir(parents=True, exist_ok=True)
         log_path.write_text(log_content, encoding="utf-8")
         print(f"      Log: {log_path}")
@@ -576,6 +749,7 @@ def main() -> None:
     print(f"  INBOX pending   : {len(inbox_items)}")
     print(f"  Root quarantine : {len(quarantined)}")
     print(f"  Root manual     : {len(violations)}")
+    print(f"  Context guard   : {sum(1 for c in context_checks if c['status'] == 'OK')} OK, {sum(1 for c in context_checks if c['status'] == 'WARN')} WARN, {sum(1 for c in context_checks if c['status'] == 'SKIP')} SKIP")
 
 
 if __name__ == "__main__":

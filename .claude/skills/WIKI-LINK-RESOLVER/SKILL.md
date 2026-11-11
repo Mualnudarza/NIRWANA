@@ -1,6 +1,6 @@
 ---
 name: "WIKI-LINK-RESOLVER"
-description: Memindai, mengklasifikasi, dan menyelesaikan broken/empty wikilinks di Vault. Membuatkan catatan konsep Second Brain secara bermakna tanpa dipaksakan, mengaitkan dokumen terkait, dan membersihkan link sampah.
+description: Pindai, klasifikasi, dan selesaikan broken wikilinks di vault, buat catatan konsep Second Brain bermakna, dan tegakkan Zero-Quote Policy.
 ---
 # SKILL: WIKI-LINK RESOLVER & GRAPH WEAVER
 

@@ -1,6 +1,6 @@
 ---
 name: BPMN-MODELING
-description: Pemodelan proses bisnis dan SOP menggunakan notasi resmi OMG BPMN 2.0 (Level 0 Single-Pool vs Level 1 Multi-Pool Kolaboratif) dengan tata letak geometris bebas tabrakan (zero-collision layout), arsitektur siap simulasi token (Camunda Modeler bpmn-js-token-simulation anti-stoppage), dan audit mutu BEF4LLM. Hasilkan file .bpmn (XML valid bpmndi) anti-deadlock yang dapat dibuka dan disimulasikan di Camunda Modeler, bpmn.io, atau draw.io. Gunakan ketika pengguna meminta diagram alur proses, SOP visual, atau pemodelan kolaborasi multi-peran.
+description: Pemodelan proses bisnis dan SOP notasi OMG BPMN 2.0 (.bpmn XML valid bpmndi, zero-collision layout, siap simulasi token Camunda/bpmn.io/draw.io, audit BEF4LLM).
 ---
 
 # PANDUAN OPERASIONAL SKILL BPMN-MODELING

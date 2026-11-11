@@ -68,8 +68,8 @@ flowchart TD
 - `gridcraft-live` (`TOOLS/GRIDCRAFT/gridcraft-cli.exe mcp --connect 7979`): Berstatus `VERIFIED` dan teruji beroperasi di mode Remote GUI (mengendalikan aplikasi desktop aktif secara real-time via port 7979).
 - `wordcraft` (`TOOLS/WORDCRAFT/wordcraft-cli.exe mcp`): Berstatus `VERIFIED` dan siap beroperasi di mode Headless (engine dokumen Word/PDF native berbasis Rust tanpa jendela GUI).
 - `wordcraft-live` (`TOOLS/WORDCRAFT/wordcraft-cli.exe mcp --connect 7981`): Berstatus `VERIFIED` dan siap beroperasi di mode Remote GUI (mengendalikan aplikasi desktop Word aktif secara real-time via port TCP 7981).
-- `rea` (`cmd.exe /d /c npx -y rea-agents@6.7.0 mcp`): Berstatus `CONFIGURED` pada `.mcp.json`, namun `UNAVAILABLE` pada sesi runtime Claude Desktop saat ini.
 - `exa` (`https://mcp.exa.ai/mcp`): Berstatus `VERIFIED` dan aktif penuh melalui `mcp__exa__web_search_exa` dan `mcp__exa__web_fetch_exa`.
+- Catatan Pencabutan: Server `rea` (`rea-agents@6.7.0`) dicabut permanen per 2026-11-11 untuk menghemat overhead ~127 skema tool dan mencegah auto-compaction dini. Seluruh server `.mcp.json` dilindungi `ENABLE_TOOL_SEARCH=true` pada `.claude/settings.json`.
 
 *Kebijakan Isolasi Biner Perkakas Lokal (ADR-003):*
 Seluruh biner eksekutabel perkakas lokal (`TOOLS/GRIDCRAFT/`, `TOOLS/WORDCRAFT/`) bersifat lokal dan diisolasi dari Git via `.gitignore`. Repositori Git hanya mencadangkan skrip setup otomatis (`SCRIPTS/PASANG-GRIDCRAFT.py`, `SCRIPTS/PASANG-WORDCRAFT.py`) dan skrip peluncur (`SCRIPTS/BUKA-GRIDCRAFT.bat`, `SCRIPTS/BUKA-WORDCRAFT.bat`) agar ukuran repositori NIRWANA tetap ringan dan bebas dari pembengkakan blob biner.

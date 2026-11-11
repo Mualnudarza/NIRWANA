@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "MCP-BUILDER"
 description: "Guide for creating high-quality Model Context Protocol (MCP) servers in Python or TypeScript."
 ---

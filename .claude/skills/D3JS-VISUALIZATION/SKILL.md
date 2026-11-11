@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "D3JS-VISUALIZATION"
 description: Perancangan visualisasi data interaktif dan kompleks berbasis D3.js (diagram Sankey, pohon hierarki, network graph, matriks korelasi statistik) untuk kebutuhan Business Intelligence dan Tesis.
 ---
