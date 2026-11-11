@@ -370,10 +370,10 @@ dark: false
 
 Run §2 with these inputs:
 - `n_roles = 4`, `n_components = 8`, no color overrides, one focal cell.
-- `viewBox_w = 12 + 208 + 12 + 4·148 + 3·16 + 48 = 920` ✓
-- `row_y(k)` produces `140, 180, 220, 260, 300, 340, 380, 420` ✓
-- `rows_bottom = 420 + 36 = 456`; `legend_y_top = 476`; `viewBox_h = 520` ✓
-- `role_col_x(j) = [232, 396, 560, 724]` ✓
-- Focal cell at `(row=5, col=3)` → rect `(724, 340, 148, 36)` with accent stroke 1.4 ✓
+- `viewBox_w = 12 + 208 + 12 + 4·148 + 3·16 + 48 = 920`
+- `row_y(k)` produces `140, 180, 220, 260, 300, 340, 380, 420`
+- `rows_bottom = 420 + 36 = 456`; `legend_y_top = 476`; `viewBox_h = 520`
+- `role_col_x(j) = [232, 396, 560, 724]`
+- Focal cell at `(row=5, col=3)` → rect `(724, 340, 148, 36)` with accent stroke 1.4
 
 A fresh generation from this YAML produces a diagram visually indistinguishable from the shipped `example-dp-security-matrix.html`.

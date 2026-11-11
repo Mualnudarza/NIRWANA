@@ -33,7 +33,7 @@ flowchart LR
 - Direktori Kerja Pengguna: `C:\Users\DARWANZA`
 - Lokasi Vault Kanonikal: `E:\WORKSPACE\MUALNURDARZA`
 - Konfigurasi Junction Utama:
-  `C:\Users\DARWANZA\.claude` diarahkan secara permanen via NTFS Junction (`mklink /J`) ke `E:\WORKSPACE\MUALNURDARZA\.claude`.
+  `C:\Users\DARWANZA\.claude` diarahkan via NTFS Junction (`mklink /J`) ke direktori runtime netral `E:\WORKSPACE\.system-claude\CLI`, sedangkan `.claude\agents` dan `.claude\skills` di dalamnya terhubung selektif ke `E:\WORKSPACE\MUALNURDARZA\.claude\agents` dan `E:\WORKSPACE\MUALNURDARZA\.claude\skills\*`.
 
 ### 1.2 Spesifikasi Execution Sandbox (Linux VM)
 - Distribusi: Ubuntu 22.04 LTS (Jammy Jellyfish)
@@ -41,7 +41,7 @@ flowchart LR
 - Shell Default: GNU bash versi 5.1+
 - Runtime Bahasa: Python 3.10.12 (Standard Library, venv support)
 - VCS: Git versi 2.34+
-- ID Sesi Aktif: `vibrant-dazzling-tesla`
+- ID Sesi Aktif: Dinamis per sesi (`<session-id>` pada runtime Cowork)
 
 ---
 
@@ -51,11 +51,11 @@ Tabel berikut memetakan representasi jalur antara lingkungan Host Windows dengan
 
 | Lingkungan Host Windows | Jalur Linux Sandbox VM | Mode Akses | Keterangan |
 |---|---|---|---|
-| `E:\WORKSPACE\MUALNURDARZA` | `/sessions/vibrant-dazzling-tesla/mnt/MUALNURDARZA` | Read-Write | Repositori utama vault dan pengetahuan |
-| `AppData\Local\...\outputs` | `/sessions/vibrant-dazzling-tesla/mnt/outputs` | Read-Write | Scratchpad sementara internal Claude |
-| `AppData\Local\...\uploads` | `/sessions/vibrant-dazzling-tesla/mnt/uploads` | Read-Only | Berkas lampiran masukan dari pengguna |
-| `C:\Users\DARWANZA\AppData\...\skills` | `/sessions/vibrant-dazzling-tesla/mnt/.claude/skills` | Read-Only | Cache modul kemampuan global terpasang |
-| Lingkungan internal VM | `/sessions/vibrant-dazzling-tesla/` | Ephemeral | Ruang kerja sementara internal sandbox |
+| `E:\WORKSPACE\MUALNURDARZA` | `/sessions/<session-id>/mnt/MUALNURDARZA` | Read-Write | Repositori utama vault dan pengetahuan |
+| `AppData\Local\...\outputs` | `/sessions/<session-id>/mnt/outputs` | Read-Write | Scratchpad sementara internal Claude |
+| `AppData\Local\...\uploads` | `/sessions/<session-id>/mnt/uploads` | Read-Only | Berkas lampiran masukan dari pengguna |
+| `C:\Users\DARWANZA\AppData\...\skills` | `/sessions/<session-id>/mnt/.claude/skills` | Read-Only | Cache modul kemampuan global terpasang |
+| Lingkungan internal VM | `/sessions/<session-id>/` | Ephemeral | Ruang kerja sementara internal sandbox |
 
 ---
 
@@ -79,6 +79,8 @@ Tabel berikut memetakan representasi jalur antara lingkungan Host Windows dengan
 | Python VM Runtime | `FUNCTIONAL` | Python 3.10 merespon eksekusi skrip stdlib |
 | Scheduled Task Engine | `FUNCTIONAL` | Terdaftar 1 tugas aktif `daily-vault-sync` |
 | File Deletion Protocol | `VERIFIED` | Izin hapus berkas connected folder disetujui |
+| GridCraft Spreadsheet Engine | `VERIFIED` | Evaluasi 500+ formula native, round-trip fidelity ok, remote GUI TCP 7979 |
+| WordCraft Document Engine | `VERIFIED` | Reimplementasi Word Rust native, ekspor DOCX/PDF, tracked changes, remote GUI TCP 7981 |
 
 ---
 

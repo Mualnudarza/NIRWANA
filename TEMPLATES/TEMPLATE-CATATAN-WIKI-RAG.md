@@ -23,6 +23,6 @@ summary: Ringkasan 1-2 kalimat padat mengenai esensi konsep untuk retrieval sema
 [Uraian mendalam mengenai bagaimana konsep ini diterapkan dalam konteks nyata, domain bisnis, arsitektur teknis, atau penelitian magister. Sertakan tabel trade-off atau skenario jika relevan. Bagian ini berfungsi sebagai unit semantik (chunk) kedua.]
 
 ## 3. Catatan Terkait / Rujukan Silang
-[Daftar simpul konsep terkait dalam graf Obsidian untuk penelusuran relasi multi-hop. Seluruh tautan wajib mematuhi Zero-Quote Policy tanpa tanda petik.]
-- [[DOKUMEN-TERKAIT-1]]
-- [[DOKUMEN-TERKAIT-2]]
+[Daftar simpul konsep terkait dalam graf Obsidian untuk penelusuran relasi multi-hop. Ganti placeholder berikut menjadi tautan kurung siku ganda menuju simpul target nyata tanpa tanda petik atau backtick.]
+- [DOKUMEN-TERKAIT-1]
+- [DOKUMEN-TERKAIT-2]

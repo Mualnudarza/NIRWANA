@@ -30,7 +30,7 @@ Dokumen ini adalah instruksi inti (*root configuration*) bagi seluruh instans AI
      Disajikan dalam pohon teks ASCII standar (`├──`, `│`, `└──`).
 
 6. **Obsidian Zero-Quote Policy**:
-   Tautan internal `[[wikilinks]]` dilarang dibungkus tanda petik ganda (`"..."`) atau tunggal (`'...'`).
+   Tautan internal Obsidian berformat kurung siku ganda dilarang dibungkus tanda petik ganda (`"..."`), tunggal (`'...'`), maupun backtick.
 
 7. **Kepatuhan Dual Framework Karpathy**:
    Seluruh agen wajib tunduk pada disiplin anti-bias LLM: spektrum *Karpathy Engineering* untuk Direktorat II & III, serta spektrum *Karpathy Business Analyst* untuk Direktorat I & IV. Rujukan kanonikal: [[DUAL-FRAMEWORK-KARPATHY]].
@@ -44,7 +44,7 @@ MUALNURDARZA/
 ├── .git/                                 # Repositori Git mandiri untuk audit & rollback
 ├── CLAUDE.md                             # Aturan utama, peran agen, & routing sistem
 ├── .claude/
-│   ├── skills/                           # Modul kemampuan lokal terisolasi (44 skills)
+│   ├── skills/                           # Modul kemampuan lokal terisolasi (52 skills)
 │   └── agents/                           # Definisi 10 Agen Fungsional (1 kata kapital)
 │       ├── ORKESTRATOR.md                # Base Agent / Chief of Staff
 │       ├── ANALIS.md                     # Direktorat I (Bisnis & Kebutuhan)
@@ -60,7 +60,7 @@ MUALNURDARZA/
 │   ├── ARSITEKTUR-SISTEM.md              # Spesifikasi target arsitektur 5 logical planes
 │   ├── RUNTIME-INVENTORY.md              # Inventaris runtime, OS host, VM mount, & tools
 │   ├── AGENT-CATALOG.md                  # Spesifikasi peran 10 Agen MUALNURDARZA
-│   ├── SKILL-REGISTRY.md                 # Registri 48 global skills & 44 skill lokal
+│   ├── SKILL-REGISTRY.md                 # Registri 48 global skills & 52 skill lokal
 │   ├── MCP-REGISTRY.md                   # Registri 9 server MCP & matriks izin operasi
 │   ├── SECURITY-GOVERNANCE.md            # Zona kepercayaan Z0-Z4 & klasifikasi data
 │   ├── VAULT-GOVERNANCE.md               # Tata kelola direktori, penamaan, & zero-emoji
@@ -79,6 +79,11 @@ MUALNURDARZA/
 │   └── TATA-KELOLA-SISTEM.md             # Tata kelola terpadu, gaya bahasa, & aturan root
 ├── TEMPLATES/                            # Template eksternal (HTML Slides, Dokumen)
 ├── SCRIPTS/                              # Skrip utilitas sistem & junction setup
+│   ├── BUKA-GRIDCRAFT.bat                # Skrip peluncur satu-klik GridCraft GUI
+│   ├── BUKA-WORDCRAFT.bat                # Skrip peluncur satu-klik WordCraft GUI
+│   ├── GENERATE-WO-VISIT-XLSX.py         # Skrip perakitan spreadsheet retensi kohort
+│   ├── PASANG-GRIDCRAFT.py               # Skrip instalasi otomatis biner lokal GridCraft
+│   ├── PASANG-WORDCRAFT.py               # Skrip instalasi otomatis biner lokal WordCraft
 │   ├── PASANG-JUNCTION-CLAUDE.bat        # Skrip junction Drive C ke MUALNURDARZA
 │   └── SINKRONISASI-VAULT-HARIAN.py      # Otomasi pemeliharaan berkala harian
 ├── SECOND-BRAIN/                         # Basis pengetahuan berjejaring Obsidian
@@ -89,7 +94,10 @@ MUALNURDARZA/
 ├── RESOURCE/                             # Berkas aset & materi rujukan eksternal
 ├── DELIVERABLES/                         # Artefak resmi terbitan per proyek
 │   └── TEMPORARY/                        # Staging buffer luaran sementara tanpa folder spesifik
-└── TOOLS/                                # Perkakas audit eksternal (NVIDIA SkillSpector)
+└── TOOLS/                                # Perkakas lokal terisolasi (biner diabaikan di Git)
+    ├── GRIDCRAFT/                        # Engine spreadsheet Rust portabel (gridcraft.exe)
+    ├── WORDCRAFT/                        # Engine pengolah dokumen Word & PDF Rust portabel (wordcraft.exe)
+    └── SKILL-SPECTOR/                    # Perkakas audit tata kelola agen (NVIDIA SkillSpector)
 ```
 
 ---
@@ -247,6 +255,12 @@ Ketika pengguna menanyakan konsep, arsitektur sistem, perbedaan metodologi, fung
 ## 8. Standar Tata Kelola Sistem Terpadu & Kebijakan Gabungan
 
 Seluruh operasional harian, tata cara komunikasi (santai bersahabat di obrolan, formal membumi di dokumen), isolasi repositori web apps di luar vault, aturan staging log, pemeliharaan task terjadwal harian (`daily-vault-sync` / `daily-vault-maintenance`), serta integrasi skill 10 Agen WAJIB merujuk pada spesifikasi arsitektur kanonikal V2 [[ARSITEKTUR-SISTEM]] di `ARCHITECTURE/ARSITEKTUR-SISTEM.md` dan `WORKFLOWS/TATA-KELOLA-SISTEM.md`. Rujukan konsep kanonikal: [[TATA-KELOLA-SISTEM]].
+
+### 8.1 Kebijakan Isolasi Perkakas Lokal & Bebas Blob Biner (ADR-003)
+1. **Biner Lokal Terisolasi dari Git**: Seluruh perkakas biner pihak ketiga (.exe, biner ELF, venv, cache) yang digunakan oleh agen (misalnya GridCraft di `TOOLS/GRIDCRAFT/` atau venv SkillSpector) DILARANG KERAS di-push ke repositori Git. Folder dan berkas biner ini wajib diabaikan secara ketat pada `.gitignore`.
+2. **Pencadangan Berbasis Setup Saja**: Repositori Git hanya menyimpan skrip instalasi/setup otomatis (seperti `SCRIPTS/PASANG-GRIDCRAFT.py`, `SCRIPTS/PASANG-WORDCRAFT.py`), skrip peluncur (`SCRIPTS/BUKA-GRIDCRAFT.bat`, `SCRIPTS/BUKA-WORDCRAFT.bat`), serta registri konfigurasi arsitektur (`.mcp.json` dan `ARCHITECTURE/MCP-REGISTRY.md`). Pada lingkungan baru, biner perkakas dapat dipasang ulang secara instan melalui skrip setup tersebut.
+3. **Standar Manipulasi Spreadsheet**: Agen `PENYUSUN` dan `ANALIS` memanfaatkan server MCP `gridcraft` (mode headless) dan `gridcraft-live` (mode remote GUI port 7979) sebagai mesin utama untuk evaluasi formula, manipulasi data tabular, dan penjaminan mutu round-trip buku kerja Excel (.xlsx).
+4. **Standar Pengolah Dokumen Word & PDF**: Agen `PENYUSUN` memanfaatkan server MCP `wordcraft` (mode headless) dan `wordcraft-live` (mode remote GUI port 7981) sebagai mesin utama perakitan dokumen Word (.docx), konversi format, tracked changes dengan atribusi agen, dan ekspor PDF presisi tinggi.
 
 ---
 

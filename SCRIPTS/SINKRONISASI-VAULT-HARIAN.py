@@ -1,54 +1,72 @@
 #!/usr/bin/env python3
 """
 SINKRONISASI-VAULT-HARIAN.py
-Skrip otomasi pemeliharaan harian vault MUALNURDARZA.
+Skrip otomasi pemeliharaan harian vault MUALNURDARZA (Mode Report-Only 3-Tingkat).
 
 Fungsi:
-  1. Auto-Quarantine: Pindahkan berkas liar di root vault ke SECOND-BRAIN/INBOX/
-  2. Broken Wikilink Scanner: Identifikasi [[wikilinks]] tanpa target fisik
-  3. Auto-Stub Generator: Buat berkas canonical stub untuk wikilink yang rusak
-  4. Git Status Report: Ringkasan kondisi repositori git
-  5. Log Writer: Tulis laporan ke SECOND-BRAIN/LOGS/DAILY-SYNC-YYYY-MM-DD.md
+  1. Auto-Quarantine: Pindahkan berkas .md liar di root vault ke SECOND-BRAIN/INBOX/
+  2. Broken Wikilink Scanner (Report-Only): Strip fenced code blocks, indeks seluruh
+     direktori termasuk DELIVERABLES/, dan klasifikasikan tautan rusak ke 3 tingkat
+     (Tingkat 1: Remap, Tingkat 2: Delink/Skill/Noise, Tingkat 3: Kandidat Wiki Baru)
+     TANPA membuat stub otomatis di SECOND-BRAIN/WIKI/
+  3. Zero-Quote Audit: Deteksi tautan internal yang terbungkus kutip atau backtick
+  4. Git Status Report: Ringkasan kondisi repositori git vault
+  5. Sweep INBOX: Inventaris berkas pending kristalisasi di SECOND-BRAIN/INBOX/
+  6. Log Writer: Tulis laporan ke SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md
 
 Aturan:
-  - Zero Emoji: Tidak ada karakter emoji dalam output apapun
-  - Obsidian Zero-Quote Policy: [[wikilinks]] tidak dibungkus tanda petik
-  - UPPERCASE naming: Semua berkas yang dibuat mengikuti konvensi kapital 1-4 kata
-  - Zero Root File: Hanya CLAUDE.md, .gitignore, .mcp.json, skills-lock.json di root
+  - Zero Emoji: Tidak ada karakter emoji dalam output maupun berkas log
+  - Obsidian Zero-Quote Policy: Tautan internal tidak dibungkus tanda petik/backtick
+  - UPPERCASE naming: Nama berkas log SYNC-YYYYMMDD.md (2 kata kapital)
+  - Zero Root File: Hanya berkas/direktori resmi pada ROOT_ALLOWED di root vault
 """
 
+import argparse
+import glob
 import os
 import re
 import subprocess
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-# ─── Konfigurasi ──────────────────────────────────────────────────────────────
+# ─── Konfigurasi Dinamis ──────────────────────────────────────────────────────
 
-VAULT = Path(r"E:\WORKSPACE\MUALNURDARZA")
+def resolve_vault_root() -> Path:
+    """Deteksi akar vault secara dinamis dari lokasi skrip tanpa hardcoded session ID."""
+    script_vault = Path(__file__).resolve().parent.parent
+    if (script_vault / "CLAUDE.md").exists():
+        return script_vault
 
-# Deteksi otomatis jalur Linux VM jika berjalan di Linux
-# Gunakan try/except karena path Windows menghasilkan PermissionError di Linux
-try:
-    _vault_exists = VAULT.exists()
-except (PermissionError, OSError):
-    _vault_exists = False
+    for candidate_str in glob.glob("/sessions/*/mnt/MUALNURDARZA"):
+        candidate = Path(candidate_str)
+        try:
+            if candidate.exists() and (candidate / "CLAUDE.md").exists():
+                return candidate
+        except OSError:
+            continue
 
-if not _vault_exists:
-    import glob
-    _session_candidates = glob.glob("/sessions/*/mnt/MUALNURDARZA")
-    if _session_candidates and Path(_session_candidates[0]).exists():
-        VAULT = Path(_session_candidates[0])
-    else:
-        VAULT = Path("/sessions/vibrant-dazzling-tesla/mnt/MUALNURDARZA")
+    win_default = Path(r"E:\WORKSPACE\MUALNURDARZA")
+    try:
+        if win_default.exists() and (win_default / "CLAUDE.md").exists():
+            return win_default
+    except OSError:
+        pass
 
-SCAN_DIRS = ["SECOND-BRAIN", "WORKFLOWS", "TEMPLATES", "ARCHITECTURE"]
-WIKI_DIR  = VAULT / "SECOND-BRAIN" / "WIKI"
+    print("[ERROR] Vault MUALNURDARZA tidak ditemukan secara dinamis.", file=sys.stderr)
+    sys.exit(1)
+
+
+VAULT = resolve_vault_root()
+SCAN_DIRS = ["SECOND-BRAIN", "WORKFLOWS", "TEMPLATES", "ARCHITECTURE", "DELIVERABLES"]
+SKIP_DIR_NAMES = {"STAGING-CLAUDE", ".git", ".obsidian", ".claude", "TOOLS", "node_modules"}
+
+WIKI_DIR = VAULT / "SECOND-BRAIN" / "WIKI"
 INBOX_DIR = VAULT / "SECOND-BRAIN" / "INBOX"
-LOGS_DIR  = VAULT / "SECOND-BRAIN" / "LOGS"
+LOGS_DIR = VAULT / "SECOND-BRAIN" / "LOGS"
+SKILLS_DIR = VAULT / ".claude" / "skills"
+AGENTS_DIR = VAULT / ".claude" / "agents"
 
-# Berkas konfigurasi resmi yang diizinkan di root vault
 ROOT_ALLOWED = {
     "CLAUDE.md", ".gitignore", ".mcp.json", "skills-lock.json",
     ".gitmodules", ".claudian", ".obsidian", ".claude", ".git",
@@ -56,200 +74,246 @@ ROOT_ALLOWED = {
     "EXCALIDRAW", "RESOURCE", "TOOLS", "ARCHITECTURE",
 }
 
-# Placeholder wikilink yang sengaja dalam dokumen template/sintaks — dikecualikan dari scan
 TEMPLATE_PLACEHOLDERS = {
     "DOKUMEN-TERKAIT-1", "DOKUMEN-TERKAIT-2", "KODE-ERR-001",
     "JUDUL-MANUAL-MUTU", "NAMA-PENULIS", "NILAI-MIN",
-    # Placeholder ilustratif dari template dan sintaks
     "KODE-REGULASI/MM-INDUK",
     "NAMA-PERALATAN-/-INSTRUMEN-/-ALUR-TEKNIS-OPERASIONAL",
     "WIKILINKS", "WIKILINK", "NAMA-CATATAN", "NAMA-KONSEP-KAPITAL",
-    "CUSTOMER-PERCEIVED-VALUE", "THEMATIC-ANALYSIS",
+    "NAMA-CATATAN-WIKI", "NAMA-SOP-WORKFLOW", "NAMA-SIMPUL",
 }
 
-# Berkas kanonikal di root vault yang dirujuk via wikilink (bukan di WIKI/)
-ROOT_CANONICAL = {
-    "CLAUDE.MD", "CLAUDE", "CLAUDE.MD",
-}
+ROOT_CANONICAL = {"CLAUDE.MD", "CLAUDE"}
+
+WIB_TZ = timezone(timedelta(hours=7))
+
 
 # ─── Utilitas ─────────────────────────────────────────────────────────────────
 
-def now_iso() -> str:
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S WIB")
+def now_wib() -> str:
+    return datetime.now(WIB_TZ).strftime("%Y-%m-%d %H:%M:%S WIB")
 
-def today_str() -> str:
-    return date.today().strftime("%Y-%m-%d")
+
+def today_iso() -> str:
+    return datetime.now(WIB_TZ).strftime("%Y-%m-%d")
+
+
+def today_compact() -> str:
+    return datetime.now(WIB_TZ).strftime("%Y%m%d")
+
+
+def strip_fenced_code_blocks(content: str) -> str:
+    """Hapus blok kode berpagar (``` dan ~~~) sebelum ekstraksi wikilink."""
+    cleaned = re.sub(r"```[\s\S]*?```", "", content)
+    cleaned = re.sub(r"~~~[\s\S]*?~~~", "", cleaned)
+    return cleaned
+
 
 def extract_wikilinks(content: str) -> set[str]:
-    """Ekstrak target [[wikilinks]] dari konten Markdown."""
-    raw = re.findall(r"\[\[([^\]|#\n]+?)(?:\|[^\]]*?)?\]\]", content)
-    result = set()
-    for link in raw:
+    """Ekstrak target tautan kurung siku ganda dari konten Markdown non-kode."""
+    cleaned = strip_fenced_code_blocks(content)
+    raw = re.findall(r"(!?)\[\[([^\]|#\n]+?)(?:#[^\]|\n]+)?(?:\|[^\]\n]+)?\]\]", cleaned)
+    result: set[str] = set()
+    for prefix, link in raw:
+        if prefix == "!":
+            continue
         link = link.strip()
-        # Abaikan placeholder ellipsis atau link kosong
         if not link or re.match(r"^[.\s]+$", link):
             continue
-        # Normalisasi: ganti spasi dengan tanda hubung, uppercase
         normalized = re.sub(r"\s+", "-", link).upper()
         result.add(normalized)
     return result
 
-def build_vault_index(scan_dirs: list[str]) -> dict[str, Path]:
-    """Bangun indeks nama berkas (tanpa ekstensi) -> Path untuk seluruh vault."""
-    index: dict[str, Path] = {}
-    for folder_name in scan_dirs:
+
+def iter_markdown_files(base_dirs: list[str], include_logs: bool = False) -> list[Path]:
+    """Kumpulkan seluruh berkas .md di direktori target dengan mengecualikan area staging."""
+    files: list[Path] = []
+    for folder_name in base_dirs:
         folder = VAULT / folder_name
         if not folder.exists():
             continue
-        for md_file in folder.rglob("*.md"):
-            stem = md_file.stem.upper()
-            index[stem] = md_file
-    # Tambah WIKI ke indeks
-    if WIKI_DIR.exists():
-        for md_file in WIKI_DIR.rglob("*.md"):
-            index[md_file.stem.upper()] = md_file
-    return index
+        for root, dirs, filenames in os.walk(folder):
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIR_NAMES)
+            rel_root = Path(root).relative_to(VAULT).as_posix()
+            if not include_logs and (rel_root == "SECOND-BRAIN/LOGS" or rel_root.startswith("SECOND-BRAIN/LOGS/")):
+                continue
+            for fn in sorted(filenames):
+                if fn.endswith(".md"):
+                    files.append(Path(root) / fn)
+    return files
+
+
+def build_vault_index(scan_dirs: list[str]) -> tuple[dict[str, list[Path]], set[str], set[str]]:
+    """Bangun indeks nama berkas (stem & relative path) -> daftar Path."""
+    index: dict[str, list[Path]] = {}
+    compact_map: dict[str, str] = {}
+
+    def register(md_file: Path) -> None:
+        stem = md_file.stem.upper()
+        index.setdefault(stem, [])
+        if md_file not in index[stem]:
+            index[stem].append(md_file)
+        rel_no_ext = md_file.relative_to(VAULT).with_suffix("").as_posix().upper()
+        index.setdefault(rel_no_ext, [])
+        if md_file not in index[rel_no_ext]:
+            index[rel_no_ext].append(md_file)
+        compact_map[re.sub(r"[-_\s]", "", stem)] = stem
+
+    root_claude = VAULT / "CLAUDE.md"
+    if root_claude.exists():
+        register(root_claude)
+
+    for md_file in iter_markdown_files(scan_dirs, include_logs=False):
+        register(md_file)
+
+    known_agents = {
+        "ORKESTRATOR", "ANALIS", "KURATOR", "PEREKAYASA", "PERANCANG",
+        "AUDITOR", "PENGUJI", "PENYUSUN", "VISUALISATOR", "SUTRADARA",
+    }
+
+    skill_names: set[str] = set()
+    try:
+        if SKILLS_DIR.exists():
+            for entry in SKILLS_DIR.iterdir():
+                if entry.is_dir():
+                    skill_names.add(entry.name.upper())
+    except OSError:
+        registry_path = VAULT / "ARCHITECTURE" / "SKILL-REGISTRY.md"
+        if registry_path.exists():
+            reg_text = registry_path.read_text(encoding="utf-8", errors="ignore")
+            for match in re.findall(r"\.claude/skills/([A-Za-z0-9_-]+)/", reg_text):
+                skill_names.add(match.upper())
+
+    agent_names: set[str] = set(known_agents)
+    try:
+        if AGENTS_DIR.exists():
+            for entry in AGENTS_DIR.iterdir():
+                if entry.is_file() and entry.suffix == ".md":
+                    agent_names.add(entry.stem.upper())
+    except OSError:
+        pass
+
+    return index, skill_names, agent_names
+
 
 # ─── Modul 1: Auto-Quarantine Root ────────────────────────────────────────────
 
-def audit_root() -> tuple[list[str], list[str]]:
-    """
-    Periksa root vault.
-    Returns: (violations, quarantined)
-    """
-    violations = []
-    quarantined = []
+def audit_root(dry_run: bool = False) -> tuple[list[str], list[str]]:
+    """Periksa kebersihan root vault terhadap aturan Zero Root File Policy."""
+    violations: list[str] = []
+    quarantined: list[str] = []
 
     if not VAULT.exists():
         return violations, quarantined
 
-    for item in VAULT.iterdir():
+    for item in sorted(VAULT.iterdir(), key=lambda p: p.name.lower()):
         name = item.name
-        # Abaikan berkas tersembunyi konfigurasi sistem
-        if name.startswith(".") and name in ROOT_ALLOWED:
-            continue
         if name in ROOT_ALLOWED:
             continue
 
-        # Berkas Markdown liar di root
         if item.is_file() and item.suffix.lower() == ".md":
             dest = INBOX_DIR / item.name
-            try:
-                INBOX_DIR.mkdir(parents=True, exist_ok=True)
-                # Hindari overwrite jika target sudah ada
-                if dest.exists():
-                    dest = INBOX_DIR / f"QUARANTINE-{today_str()}-{item.name}"
-                item.rename(dest)
-                quarantined.append(f"{name} -> SECOND-BRAIN/INBOX/{dest.name}")
-            except Exception as exc:
-                violations.append(f"{name} [GAGAL pindah: {exc}]")
+            if dest.exists():
+                dest = INBOX_DIR / f"QUARANTINE-{today_compact()}-{item.name}"
+            if dry_run:
+                quarantined.append(f"{name} -> SECOND-BRAIN/INBOX/{dest.name} [DRY-RUN]")
+            else:
+                try:
+                    INBOX_DIR.mkdir(parents=True, exist_ok=True)
+                    item.rename(dest)
+                    quarantined.append(f"{name} -> SECOND-BRAIN/INBOX/{dest.name}")
+                except Exception as exc:
+                    violations.append(f"{name} [GAGAL pindah: {exc}]")
         elif item.is_file():
             violations.append(f"{name} [berkas non-standar, perlu tinjauan manual]")
+        elif item.is_dir():
+            violations.append(f"{name}/ [direktori non-standar di root, perlu tinjauan manual]")
 
     return violations, quarantined
 
-# ─── Modul 2: Broken Wikilink Scanner ─────────────────────────────────────────
 
-def scan_broken_wikilinks() -> dict[str, list[str]]:
+# ─── Modul 2: Broken Wikilink Scanner & 3-Tier Triage (Report-Only) ───────────
+
+def scan_wikilinks_and_quotes() -> tuple[dict[str, dict], list[tuple[str, int, str]]]:
     """
-    Pindai seluruh Markdown di SCAN_DIRS dan WIKI_DIR.
-    Returns: dict {target_wikilink: [berkas_sumber, ...]}
+    Pindai seluruh berkas Markdown di SCAN_DIRS + CLAUDE.md.
+    Mengembalikan:
+      - triaged_broken: dict {target: {"tier": 1|2|3, "recommendation": str, "sources": [str]}}
+      - quoted_violations: list [(rel_path, line_no, snippet)]
     """
-    vault_index = build_vault_index(SCAN_DIRS)
-    broken: dict[str, list[str]] = {}
+    vault_index, skill_names, agent_names = build_vault_index(SCAN_DIRS)
+    compact_lookup = {re.sub(r"[-_\s]", "", k): k for k in vault_index if "/" not in k}
 
-    all_scan_paths: list[Path] = []
-    for folder_name in SCAN_DIRS:
-        folder = VAULT / folder_name
-        if folder.exists():
-            for p in folder.rglob("*.md"):
-                # Kecualikan folder LOGS agar laporan masa lalu tidak memicu scan rekursif
-                if "SECOND-BRAIN/LOGS" in str(p).replace("\\", "/"):
-                    continue
-                all_scan_paths.append(p)
-    if WIKI_DIR.exists():
-        for p in WIKI_DIR.rglob("*.md"):
-            if p not in all_scan_paths:
-                all_scan_paths.append(p)
+    scan_paths: list[Path] = []
+    root_claude = VAULT / "CLAUDE.md"
+    if root_claude.exists():
+        scan_paths.append(root_claude)
+    scan_paths.extend(iter_markdown_files(SCAN_DIRS, include_logs=False))
 
-    for md_file in all_scan_paths:
+    raw_broken: dict[str, list[str]] = {}
+    quoted_violations: list[tuple[str, int, str]] = []
+    quote_pattern = re.compile(r'(["\'\`])\[\[([^\]]+)\]\]\1')
+
+    for md_file in scan_paths:
         try:
             content = md_file.read_text(encoding="utf-8", errors="ignore")
         except Exception:
             continue
 
+        rel = md_file.relative_to(VAULT).as_posix()
+
+        # Cek pelanggaran Zero-Quote Policy pada konten non-pagar
+        cleaned = strip_fenced_code_blocks(content)
+        for idx, line in enumerate(cleaned.splitlines(), 1):
+            for match in quote_pattern.finditer(line):
+                quoted_violations.append((rel, idx, match.group(0)))
+
         links = extract_wikilinks(content)
         for link in links:
-            if link in TEMPLATE_PLACEHOLDERS:
+            if link in TEMPLATE_PLACEHOLDERS or link in ROOT_CANONICAL:
                 continue
-            if link in ROOT_CANONICAL:
-                continue
-            if link not in vault_index:
-                rel = str(md_file.relative_to(VAULT)).replace("\\", "/")
-                broken.setdefault(link, [])
-                if rel not in broken[link]:
-                    broken[link].append(rel)
+            target_stem = Path(link).stem.upper() if "/" in link else link
+            if link not in vault_index and target_stem not in vault_index:
+                raw_broken.setdefault(link, [])
+                if rel not in raw_broken[link]:
+                    raw_broken[link].append(rel)
 
-    return broken
+    triaged_broken: dict[str, dict] = {}
+    for link, sources in sorted(raw_broken.items()):
+        compact = re.sub(r"[-_\s]", "", link)
+        if compact in compact_lookup:
+            tier = 1
+            rec = f"Tingkat 1 (Remap): petakan ke `{compact_lookup[compact]}`"
+        elif link in skill_names or link in agent_names or " " in link:
+            tier = 2
+            rec = "Tingkat 2 (Delink): hapus kurung siku ganda (modul skill/agen/frasa kasual)"
+        else:
+            tier = 3
+            rec = f"Tingkat 3 (Kandidat Wiki): kurasi manual ke `SECOND-BRAIN/WIKI/{link}.md`"
 
-# ─── Modul 3: Auto-Stub Generator ─────────────────────────────────────────────
+        triaged_broken[link] = {
+            "tier": tier,
+            "recommendation": rec,
+            "sources": sources,
+        }
 
-def generate_stubs(broken: dict[str, list[str]]) -> list[str]:
-    """
-    Buat berkas canonical stub di SECOND-BRAIN/WIKI/ untuk setiap wikilink rusak.
-    Returns: daftar stub yang berhasil dibuat.
-    """
-    WIKI_DIR.mkdir(parents=True, exist_ok=True)
-    created: list[str] = []
+    return triaged_broken, quoted_violations
 
-    for link_name, sources in broken.items():
-        stub_path = WIKI_DIR / f"{link_name}.md"
-        if stub_path.exists():
-            continue  # Sudah ada, tidak perlu buat ulang
-        content = f"""---
-id: {link_name}
-title: "{link_name.replace('-', ' ').title()}"
-type: concept
-tags:
-  - auto-generated
-  - rintisan
-aliases: []
-created: {today_str()}
-updated: {today_str()}
-status: seed
-summary: Berkas rintisan otomatis untuk konsep {link_name.replace('-', ' ').title()} dari pemindaian wikilink vault.
----
 
-# {link_name.replace('-', ' ').title()}
-
-## 1. Definisi Operasional
-Berkas rintisan ini dibuat secara otomatis oleh `SINKRONISASI-VAULT-HARIAN.py` karena tautan [[{link_name}]] dirujuk dalam dokumen vault berikut tetapi belum memiliki catatan kanonikal permanen:
-
-{chr(10).join(f"- `{s}`" for s in sources)}
-
-## 2. Konteks Penggunaan & Relevansi
-[Belum diisi. Lengkapi catatan konsep ini menggunakan template RAG baku di `TEMPLATES/TEMPLATE-CATATAN-WIKI-RAG.md`.]
-
-## 3. Catatan Terkait / Rujukan Silang
-- [[VAULT-GOVERNANCE]]
-"""
-        try:
-            stub_path.write_text(content, encoding="utf-8")
-            created.append(link_name)
-        except Exception as exc:
-            created.append(f"{link_name} [GAGAL: {exc}]")
-
-    return created
-
-# ─── Modul 4: Git Status ──────────────────────────────────────────────────────
+# ─── Modul 3: Git Status ──────────────────────────────────────────────────────
 
 def git_status() -> dict:
-    """Ambil ringkasan status git vault."""
-    result = {"branch": "unknown", "last_commit": "unknown", "modified": 0,
-              "untracked": 0, "deleted": 0, "error": None}
+    """Ambil ringkasan status repositori git vault."""
+    result = {
+        "branch": "unknown",
+        "last_commit": "unknown",
+        "modified": 0,
+        "untracked": 0,
+        "deleted": 0,
+        "error": None,
+    }
 
-    git_dir = VAULT / ".git"
-    if not git_dir.exists():
+    if not (VAULT / ".git").exists():
         result["error"] = "Repositori git tidak ditemukan."
         return result
 
@@ -265,11 +329,9 @@ def git_status() -> dict:
             return ""
 
     result["branch"] = run_git(["rev-parse", "--abbrev-ref", "HEAD"]) or "unknown"
-    log = run_git(["log", "-1", "--format=%h -- %s (%ai)"])
-    result["last_commit"] = log or "Tidak ada commit"
+    result["last_commit"] = run_git(["log", "-1", "--format=%h -- %s (%ai)"]) or "Tidak ada commit"
 
-    status_lines = run_git(["status", "--short", "--untracked-files=all"]).splitlines()
-    for line in status_lines:
+    for line in run_git(["status", "--short", "--untracked-files=all"]).splitlines():
         if not line.strip():
             continue
         code = line[:2].strip()
@@ -282,79 +344,90 @@ def git_status() -> dict:
 
     return result
 
-# ─── Modul 5: Sweep INBOX ─────────────────────────────────────────────────────
+
+# ─── Modul 4: Sweep INBOX ─────────────────────────────────────────────────────
 
 def sweep_inbox() -> list[str]:
     """Inventaris berkas di INBOX yang belum dikristalisasi."""
     if not INBOX_DIR.exists():
         return []
-    items = [
-        str(f.name) for f in INBOX_DIR.iterdir()
-        if f.is_file() and f.name not in (".gitkeep",)
-    ]
-    return items
+    return sorted(
+        f.name for f in INBOX_DIR.iterdir()
+        if f.is_file() and f.name != ".gitkeep"
+    )
 
-# ─── Modul 6: Log Writer ──────────────────────────────────────────────────────
 
-def write_log(
+# ─── Modul 5: Log Writer ──────────────────────────────────────────────────────
+
+def build_log_markdown(
     violations: list[str],
     quarantined: list[str],
-    broken: dict[str, list[str]],
-    stubs_created: list[str],
+    broken: dict[str, dict],
+    quoted_violations: list[tuple[str, int, str]],
     git: dict,
     inbox_items: list[str],
-) -> Path:
-    LOGS_DIR.mkdir(parents=True, exist_ok=True)
-    log_path = LOGS_DIR / f"DAILY-SYNC-{today_str()}.md"
+) -> tuple[Path, str]:
+    log_filename = f"SYNC-{today_compact()}.md"
+    log_path = LOGS_DIR / log_filename
 
     total_broken = len(broken)
+    total_quoted = len(quoted_violations)
     root_ok = len(violations) == 0 and len(quarantined) == 0
 
+    tier_counts = {
+        1: sum(1 for v in broken.values() if v["tier"] == 1),
+        2: sum(1 for v in broken.values() if v["tier"] == 2),
+        3: sum(1 for v in broken.values() if v["tier"] == 3),
+    }
+
     lines = [
-        f"# LOG SINKRONISASI HARIAN -- {today_str()}",
+        f"# LOG SINKRONISASI HARIAN -- {today_iso()}",
         "",
-        f"**Dieksekusi oleh**: Skrip `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` (otomatis)",
-        f"**Waktu Eksekusi**: {now_iso()}",
-        f"**Vault**: `E:\\WORKSPACE\\MUALNURDARZA`",
+        "**Dieksekusi oleh**: Skrip `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` (mode report-only 3-tingkat)",
+        f"**Waktu Eksekusi**: {now_wib()}",
+        "**Lokasi Vault**: `E:\\WORKSPACE\\MUALNURDARZA`",
         "",
         "---",
         "",
-        "## 1. AUDIT BROKEN WIKILINKS",
+        "## 1. AUDIT BROKEN WIKILINKS & ZERO-QUOTE (REPORT-ONLY)",
         "",
-        f"Pindaian pada: {', '.join(f'`{d}/`' for d in SCAN_DIRS)}, `SECOND-BRAIN/WIKI/`",
+        f"Pindaian pada: `CLAUDE.md`, {', '.join(f'`{d}/`' for d in SCAN_DIRS)} (blok kode berpagar dikecualikan).",
         "",
     ]
 
     if broken:
         lines += [
-            f"**Total tautan rusak: {total_broken}**",
+            f"**Total tautan rusak: {total_broken}** (Tingkat 1 Remap: {tier_counts[1]} | Tingkat 2 Delink: {tier_counts[2]} | Tingkat 3 Kandidat Wiki: {tier_counts[3]})",
             "",
-            "| Wikilink Target | Berkas Sumber |",
-            "| :--- | :--- |",
+            "| Target Tautan | Tingkat & Rekomendasi | Berkas Sumber |",
+            "| :--- | :--- | :--- |",
         ]
-        for link, sources in sorted(broken.items()):
-            src_str = "<br>".join(f"`{s}`" for s in sources)
-            lines.append(f"| [[{link}]] | {src_str} |")
-        lines += [""]
-        if stubs_created:
-            lines += [
-                f"**Stub otomatis dibuat: {len(stubs_created)}**",
-                "",
-                "| Stub Baru |",
-                "| :--- |",
-            ]
-            for s in stubs_created:
-                lines.append(f"| `SECOND-BRAIN/WIKI/{s}.md` |")
-            lines.append("")
+        for link, info in sorted(broken.items()):
+            src_str = "<br>".join(f"`{s}`" for s in info["sources"])
+            lines.append(f"| `{link}` | {info['recommendation']} | {src_str} |")
+        lines.append("")
     else:
         lines += ["**Tidak ada tautan rusak terdeteksi.**", ""]
+
+    if quoted_violations:
+        lines += [
+            f"**Pelanggaran Zero-Quote Policy: {total_quoted}**",
+            "",
+            "| Berkas Sumber | Baris | Pola Terdeteksi |",
+            "| :--- | ---: | :--- |",
+        ]
+        for rel, line_no, snippet in quoted_violations:
+            lines.append(f"| `{rel}` | {line_no} | `{snippet}` |")
+        lines.append("")
+    else:
+        lines += ["**Zero-Quote Policy: BERSIH (0 pelanggaran).**", ""]
 
     lines += [
         "---",
         "",
         "## 2. SWEEP INBOX SECOND BRAIN",
         "",
-        f"Lokasi: `SECOND-BRAIN/INBOX/`",
+        "Lokasi: `SECOND-BRAIN/INBOX/`",
         "",
     ]
     if inbox_items:
@@ -378,14 +451,14 @@ def write_log(
     ]
     if quarantined:
         lines += [
-            f"**{len(quarantined)} berkas liar dikarantina secara otomatis:**",
+            f"**{len(quarantined)} berkas liar dikarantina:**",
             "",
             "| Berkas | Tujuan |",
             "| :--- | :--- |",
         ]
         for q in quarantined:
             parts = q.split(" -> ", 1)
-            lines.append(f"| `{parts[0]}` | `{parts[1] if len(parts)>1 else '-'}` |")
+            lines.append(f"| `{parts[0]}` | `{parts[1] if len(parts) > 1 else '-'}` |")
         lines.append("")
     if violations:
         lines += [
@@ -420,17 +493,16 @@ def write_log(
     if git.get("error"):
         lines += [f"**Catatan**: {git['error']}", ""]
 
-    # Ringkasan eksekutif
     lines += [
         "---",
         "",
         "## 5. RINGKASAN EKSEKUTIF",
         "",
         "```text",
-        f"STATUS VAULT MUALNURDARZA -- {today_str()}",
+        f"STATUS VAULT MUALNURDARZA -- {today_iso()}",
         "=" * 50,
         "",
-        f"[WIKILINKS]  {total_broken} tautan rusak | {len(stubs_created)} stub otomatis dibuat",
+        f"[WIKILINKS]  {total_broken} tautan rusak (T1:{tier_counts[1]} T2:{tier_counts[2]} T3:{tier_counts[3]}) | 0 stub otomatis | {total_quoted} zero-quote",
         f"[INBOX]      {len(inbox_items)} item pending kristalisasi",
         f"[ROOT]       {'BERSIH' if root_ok else str(len(quarantined)) + ' dikarantina, ' + str(len(violations)) + ' perlu tinjauan'}",
         f"[GIT]        Cabang: {git['branch']} | Modified: {git['modified']} | Untracked: {git['untracked']}",
@@ -441,55 +513,70 @@ def write_log(
         "**Squad Execution Log:**",
         "- **Direktorat**: `Direktorat I: Bisnis & Pengetahuan`",
         "- **Agent Pelaksana**: `KURATOR` (Riset, Second Brain, & RAG)",
-        f"- **Tugas**: Sinkronisasi harian otomatis vault MUALNURDARZA tanggal {today_str()}",
-        "- **Skill Terkait**: `SINKRONISASI-VAULT-HARIAN`",
-        f"- **Lokasi Berkas**: `SECOND-BRAIN/LOGS/DAILY-SYNC-{today_str()}.md`",
+        f"- **Tugas**: Sinkronisasi dan audit harian vault MUALNURDARZA tanggal {today_iso()}",
+        "- **Skill Terkait**: `FILE-ORGANIZER`, `WIKI-LINK-RESOLVER`",
+        f"- **Lokasi Berkas**: `SECOND-BRAIN/LOGS/{log_filename}`",
     ]
 
-    log_path.write_text("\n".join(lines), encoding="utf-8")
-    return log_path
+    return log_path, "\n".join(lines) + "\n"
+
 
 # ─── Main ─────────────────────────────────────────────────────────────────────
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Pemeliharaan harian vault MUALNURDARZA (report-only 3-tingkat)."
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Simulasi pemindaian tanpa memindahkan berkas root atau menulis berkas log.",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
-    print(f"[SINKRONISASI-VAULT-HARIAN] Mulai -- {now_iso()}")
+    args = parse_args()
+    mode_label = "DRY-RUN" if args.dry_run else "AKTIF"
+    print(f"[SINKRONISASI-VAULT-HARIAN] Mulai ({mode_label}) -- {now_wib()}")
     print(f"Vault: {VAULT}")
 
-    if not VAULT.exists():
-        print(f"[ERROR] Vault tidak ditemukan: {VAULT}")
-        sys.exit(1)
-
-    print("[1/5] Auto-quarantine root vault...")
-    violations, quarantined = audit_root()
+    print("[1/5] Audit kebersihan root vault...")
+    violations, quarantined = audit_root(dry_run=args.dry_run)
     print(f"      Dikarantina: {len(quarantined)} | Pelanggaran manual: {len(violations)}")
 
-    print("[2/5] Pemindaian broken wikilinks...")
-    broken = scan_broken_wikilinks()
-    print(f"      Ditemukan: {len(broken)} wikilink rusak")
+    print("[2/5] Pemindaian broken wikilinks & zero-quote (report-only)...")
+    broken, quoted_violations = scan_wikilinks_and_quotes()
+    print(f"      Tautan rusak: {len(broken)} | Pelanggaran Zero-Quote: {len(quoted_violations)}")
 
-    print("[3/5] Pembuatan auto-stub...")
-    stubs_created = generate_stubs(broken)
-    print(f"      Stub dibuat: {len(stubs_created)}")
-
-    print("[4/5] Pemeriksaan status git...")
+    print("[3/5] Pemeriksaan status git...")
     git = git_status()
     print(f"      Cabang: {git['branch']} | Modified: {git['modified']} | Untracked: {git['untracked']}")
 
-    print("[5/5] Sweep INBOX...")
+    print("[4/5] Sweep INBOX...")
     inbox_items = sweep_inbox()
     print(f"      INBOX: {len(inbox_items)} item pending")
 
-    print("[6/6] Menulis log...")
-    log_path = write_log(violations, quarantined, broken, stubs_created, git, inbox_items)
-    print(f"      Log: {log_path}")
+    log_path, log_content = build_log_markdown(
+        violations, quarantined, broken, quoted_violations, git, inbox_items
+    )
 
-    print(f"\n[SELESAI] Sinkronisasi vault selesai -- {now_iso()}")
-    # Ringkasan ke stdout untuk scheduled task notification
-    print(f"\nRingkasan:")
-    print(f"  Wikilink rusak  : {len(broken)}")
-    print(f"  Stub dibuat     : {len(stubs_created)}")
+    if args.dry_run:
+        print(f"[5/5] [DRY-RUN] Log tidak ditulis ke disk (target: {log_path})")
+    else:
+        print("[5/5] Menulis log harian...")
+        LOGS_DIR.mkdir(parents=True, exist_ok=True)
+        log_path.write_text(log_content, encoding="utf-8")
+        print(f"      Log: {log_path}")
+
+    print(f"\n[SELESAI] Sinkronisasi vault selesai -- {now_wib()}")
+    print("\nRingkasan:")
+    print(f"  Wikilink rusak  : {len(broken)} (mode report-only, 0 stub otomatis)")
+    print(f"  Zero-Quote      : {len(quoted_violations)} pelanggaran")
     print(f"  INBOX pending   : {len(inbox_items)}")
     print(f"  Root quarantine : {len(quarantined)}")
+    print(f"  Root manual     : {len(violations)}")
+
 
 if __name__ == "__main__":
     main()

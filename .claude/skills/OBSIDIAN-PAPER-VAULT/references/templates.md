@@ -17,34 +17,34 @@ authors: [Family1, Family2, Family3]   # max 5, then "et al."
 journal: "Journal name, or arXiv:XXXX.XXXXX"
 date_published: YYYY-MM-DD
 tags:
-  - 📝Paper
-  - 🤖AI/LLM
-  - 🏥ClinicalReasoning
-status: 🟢Completed
+  - Paper
+  - AI/LLM
+  - ClinicalReasoning
+status: Completed
 aliases:
   - ShortAlias
 ---
 
 # Paper title
 
-📎 **Open the PDF inside Obsidian**: ![[exact_source_filename.pdf]]
+**Open the PDF inside Obsidian**: ![[exact_source_filename.pdf]]
 
-## 📌 One-line summary
+## One-line summary
 Who did what, how, and how much — one sentence, from the text.
 
-## 🎯 Background and aim
+## Background and aim
 * What earlier work left unresolved
 * The problem this paper attacks
 * The hypothesis, if stated
 
-## 🔑 Methods and results
+## Methods and results
 1. **Design**: n, dataset, evaluation protocol — as written in the text
 2. **Main results**: exact figures only (e.g. "accuracy 91.1%", "p < 0.001",
    "median 10, IQR 9–10")
 3. **Comparison**: against baselines or competing models
 4. **Limitations**: the ones the authors state
 
-## 💡 My reading
+## My reading
 * What this implies for my own work — the reader's judgement, not the authors' claims
 * Second implication
 
@@ -62,8 +62,8 @@ Who did what, how, and how much — one sentence, from the text.
 2. **`authors` is a YAML list** of at most five entries; append `et al.` beyond that.
 3. **`date_published` is `YYYY-MM-DD`.** Year-only sources use `YYYY-01-01` with a note in
    the body.
-4. **Tags carry emoji prefixes** — see `tag-vocabulary.md`.
-5. **`status: 🟢Completed`** only once the note is written from verified extracted text.
+4. **Tags use clean text taxonomy (Zero Emoji)** — see `tag-vocabulary.md`.
+5. **`status: Completed`** only once the note is written from verified extracted text.
 6. **The PDF embed is mandatory** and goes directly under the H1, reproducing the source
    filename exactly.
 7. **Every number comes from the extracted text.** Never from model knowledge.
@@ -80,47 +80,47 @@ Save to `<vault>/Concepts/{concept name}.md`.
 title: "Concept name"
 type: concept
 tags:
-  - 🧠Concept
+  - Concept
   - (domain tag)
 aliases:
   - AlternativeName
-status: 🌱Seedling      # 🌱Seedling | 🌿Growing | 🌳Mature
+status: Seedling      # Seedling | Growing | Mature
 ---
 
 # Concept name
 
-## 📖 Definition, in my own words
+## Definition, in my own words
 The reader's understanding, not the textbook phrasing and not a sentence copied from any
 paper. This section is the whole point of the layer.
 
-## 🌐 Why it matters
+## Why it matters
 Why this concept earns attention in this domain — the reader's judgement.
 
-## 📚 Related Literature & How different papers treat it
+## Related Literature & How different papers treat it
 - [[Paper A]] — its treatment, with a specific quoted claim
 - [[Paper B]] — a different angle or method
 - [[Paper C]] — a contrary or complementary position
 
-## 🔗 Related concepts
+## Related concepts
 - [[another atomic concept]] — how they connect
 - [[a concept not yet written]] — related, still a stub
 
-## ❓ Open questions
+## Open questions
 - What remains unanswered about this concept
 - What a future paper would have to show
 
-## 📝 Update log
+## Update log
 - YYYY-MM-DD: drafted from {N} papers
 ```
 
 ### Rules
 
 1. **`type: concept`** separates these from literature notes in every query.
-2. **Status lifecycle** — 🌱Seedling: drafted, ~3 papers. 🌿Growing: 5–10 papers, the reader
-   has edited it. 🌳Mature: 10+ papers, the reader's own position is established.
+2. **Status lifecycle** — Seedling: drafted, ~3 papers. Growing: 5–10 papers, the reader
+   has edited it. Mature: 10+ papers, the reader's own position is established.
 3. **The definition must be rewritten by the reader.** A concept note that is still entirely
-   AI-drafted is a summary, not a second layer. Create it as 🌱Seedling and say so.
-4. **Zero-Quote Wikilinks**: All links to papers and concepts MUST be written as pure, unquoted wikilinks ([[note title]]) placed directly in the note body. NEVER wrap wikilinks in single quotes, double quotes, or backticks ([[...]], [[...]], or `` [[...]] ``).
+   AI-drafted is a summary, not a second layer. Create it as Seedling and say so.
+4. **Zero-Quote Wikilinks**: All links to papers and concepts MUST be written as pure, unquoted wikilinks ([[note title]]) placed directly in the note body. NEVER wrap wikilinks in single quotes, double quotes, or backticks.
 5. **Open questions are never left empty** — one or two minimum. They are the seed of the
    next layer.
 
@@ -128,14 +128,14 @@ Why this concept earns attention in this domain — the reader's judgement.
 
 **Literature notes** — 3–5 keyword concepts, space-separated:
 
-- ✅ `Clinical reasoning GenAI vs physicians.md`
-- ✅ `MAIRA-2 grounded radiology report.md`
-- ❌ `towards accurate differential diagnosis with LLM clinicopathological NEJM.md` (the PDF's full title)
-- ❌ `paper_001.md` (carries no meaning)
+- [OK] `Clinical reasoning GenAI vs physicians.md`
+- [OK] `MAIRA-2 grounded radiology report.md`
+- [HINDARI] `towards accurate differential diagnosis with LLM clinicopathological NEJM.md` (the PDF's full title)
+- [HINDARI] `paper_001.md` (carries no meaning)
 
 **Concept notes** — the concept, with an English alias in parentheses when the field uses one:
 
-- ✅ `Sequential decision-making.md`
-- ✅ `Management reasoning.md`
-- ❌ `Decision making.md` (too general to synthesize)
-- ❌ `SDM.md` (an abbreviation alone)
+- [OK] `Sequential decision-making.md`
+- [OK] `Management reasoning.md`
+- [HINDARI] `Decision making.md` (too general to synthesize)
+- [HINDARI] `SDM.md` (an abbreviation alone)

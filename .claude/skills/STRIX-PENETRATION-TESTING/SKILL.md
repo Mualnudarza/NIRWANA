@@ -11,11 +11,9 @@ Gunakan skill ini ketika pengguna meminta untuk menguji keamanan aplikasi web, m
 
 ## 1. Lokasi Eksekusi & Biner Resmi
 
-Biner mandiri resmi Strix untuk Windows berada di:
-`E:\WORKSPACE\PROJECT\WEB-APPS\STRIX-LAB\strix.exe`
+Gunakan jalur proyek eksternal yang disebutkan secara eksplisit oleh pengguna pada sesi aktif untuk mengakses biner mandiri Strix (`<PATH-STRIX-LAB>\strix.exe`) beserta direktori laporan kerjanya (`<PATH-STRIX-LAB>\`).
 
-Seluruh eksekusi dan laporan tersimpan di direktori kerja:
-`E:\WORKSPACE\PROJECT\WEB-APPS\STRIX-LAB\`
+Dilarang mengakses direktori eksternal di luar `E:\WORKSPACE\MUALNURDARZA` tanpa penyebutan eksplisit oleh pengguna.
 
 ---
 
@@ -32,12 +30,12 @@ Agen WAJIB selalu menggunakan opsi `-n` (*non-interactive/headless*) agar proses
 
 ### A. Audit Aplikasi Lokal / Basis Kode (White-Box Testing)
 ```powershell
-cd E:\WORKSPACE\PROJECT\WEB-APPS\STRIX-LAB
+cd <PATH-STRIX-LAB>
 .\strix.exe -n --target <PATH-TARGET> -m <quick|standard|deep> --max-budget <USD>
 ```
-Contoh untuk mengaudit Supabase Lab:
+Contoh pemindaian cepat terhadap target proyek yang disebutkan eksplisit oleh pengguna:
 ```powershell
-.\strix.exe -n --target E:\WORKSPACE\PROJECT\WEB-APPS\SUPABASE-LAB -m quick --max-budget 0.50
+.\strix.exe -n --target <PATH-TARGET-PROYEK> -m quick --max-budget 0.50
 ```
 
 ### B. Audit Terarah dengan Instruksi Spesifik
@@ -51,7 +49,7 @@ Jika ingin fokus pada kelemahan tertentu (misalnya hak akses data atau otentikas
 ## 4. Struktur Berkas Hasil Audit
 
 Strix menyimpan hasil pemindaian di dalam subfolder berstempel waktu di:
-`E:\WORKSPACE\PROJECT\WEB-APPS\STRIX-LAB\strix_runs\<NAMA-RUN>\`
+`<PATH-STRIX-LAB>\strix_runs\<NAMA-RUN>\`
 
 Berkas utama yang wajib dibaca oleh agen:
 1. `penetration_test_report.md`: Laporan eksekutif naratif menyeluruh.

@@ -1,0 +1,30 @@
+{
+  "claudeMdExcludes": [
+    "E:/WORKSPACE/CLAUDE.md",
+    "E:\\WORKSPACE\\CLAUDE.md",
+    "**/WORKSPACE/CLAUDE.md"
+  ],
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import os,sys,runpy; sys.argv=[sys.argv[0],'prompt']; runpy.run_path(os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or r'E:\\WORKSPACE\\MUALNURDARZA','.claude','hooks','VAULT-ISOLATION-HOOK.py'),run_name='__main__')\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(Read|Grep|Glob|Edit|Write|NotebookEdit|Bash|mcp__workspace__bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import os,sys,runpy; sys.argv=[sys.argv[0],'guard']; runpy.run_path(os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or r'E:\\WORKSPACE\\MUALNURDARZA','.claude','hooks','VAULT-ISOLATION-HOOK.py'),run_name='__main__')\""
+          }
+        ]
+      }
+    ]
+  }
+}

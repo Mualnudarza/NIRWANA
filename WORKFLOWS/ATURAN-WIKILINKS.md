@@ -1,15 +1,15 @@
 # TATA KELOLA WIKILINKS DAN PEMELIHARAAN CATATAN SECOND BRAIN
 
-Dokumen ini memuat aturan resmi tata kelola tautan internal (`[[wikilinks]]`), penamaan entitas, serta protokol resolusi tautan rusak (broken links) atau catatan rintisan kosong (empty stubs) dalam ekosistem Obsidian Second Brain pada vault `MUALNURDARZA`.
+Dokumen ini memuat aturan resmi tata kelola tautan internal Obsidian (*wikilinks* berformat kurung siku ganda), penamaan entitas, serta protokol resolusi tautan rusak (broken links) atau catatan rintisan kosong (empty stubs) dalam ekosistem Obsidian Second Brain pada vault `MUALNURDARZA`.
 
 ---
 
 ## 1. Prinsip Utama & Kebijakan Format
 
 ### 1.1 Zero-Quote Policy
-Tautan internal `[[wikilinks]]` dilarang keras dibungkus dengan tanda petik tunggal (`'...'`) maupun tanda petik ganda (`"..."`).
-- Contoh Benar: `[[PROTOKOL-ROLLBACK]]`, `[[VAULT-GOVERNANCE]]`
-- Contoh Salah: `"[[PROTOKOL-ROLLBACK]]"`, `'[[VAULT-GOVERNANCE]]'`
+Tautan internal berformat kurung siku ganda dilarang keras dibungkus dengan tanda petik tunggal (`'...'`), tanda petik ganda (`"..."`), maupun tanda backtick.
+- Contoh Benar: [[PROTOKOL-ROLLBACK]], [[VAULT-GOVERNANCE]]
+- Contoh Salah: mengapit kurung siku ganda dengan tanda petik ganda (`"`), tanda petik tunggal (`'`), atau backtick di sekitar tautan.
 
 ### 1.2 Konvensi Penamaan Berkas Catatan
 - Huruf kapital penuh (UPPERCASE).
@@ -54,7 +54,7 @@ flowchart TD
 ### Tingkat 1: Remap (Pemetaan Ulang)
 Kondisi: Tautan merujuk pada nama berkas yang salah ketik (typo), variasi penulisan non-kapital, atau sinonim dari konsep yang telah memiliki berkas kanonikal di `SECOND-BRAIN/WIKI/`.
 Tindakan: `KURATOR` langsung memperbarui teks pada berkas sumber agar menunjuk tepat ke nama kanonikal.
-Contoh: `[[protokol-rollback]]` diubah menjadi `[[PROTOKOL-ROLLBACK]]`.
+Contoh: variasi huruf kecil seperti `protokol-rollback` di dalam kurung siku ganda dinormalisasi menjadi [[PROTOKOL-ROLLBACK]].
 
 ### Tingkat 2: Delink (Penghapusan Kurung Tautan)
 Kondisi: Tautan disematkan pada kata-kata percakapan kasual, frasa kerja umum, atau istilah umum yang tidak merepresentasikan entitas atau konsep pengetahuan mandiri.
@@ -86,8 +86,8 @@ status: seed
 [Uraian mengapa konsep ini penting dalam ekosistem sistem atau proyek aktif]
 
 ## 3. Catatan Terkait / Rujukan Silang
-- [[DOKUMEN-TERKAIT-1]]
-- [[DOKUMEN-TERKAIT-2]]
+- [DOKUMEN-TERKAIT-1]
+- [DOKUMEN-TERKAIT-2]
 ```
 
 ---

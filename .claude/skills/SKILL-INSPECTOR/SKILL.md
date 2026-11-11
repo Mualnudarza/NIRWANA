@@ -20,7 +20,7 @@ Jangan mengandalkan skor numerik semata. Skor rendah dapat melewatkan risiko sem
 
 ```text
 Executable : E:\WORKSPACE\MUALNURDARZA\TOOLS\SKILL-SPECTOR\.venv\bin\skillspector
-             (Linux VM path: /sessions/gallant-nice-fermi/mnt/MUALNURDARZA/TOOLS/SKILL-SPECTOR/.venv/bin/skillspector)
+             (Linux VM path: /sessions/<session-id>/mnt/MUALNURDARZA/TOOLS/SKILL-SPECTOR/.venv/bin/skillspector)
 Versi      : SkillSpector v2.12.0
 Repo Asal  : https://github.com/NVIDIA/SkillSpector (clone lokal: TOOLS/SKILL-SPECTOR/)
 Venv       : E:\WORKSPACE\MUALNURDARZA\TOOLS\SKILL-SPECTOR\.venv (Python 3.12, Drive E: only)
@@ -53,7 +53,7 @@ Terima: direktori skill lokal, arsip zip, atau URL repositori. Jika URL diberika
 ### 2. Jalankan Pemindaian Statis
 
 ```bash
-/sessions/gallant-nice-fermi/mnt/MUALNURDARZA/TOOLS/SKILL-SPECTOR/.venv/bin/skillspector \
+/sessions/<session-id>/mnt/MUALNURDARZA/TOOLS/SKILL-SPECTOR/.venv/bin/skillspector \
   scan "$TARGET" \
   --no-llm \
   --format json \
@@ -177,5 +177,5 @@ Nyatakan dengan jelas bahwa tidak ada pemindaian SkillSpector yang berjalan, lal
 
 - [[CLAUDE.md]] -- Pasal 9: Aturan Anti-Bias LLM (Spektrum Engineering)
 - [[DUAL-FRAMEWORK-KARPATHY]] -- Prinsip Think Before Coding & Goal-Driven Execution
-- [[TATA-KELOLA-SISTEM-VAULT]] -- Kebijakan akar vault bersih & isolasi deliverables
+- [[TATA-KELOLA-SISTEM]] -- Kebijakan akar vault bersih & isolasi deliverables
 - Sumber kakas: `TOOLS/SKILL-SPECTOR/`

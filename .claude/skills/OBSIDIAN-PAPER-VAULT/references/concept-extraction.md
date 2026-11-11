@@ -52,12 +52,12 @@ is still a summary wearing a concept note's frontmatter.
 ## Growth stages
 
 ```
-🌱 Seedling   →   🌿 Growing    →   🌳 Mature
+Seedling   →   Growing    →   Mature
   ~3 papers       5–10 papers       10+ papers
   AI-drafted      user-edited       user's own position
 ```
 
-Every note this skill creates starts at 🌱Seedling. Only the user's edits move it along.
+Every note this skill creates starts at Seedling. Only the user's edits move it along.
 
 ## Guarding against sprawl
 

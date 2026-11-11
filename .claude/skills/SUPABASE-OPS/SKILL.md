@@ -11,16 +11,15 @@ Gunakan skill ini ketika pengguna meminta untuk mengelola database Supabase loka
 
 ## 1. Lingkup Proyek & Kebijakan Penyimpanan
 
-Seluruh kode aplikasi web dan konfigurasi Supabase disimpan di luar Vault, tepatnya pada:
-`E:\WORKSPACE\PROJECT\WEB-APPS\<NAMA-PROYEK>\` (contoh: `E:\WORKSPACE\PROJECT\WEB-APPS\SUPABASE-LAB\`)
+Seluruh kode aplikasi web dan konfigurasi runtime Supabase disimpan di direktori proyek eksternal di luar Vault (hanya diakses apabila jalur disebutkan secara eksplisit oleh pengguna dalam sesi aktif).
 
-DILARANG menyimpan runtime database atau folder dependensi di dalam `GLOBAL-VAULT`.
+DILARANG menyimpan runtime database atau folder dependensi di dalam vault `MUALNURDARZA`.
 
 ---
 
 ## 2. Siklus Hidup Container Supabase (Docker)
 
-Semua perintah dijalankan di dalam direktori proyek web terkait:
+Semua perintah dijalankan di dalam direktori proyek web eksternal yang disebutkan eksplisit oleh pengguna:
 
 ```powershell
 # Menyalakan seluruh stack (PostgreSQL, Auth, Studio, Storage)
@@ -105,4 +104,4 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 ## 5. Pemeriksaan Kesehatan & Kepatuhan
 1. Pastikan setiap tabel publik memiliki RLS yang aktif (`ENABLE ROW LEVEL SECURITY`).
 2. Jangan menggunakan `service_role` key di kode frontend browser (hanya gunakan `anon` key di klien publik).
-3. Setelah fitur baru selesai, rekomendasikan pengujian keamanan menggunakan skill `strix-penetration-testing`.
+3. Setelah fitur baru selesai, rekomendasikan pengujian keamanan menggunakan skill `STRIX-PENETRATION-TESTING`.

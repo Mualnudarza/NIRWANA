@@ -71,9 +71,9 @@ Seluruh berkas dokumen kerja yang tercipta secara tidak sengaja di root wajib di
   Mempertahankan format bawaan aplikasi (`.claude`, `.gitignore`, `skills-lock.json`).
 
 ### 2.3 Kebijakan Tautan Internal Obsidian (Obsidian Zero-Quote Policy)
-Seluruh tautan internal format `[[wikilinks]]` dilarang dibungkus oleh tanda petik tunggal (`'...'`) maupun tanda petik ganda (`"..."`).
+Seluruh tautan internal Obsidian berformat kurung siku ganda dilarang dibungkus oleh tanda petik tunggal (`'...'`), tanda petik ganda (`"..."`), maupun tanda backtick.
 *Contoh valid*: Rujuk pada [[ARSITEKTUR-SISTEM]] untuk informasi lanjutan.
-*Contoh terlarang*: Rujuk pada "[[ARSITEKTUR-SISTEM]]" atau '[[ARSITEKTUR-SISTEM]]'.
+*Contoh terlarang*: mengapit tautan [[ARSITEKTUR-SISTEM]] dengan tanda kutip ganda (`"`), tanda kutip tunggal (`'`), atau tanda backtick.
 
 ### 2.4 Larangan Mutlak Karakter Emoji (Zero Emoji Rule)
 Dilarang keras menyematkan karakter emoji atau emoticon apa pun dalam seluruh respon obrolan, berkas Markdown, dokumen deliverable, log harian, maupun diagram sistem.
@@ -104,7 +104,7 @@ flowchart LR
 1. **Capture**: Draf atau ide mentah masuk ke antrean `SECOND-BRAIN/INBOX/`.
 2. **Distill**: Agen `KURATOR` menyaring intisari konsep dan menghilangkan redundansi.
 3. **Crystallize**: Disimpan ke `SECOND-BRAIN/WIKI/` sebagai atomic concept note berjejaring.
-4. **Link**: Dihubungkan ke catatan konsep lain menggunakan tautan `[[wikilinks]]` tanpa tanda petik.
+4. **Link**: Dihubungkan ke catatan konsep lain menggunakan tautan kurung siku ganda (*wikilink*) tanpa tanda petik maupun backtick.
 5. **Preserve**: Perubahan direkam secara atomik ke dalam riwayat repositori Git vault.
 
 ---

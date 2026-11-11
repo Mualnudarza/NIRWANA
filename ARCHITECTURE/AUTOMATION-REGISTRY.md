@@ -26,65 +26,58 @@ flowchart TD
     Trigger --> Script[SCRIPTS/SINKRONISASI-VAULT-HARIAN.py]
     
     Script --> Q[1. Auto-Quarantine Berkas Liar Root]
-    Script --> W[2. Pemindaian Broken Wikilinks]
-    Script --> S[3. Pembuatan Stub Kandidat]
+    Script --> W[2. Pemindaian Broken Wikilinks & Zero-Quote]
+    Script --> S[3. Triase Tautan Rusak 3-Tingkat Report-Only]
     Script --> G[4. Pemeriksaan Status Repositori Git]
-    Script --> L[5. Penulisan Log ke SECOND-BRAIN/LOGS/]
+    Script --> L[5. Penulisan Log ke SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md]
 ```
 
 ### 1.1 Spesifikasi Tugas: `daily-vault-sync` (Target: `daily-vault-maintenance`)
 - **Task ID**: `daily-vault-sync`
-- **Tujuan**: Pemeliharaan berkala kebersihan root vault, audit broken wikilinks, dan penulisan status kesehatan sistem.
+- **Tujuan**: Pemeliharaan berkala kebersihan root vault, audit broken wikilinks & Zero-Quote Policy mode report-only 3-tingkat, sweep INBOX, dan penulisan status kesehatan sistem.
 - **Pemicu (Trigger)**: Terjadwal setiap hari pukul 00:00 WIB (`cronExpression: 0 0 * * *`).
-- **Skrip Entrypoint**: `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py`
+- **Skrip Entrypoint**: `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` (mendukung flag `--dry-run`)
 - **Pelaksana Teknis**: Agen `KURATOR` didukung `PEREKAYASA`.
-- **Cakupan Pembacaan (Read Scope)**: `SECOND-BRAIN/`, `WORKFLOWS/`, `TEMPLATES/`, `DELIVERABLES/`, `ARCHITECTURE/`.
+- **Cakupan Pembacaan (Read Scope)**: `CLAUDE.md`, `SECOND-BRAIN/`, `WORKFLOWS/`, `TEMPLATES/`, `DELIVERABLES/`, `ARCHITECTURE/`.
 - **Cakupan Pengubahan (Write Scope)**:
-  - Pemindahan berkas liar root ke `SECOND-BRAIN/INBOX/`.
-  - Pembuatan berkas stub kandidat di `SECOND-BRAIN/WIKI/`.
-  - Penulisan berkas log di `SECOND-BRAIN/LOGS/DAILY-SYNC-YYYY-MM-DD.md`.
-- **Karakteristik Idempoten**: Dijalankan berulang kali tidak menimbulkan duplikasi stub atau kerusakan berkas.
+  - Pemindahan berkas `.md` liar di root ke `SECOND-BRAIN/INBOX/`.
+  - Penulisan berkas log harian di `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md` (mode report-only; dilarang membuat berkas stub otomatis di `SECOND-BRAIN/WIKI/`).
+- **Karakteristik Idempoten**: Dijalankan berulang kali pada hari yang sama tidak menimbulkan duplikasi stub, duplikasi file, ataupun kerusakan berkas.
 
 ---
 
 ## 2. Kontrol Pengamanan Operasi Mutasi Data (Guardrails)
 
-Setiap otomasi yang memodifikasi sistem berkas wajib menerapkan 8 lapis pengamanan:
+Setiap otomasi yang memodifikasi sistem berkas wajib menerapkan lapisan pengamanan berikut:
 
 1. **Preflight Dynamic Path Check**:
-   Skrip wajib mendeteksi jalur kerja secara dinamis, baik saat berjalan langsung di Windows Host (`E:\WORKSPACE\MUALNURDARZA`) maupun saat dieksekusi di dalam Linux VM (`/sessions/*/mnt/MUALNURDARZA`), tanpa bergantung pada ID sesi statis yang kedaluwarsa.
+   Skrip wajib mendeteksi jalur akar vault secara dinamis berdasar posisi berkas skrip (`Path(__file__).resolve().parent.parent`), baik di Windows Host (`E:\WORKSPACE\MUALNURDARZA`) maupun Linux VM (`/sessions/*/mnt/MUALNURDARZA`), tanpa bergantung pada ID sesi statis.
 2. **Strict Allowlist**:
    Berkas root yang dikecualikan dari karantina didefinisikan secara eksplisit (`ROOT_ALLOWED`):
    `CLAUDE.md`, `.gitignore`, `.gitmodules`, `.mcp.json`, `skills-lock.json`, serta folder bertanda titik dan direktori kanonikal.
-3. **Template Placeholders Exclusion**:
-   Tautan yang bersifat placeholder ilustratif dalam template (misal: `[[DOKUMEN-TERKAIT-1]]`) dikecualikan dari pembuatan stub otomatis.
-4. **Candidate Stub Frontmatter**:
-   Setiap berkas stub yang dibuat otomatis wajib memiliki metadata penanda status draf:
-   ```yaml
-   ---
-   status: stub
-   type: canonical-stub
-   created_at: YYYY-MM-DD HH:MM:SS WIB
-   ---
-   ```
+3. **Template Placeholders & Fenced Code Exclusion**:
+   Blok kode berpagar Markdown (`` ```...``` `` dan `~~~...~~~`) disaring sebelum ekstraksi tautan. Tautan atau placeholder ilustratif di dalam template (misal: `DOKUMEN-TERKAIT-1`, `NAMA-CATATAN-WIKI`, atau sintaks kurung siku di dalam pagar kode Markdown) dikecualikan dari pelaporan tautan rusak dan dilarang dibuatkan berkas stub otomatis.
+4. **Report-Only 3-Tier Triage & Dry-Run Mode**:
+   Skrip beroperasi dalam mode report-only (0 auto-stub di `SECOND-BRAIN/WIKI/`). Setiap tautan rusak diklasifikasikan ke dalam Tingkat 1 (Remap ke berkas eksis termasuk `DELIVERABLES/`), Tingkat 2 (Delink modul skill/agen/frasa kasual), atau Tingkat 3 (Kandidat kurasi manual oleh `KURATOR`), serta mendukung `--dry-run` untuk simulasi non-destruktif.
 5. **Zero Emoji Assertion**:
    Skrip otomasi dilarang keras mencetak atau menuliskan karakter emoji ke stdout maupun berkas log.
 6. **No Secrets Logging**:
-   Log hanya mencatat ringkasan jumlah berkas dan nama tautan, tanpa menyimpan kredensial atau isi dokumen sensitif.
+   Log hanya mencatat ringkasan jumlah berkas dan nama tautan dalam teks berformat backtick tanpa menyimpan kredensial, isi dokumen sensitif, atau tautan hantu berformat kurung siku ganda.
 
 ---
 
-## 3. Protokol Resolusi Broken Wikilinks
+## 3. Protokol Resolusi Broken Wikilinks (Report-Only)
 
 ```mermaid
 flowchart TD
-    Scan[Pemindaian Seluruh Berkas .md] --> Found{Ditemukan Tautan Rusak?}
+    Scan[Pemindaian Seluruh Berkas .md incl DELIVERABLES] --> Strip[Strip Fenced Code Blocks]
+    Strip --> Found{Ditemukan Tautan Rusak?}
     Found -- Tidak --> Clean[Status Bersih / Logged]
-    Found -- Ya --> Classify{Penyebab Link Rusak?}
+    Found -- Ya --> Classify{Triase 3-Tingkat Report-Only}
     
-    Classify -- Salah Ketik / Alias --> Fix[Koreksi Nama atau Tambah Alias]
-    Classify -- Pengetahuan Baru Belum Ada --> Stub[Buat Berkas Stub di WIKI/]
-    Classify -- Template Placeholder --> Skip[Abaikan / Daftarkan Pengecualian]
+    Classify -- Tingkat 1: Typo / Sinonim --> T1[Rekomendasikan Remap di SYNC-YYYYMMDD.md]
+    Classify -- Tingkat 2: Skill / Agen / Frasa Kasual --> T2[Rekomendasikan Delink di SYNC-YYYYMMDD.md]
+    Classify -- Tingkat 3: Konsep Akademik/Bisnis Baru --> T3[Antrekan Kurasi Manual KURATOR ke WIKI/]
 ```
 
 ---

@@ -27,9 +27,9 @@ BOLD='\033[1m'
 NC='\033[0m'
 
 info()  { echo -e "${CYAN}ℹ${NC} $*"; }
-ok()    { echo -e "${GREEN}✓${NC} $*"; }
-warn()  { echo -e "${YELLOW}⚠${NC} $*"; }
-err()   { echo -e "${RED}✗${NC} $*" >&2; }
+ok()    { echo -e "${GREEN}[OK]${NC} $*"; }
+warn()  { echo -e "${YELLOW}[WARN]${NC} $*"; }
+err()   { echo -e "${RED}[ERR]${NC} $*" >&2; }
 
 # ─── Parse flags ──────────────────────────────────────────
 
@@ -338,7 +338,7 @@ await browser2.close();
 // Clean up screenshots
 screenshotPaths.forEach(p => unlinkSync(p));
 
-console.log(`  ✓ PDF saved to: ${OUTPUT_PDF}`);
+console.log(`  [OK] PDF saved to: ${OUTPUT_PDF}`);
 EXPORT_SCRIPT
 
 # ─── Step 3: Install Playwright in temp directory ──────────

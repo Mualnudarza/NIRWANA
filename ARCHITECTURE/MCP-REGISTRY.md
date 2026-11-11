@@ -45,7 +45,7 @@ flowchart TD
 
 ---
 
-## 2. Inventaris Detail Server MCP (9 Server Aktif)
+## 2. Inventaris Detail Server MCP (13 Server Terdaftar)
 
 | ID Server | Tipe Deployment | Jumlah Tools | Klasifikasi Data | Tingkat Risiko | Status Kesehatan |
 |---|---|---|---|---|---|
@@ -58,10 +58,21 @@ flowchart TD
 | `canva` | Remote Plugin | 27 tools | Public/Internal | `R2 - Material Change` | `FUNCTIONAL` |
 | `excalidraw-app-demo`| Desktop Plugin| 2 tools | Public / Z1 | `R0 - Informational` | `FUNCTIONAL` |
 | `mermaid-chart` | Desktop Plugin | 1 tool | Public / Z1 | `R0 - Informational` | `FUNCTIONAL` |
+| `gridcraft` | Local CLI (Biner) | 19 tools | Internal / Z2 | `R2 - Material Change` | `VERIFIED` |
+| `gridcraft-live` | Local GUI (TCP 7979)| 20 tools | Internal / Z2 | `R2 - Material Change` | `VERIFIED` |
+| `wordcraft` | Local CLI (Biner) | 17 tools | Internal / Z2 | `R2 - Material Change` | `VERIFIED` |
+| `wordcraft-live` | Local GUI (TCP 7981)| 17 tools | Internal / Z2 | `R2 - Material Change` | `VERIFIED` |
 
 *Catatan Server `.mcp.json` Lokal:*
+- `gridcraft` (`TOOLS/GRIDCRAFT/gridcraft-cli.exe mcp`): Berstatus `VERIFIED` dan siap beroperasi di mode Headless (in-process Rust calculation engine tanpa jendela GUI).
+- `gridcraft-live` (`TOOLS/GRIDCRAFT/gridcraft-cli.exe mcp --connect 7979`): Berstatus `VERIFIED` dan teruji beroperasi di mode Remote GUI (mengendalikan aplikasi desktop aktif secara real-time via port 7979).
+- `wordcraft` (`TOOLS/WORDCRAFT/wordcraft-cli.exe mcp`): Berstatus `VERIFIED` dan siap beroperasi di mode Headless (engine dokumen Word/PDF native berbasis Rust tanpa jendela GUI).
+- `wordcraft-live` (`TOOLS/WORDCRAFT/wordcraft-cli.exe mcp --connect 7981`): Berstatus `VERIFIED` dan siap beroperasi di mode Remote GUI (mengendalikan aplikasi desktop Word aktif secara real-time via port TCP 7981).
 - `rea` (`cmd.exe /d /c npx -y rea-agents@6.7.0 mcp`): Berstatus `CONFIGURED` pada `.mcp.json`, namun `UNAVAILABLE` pada sesi runtime Claude Desktop saat ini.
 - `exa` (`https://mcp.exa.ai/mcp`): Berstatus `VERIFIED` dan aktif penuh melalui `mcp__exa__web_search_exa` dan `mcp__exa__web_fetch_exa`.
+
+*Kebijakan Isolasi Biner Perkakas Lokal (ADR-003):*
+Seluruh biner eksekutabel perkakas lokal (`TOOLS/GRIDCRAFT/`, `TOOLS/WORDCRAFT/`) bersifat lokal dan diisolasi dari Git via `.gitignore`. Repositori Git hanya mencadangkan skrip setup otomatis (`SCRIPTS/PASANG-GRIDCRAFT.py`, `SCRIPTS/PASANG-WORDCRAFT.py`) dan skrip peluncur (`SCRIPTS/BUKA-GRIDCRAFT.bat`, `SCRIPTS/BUKA-WORDCRAFT.bat`) agar ukuran repositori NIRWANA tetap ringan dan bebas dari pembengkakan blob biner.
 
 ---
 
@@ -79,6 +90,8 @@ Setiap operasi alat dikelompokkan berdasarkan dampak risikonya:
 | `scheduled-tasks`| `create/update_task` | Schedule Mutation | Mengubah jadwal eksekusi cron lokal pengguna. Wajib konfirmasi jadwal. |
 | `exa` | `web_search/fetch_exa` | Search & Fetch | Hasil diperlakukan sebagai data tidak tepercaya (*untrusted data* Z3). |
 | `canva` | `commit-editing-transaction`| External Write | Memerlukan pratinjau dan persetujuan eksplisit sebelum perubahan disimpan permanen. |
+| `gridcraft` / `gridcraft-live` | `read_range`, `write_range`, `format_range`, `insert_chart`, `create_table`, `screenshot` | Spreadsheet & GUI Control | Digunakan oleh PENYUSUN & ANALIS untuk evaluasi formula native, manipulasi workbook XLSX, serta kendali antarmuka desktop live. |
+| `wordcraft` / `wordcraft-live` | `list_commands`, `execute`, `batch`, `type_text`, `select_text`, `inspect_document`, `save_document` | Word & PDF Engine | Digunakan oleh PENYUSUN untuk perakitan dokumen Word (.docx), konversi format, tracked changes, ekspor PDF presisi tinggi, dan kendali GUI desktop live via port 7981. |
 
 ---
 

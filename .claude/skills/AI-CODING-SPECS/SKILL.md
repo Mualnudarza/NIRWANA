@@ -86,10 +86,10 @@ flowchart TD
   4. **Aturan Agen & Mutu**: Ketat/longgar, pengujian, dan penanganan rahasia.
 
 ### Babak 1: Instansiasi Template
-- Salin template dari `TEMPLATES/AI-CODING-SPECS/` ke repositori target:
+- Salin template dari `TEMPLATES/AI-CODING-SPECS/` ke repositori target (hanya apabila jalur proyek eksternal disebutkan eksplisit oleh pengguna):
   - Berkas `AGENTS.md`, `CLAUDE.md`, dan `README.md` ditempatkan di root repositori proyek.
   - Berkas spesifikasi teknis ditempatkan di dalam folder `docs/`.
-  - Berkas salinan kanonikal dicatat di vault pada `DELIVERABLES/<NAMA-PROYEK>/`.
+  - Berkas salinan kanonikal dicatat di vault pada `DELIVERABLES/<NAMA-PROYEK>/` (atau `DELIVERABLES/TEMPORARY/` saat staging).
 
 ### Babak 2: Pengisian Dokumen Berurutan (Sequential Drafting)
 Wajib mengisi dokumen dengan urutan linier tanpa melompat:
@@ -146,4 +146,4 @@ Jika di tengah proses implementasi terdapat kebutuhan perubahan arsitektur, pena
 
 - **Zero Emoji**: Dilarang keras menggunakan karakter emoji atau emoticon apa pun dalam seluruh berkas spesifikasi, diagram, dan antarmuka.
 - **Nilai Deterministik**: Hindari deskripsi ambigu ("bagus", "cepat", "modern"). Gunakan nilai metrik pasti (Hex `#2563EB`, margin `16px`, LCP `< 1.2s`).
-- **Isolasi Folder Proyek**: Kode sumber web apps wajib disimpan di `E:\WORKSPACE\PROJECT\WEB-APPS\<NAMA-PROYEK>\`. Dokumentasi kanonikal diarsipkan di `DELIVERABLES/<NAMA-PROYEK>/`.
+- **Isolasi Folder Proyek**: Kode sumber web apps disimpan di direktori eksternal di luar vault (hanya diakses apabila jalur disebutkan eksplisit oleh pengguna dalam sesi aktif). Dokumentasi kanonikal diarsipkan di `DELIVERABLES/<NAMA-PROYEK>/` (atau `DELIVERABLES/TEMPORARY/`).

@@ -106,7 +106,7 @@ format.
 Roughly one new concept note per 5–7 literature notes is healthy. Faster than that is concept
 inflation, and it shows up as dozens of stub notes the user never edits.
 
-**Gate — before concept notes are presented as done**: concept notes ship as 🌱Seedling with
+**Gate — before concept notes are presented as done**: concept notes ship as Seedling with
 the definition marked as a placeholder, and require user review before they count as the
 reader's own. Say so explicitly when handing them over.
 

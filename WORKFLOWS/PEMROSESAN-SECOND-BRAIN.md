@@ -56,7 +56,7 @@ flowchart TD
 - Syarat Masuk:
   1. Bersifat atomik (fokus pada satu ide/konsep spesifik).
   2. Mandiri (*self-contained*) dan dapat dipahami tanpa membaca seluruh percakapan asal.
-  3. Memiliki minimal satu rujukan silang bermakna `[[wikilinks]]` ke catatan lain.
+  3. Memiliki minimal satu rujukan silang bermakna berformat kurung siku ganda (*wikilink*) ke catatan lain.
   4. Menggunakan penamaan kapital 1-4 kata (`NAMA-KONSEP.md`).
   5. Bebas karakter emoji.
 

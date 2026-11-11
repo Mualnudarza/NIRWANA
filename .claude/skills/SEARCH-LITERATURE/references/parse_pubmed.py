@@ -251,7 +251,7 @@ def parse_efetch(data: str) -> None:
         if abstract:
             print(f"**Abstract**: {shorten(abstract, width=500, placeholder='...')}")
         for note in suspicions:
-            print(f"> ⚠ {note}")
+            print(f"> [PERINGATAN] {note}")
         print()
 
 

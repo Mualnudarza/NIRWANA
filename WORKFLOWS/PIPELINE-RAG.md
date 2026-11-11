@@ -1,6 +1,6 @@
 # ARSITEKTUR DAN TATA KELOLA PIPELINE DUAL-RETRIEVAL RAG
 
-Dokumen ini memuat spesifikasi teknis pipeline Retrieval-Augmented Generation (RAG) ganda (*Dual-Retrieval*) pada vault `MUALNURDARZA`. Pipeline memadukan penelusuran semantik vektor berdimensi tinggi dengan penelusuran graf relasi berbasis `[[wikilinks]]` Obsidian untuk mengeliminasi halusinasi model AI.
+Dokumen ini memuat spesifikasi teknis pipeline Retrieval-Augmented Generation (RAG) ganda (*Dual-Retrieval*) pada vault `MUALNURDARZA`. Pipeline memadukan penelusuran semantik vektor berdimensi tinggi dengan penelusuran graf relasi berbasis tautan kurung siku ganda (*wikilinks*) Obsidian untuk mengeliminasi halusinasi model AI.
 
 ---
 
@@ -68,7 +68,7 @@ Setiap catatan baru yang dimasukkan ke `SECOND-BRAIN/WIKI/` wajib mematuhi struk
    - `# [JUDUL KONSEP]`: Judul utama dokumen.
    - `## 1. Definisi Operasional`: Uraian lugas, definisi teknis, dan esensi konsep (chunk 1).
    - `## 2. Konteks Penggunaan & Relevansi`: Keterkaitan dengan domain kerja, arsitektur, atau studi kasus (chunk 2).
-   - `## 3. Rujukan Terkait / Sitasi`: Daftar tautan graf `[[wikilinks]]` tanpa tanda petik untuk perayapan graf (graph traversal).
+   - `## 3. Rujukan Terkait / Sitasi`: Daftar tautan graf berformat kurung siku ganda tanpa tanda petik maupun backtick untuk perayapan graf (graph traversal).
 
 ---
 

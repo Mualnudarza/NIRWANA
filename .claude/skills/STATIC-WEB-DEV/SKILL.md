@@ -29,8 +29,8 @@ Gunakan skill ini ketika merancang, membangun, memperbaiki, atau mengoptimasi si
 
 ## 1. Aturan Penempatan Berkas & Arsitektur
 
-- Seluruh kode proyek web disimpan di luar Vault: `E:\WORKSPACE\PROJECT\WEB-APPS\<NAMA-PROYEK>\`.
-- Di dalam Vault (`GLOBAL-VAULT\PROJECTS\<NAMA-PROYEK>\`), hanya ditaruh naskah dokumentasi konsep, skema, dan `README.md` (Kartu Indeks Proyek).
+- Seluruh kode proyek web disimpan di direktori proyek eksternal di luar Vault (hanya diakses apabila jalur disebutkan secara eksplisit oleh pengguna dalam sesi aktif).
+- Di dalam Vault (`MUALNURDARZA`), dokumentasi konsep, skema, dan `README.md` ditempatkan di `DELIVERABLES/<NAMA-PROYEK>/` (atau `DELIVERABLES/TEMPORARY/` bila folder belum ditentukan).
 
 ---
 

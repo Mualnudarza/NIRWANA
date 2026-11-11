@@ -4,8 +4,50 @@
     "diagram-design": {
       "source": "cathrynlavery/diagram-design",
       "sourceType": "github",
-      "skillPath": "skills/diagram-design/SKILL.md",
-      "computedHash": "cfa1d67a8d80053c5cbf781e2e504b65b9b2f03431404d672129a085edf2ed6e"
+      "skillPath": ".claude/skills/DIAGRAM-DESIGN/SKILL.md",
+      "computedHash": "94514c3f8857cbfac2b85933340217e8a7dbb182f75bef582b0404cc340b3a71"
+    },
+    "stop-slop": {
+      "source": "hardikpandya/stop-slop (imported via parent workspace)",
+      "sourceType": "local-import",
+      "skillPath": ".claude/skills/STOP-SLOP/SKILL.md",
+      "computedHash": "fb2667830ff6b8728a6a7b9a8a9141e06c1ca937b756711fc6ec283d30c1f9d0"
+    },
+    "ponytail": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/PONYTAIL/SKILL.md",
+      "computedHash": "4ba7c2bc73cdf2938f843a2e343aaf2e06c09e9aea33627f19f300a6cab7a3af"
+    },
+    "ponytail-audit": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/PONYTAIL-AUDIT/SKILL.md",
+      "computedHash": "9de801e62a6dcb7ffa4f079e2c61eb0054a63f6043c9b2b919e98cd578472842"
+    },
+    "ponytail-debt": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/PONYTAIL-DEBT/SKILL.md",
+      "computedHash": "032b86449254eb9b90463a0f673cd52437d8b75eb0d6e1e27a4b601ba8f936ec"
+    },
+    "ponytail-gain": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/PONYTAIL-GAIN/SKILL.md",
+      "computedHash": "d3ca61fd555527aa584c2e33b1eee2fa7a59a0e6e9c0880207bd8b20a9b8b1ee"
+    },
+    "ponytail-help": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/PONYTAIL-HELP/SKILL.md",
+      "computedHash": "7c8811cadac06375d13ba10cf9e8aec32573a5015f375267f559323caf5fd6b2"
+    },
+    "ponytail-review": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/PONYTAIL-REVIEW/SKILL.md",
+      "computedHash": "d5ac0e6f17f6d6aad3dde590f654453aaaa7886e4c1b0031b3a473ba5107c398"
     }
   }
 }

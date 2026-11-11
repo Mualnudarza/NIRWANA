@@ -443,11 +443,11 @@ dark: false
 ### 10.1 What this YAML proves
 
 - `n_zones = 3`, components per zone `= [3, 3, 3]`, custom color count = 1 (SQL Server), focal count = 2 (Shared Drive, LegacyPortal), external count = 2 (Civil Registry, Ministry Partners).
-- Zone widths in canonical: 256 / 360 / 272 ⇒ `viewBox_w = 16 + 256 + 20 + 360 + 20 + 272 + 16 = 960` ✓
-- `viewBox_h = 52 + 360 + 40 + 24 = 500` (no footer bars) ✓
-- Shared Drive (focal) at zone 2, row 0: `x = 340, y = 80, w = 264, h = 68` (focal stretches to 68 to fit 2-line sub) ✓
-- LegacyPortal (focal) at zone 3, row 0: `x = 704, y = 80, w = 208, h = 60` ✓
-- SQL Server (custom olive) at zone 2, row 2: container fill `rgba(122,140,71,0.06)`, stroke `rgba(122,140,71,0.45)`, name text `#7a8c47` ✓
+- Zone widths in canonical: 256 / 360 / 272 ⇒ `viewBox_w = 16 + 256 + 20 + 360 + 20 + 272 + 16 = 960`
+- `viewBox_h = 52 + 360 + 40 + 24 = 500` (no footer bars)
+- Shared Drive (focal) at zone 2, row 0: `x = 340, y = 80, w = 264, h = 68` (focal stretches to 68 to fit 2-line sub)
+- LegacyPortal (focal) at zone 3, row 0: `x = 704, y = 80, w = 208, h = 60`
+- SQL Server (custom olive) at zone 2, row 2: container fill `rgba(122,140,71,0.06)`, stroke `rgba(122,140,71,0.45)`, name text `#7a8c47`
 - Connectors 4, 5 (within zone 2) and 7, 8 (within zone 3) are simple vertical `<line>` elements. Cross-zone connectors take rule-compliant routes (see SKILL.md §6 rules 4 & 5):
   - **All three Survey-side → Shared Drive connectors (C1 / C2 / C3) enter Shared Drive's LEFT edge.** A top-edge entry would push the marker body (7 px back along travel, given `refX = 7`) *inside* the destination box, where the box's paper-fill mask hides it — only a 1-pixel tip would peek above the stroke. Entering the left edge with a right-going path keeps the body outside the box and the arrow visible (~7 px shown to the left of the box edge). The three left-edge attach points are fanned at **y = 108 / 124 / 140** (16-px spacing, well above the 12 px rule-4 minimum).
   - **C1** (Survey → Shared Drive) source y matches landing y: single horizontal `M 252,108 H 340`. No bends needed.
@@ -457,11 +457,11 @@ dark: false
 
 **Marker-visibility rule of thumb:** with the standard arrow marker (`markerWidth = 8`, `refX = 7`), the arrow body extends 7 px *backwards* along the path direction from the endpoint. For the arrow to remain visible, that 7-px tail must sit *outside* the destination box. Translation:
 - Entering a **TOP edge going UP** (path direction up, box below) → body inside box, **only 1 px visible. Avoid this.**
-- Entering a **TOP edge going DOWN** (path direction down, box below) → body above box, ~7 px visible. ✓
-- Entering a **LEFT edge going RIGHT** → body to the left of box, ~7 px visible. ✓
-- Entering a **RIGHT edge going LEFT** → body to the right of box, ~7 px visible. ✓
+- Entering a **TOP edge going DOWN** (path direction down, box below) → body above box, ~7 px visible.
+- Entering a **LEFT edge going RIGHT** → body to the left of box, ~7 px visible.
+- Entering a **RIGHT edge going LEFT** → body to the right of box, ~7 px visible.
 - Entering a **BOTTOM edge going DOWN** (box above) → body inside box, **only 1 px visible. Avoid this.**
-- Entering a **BOTTOM edge going UP** (box above) → body below box, ~7 px visible. ✓
+- Entering a **BOTTOM edge going UP** (box above) → body below box, ~7 px visible.
 
 When the source row matches the destination row's y range (e.g., Survey at y=108 with Shared Drive at y=80–148), prefer **side-edge** entry — a single horizontal path with a fully visible arrow. When the source row is offset, detour through the destination's nearest zone background to enter a side edge rather than approaching a top/bottom edge from the wrong side.
 

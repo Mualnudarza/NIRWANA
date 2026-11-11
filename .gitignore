@@ -10,12 +10,19 @@ __pycache__/
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 
-# Local tool caches & virtual environments
+# Local tool caches, binaries & virtual environments (ADR-003: Tools stay local)
+TOOLS/GRIDCRAFT/
+TOOLS/WORDCRAFT/
 TOOLS/SKILL-SPECTOR/.venv/
 TOOLS/SKILL-SPECTOR/.uv-cache/
+TOOLS/*/*.exe
+TOOLS/*/*.dll
+TOOLS/*/*.zip
+TOOLS/*/*.tar.gz
 
-# Local session settings
+# Local session settings & Vault isolation hook runtime state
 .claude/settings.local.json
+.claude/hooks/.state/
 
 # ==============================================================================
 # NIRWANA ENVIRONMENT ISOLATION RULES (ADR-003)

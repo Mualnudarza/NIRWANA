@@ -96,8 +96,8 @@ Dokumen ini memuat ringkasan konteks, kepemilikan inisiatif, dan peta berkas res
 | 1 | [NAMA-BERKAS.ext] | [MD/DOCX/PDF] | [Deskripsi fungsi dokumen] | [Aktif / Selesai] |
 
 ## 4. Rujukan Konsep dan Wiki Terkait
-- Dokumen Konsep: [[NAMA-CATATAN-WIKI]]
-- Standar Prosedur: [[NAMA-SOP-WORKFLOW]]
+- Dokumen Konsep: [NAMA-CATATAN-WIKI]
+- Standar Prosedur: [NAMA-SOP-WORKFLOW]
 ```
 
 ## 4. Protokol Promosi dan Pemindahan Berkas Staging
@@ -186,5 +186,5 @@ flowchart TD
     D3 -->|"Lolos Verifikasi"| Release
 ```
 
-Rujukan operasional: [[TASK-ROUTER]] dan skill kanonikal `typesafe-ai`.
+Rujukan operasional: modul skill `.claude/skills/TASK-ROUTER/SKILL.md` dan skill kanonikal `typesafe-ai` (tidak ditautkan sebagai wikilink sesuai [[ATURAN-WIKILINKS]] pasal 1.3).
 

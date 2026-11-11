@@ -55,31 +55,31 @@ authors: [Family1, Family2]
 journal: "journal or arXiv id"
 date_published: YYYY-MM-DD
 tags:
-  - 📝Paper
-  - 🤖AI/LLM
+  - Paper
+  - AI/LLM
   - {domain tag}
-status: 🟢Completed
+status: Completed
 aliases:
   - ShortAlias
 ---
 
 # Paper title
 
-📎 **Open the PDF inside Obsidian**: ![[exact_source_filename.pdf]]
+**Open the PDF inside Obsidian**: ![[exact_source_filename.pdf]]
 
-## 📌 One-line summary
+## One-line summary
 
-## 🎯 Background and aim
+## Background and aim
 *
 *
 
-## 🔑 Methods and results
+## Methods and results
 1. **Design**:
 2. **Main results** (figures exactly as the text gives them):
 3. **Comparison**:
 4. **Limitations**:
 
-## 💡 My reading
+## My reading
 *
 *
 

@@ -193,5 +193,5 @@ Untuk sistem informasi korporat atau pengadaan formal yang membutuhkan persetuju
 ## 9. Aturan Kepatuhan Vault
 
 - **Zero Emoji**: Bersih total dari segala bentuk karakter emoji dan emoticon dalam seluruh berkas spesifikasi, diagram, maupun pesan chat.
-- **Obsidian Zero-Quote Policy**: Tautan internal `[[wikilinks]]` dilarang dibungkus tanda petik.
+- **Obsidian Zero-Quote Policy**: Tautan internal kurung siku ganda (wikilinks) dilarang dibungkus tanda petik atau backtick.
 - **Penamaan Berkas**: Gunakan huruf kapital 1-4 kata dipisahkan tanda hubung tunggal.

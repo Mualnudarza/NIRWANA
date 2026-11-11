@@ -25,6 +25,8 @@ Dokumen ini merekam keputusan penting arsitektur sistem, konteks perumusan, alte
 | `ADR-001` | Adopsi Arsitektur Sistem V2 dan Pembentukan Direktori ARCHITECTURE/ | `Accepted` | 2026-11-01 | Inti Sistem, CLAUDE.md, Workflows |
 | `ADR-002` | Pemisahan Tanggung Jawab WORKFLOWS & ARCHITECTURE serta Standardisasi RAG SECOND-BRAIN/WIKI | `Accepted` | 2026-11-01 | WORKFLOWS, WIKI, RAG, Skrip Sinkronisasi |
 | `ADR-003` | Isolasi Repositori Lingkungan AI NIRWANA dan Pengecualian Artefak Deliverables/Biner | `Accepted` | 2026-11-08 | .gitignore, Git Remote, DELIVERABLES, TEMPLATES, SCRIPTS |
+| `ADR-004` | Penegakan Isolasi Akses Vault-Only dan Pemisahan Runtime Junction CLI | `Accepted` | 2026-11-11 | .claude/settings.json, SCRIPTS/VAULT-ISOLATION-HOOK.py, PASANG-JUNCTION-CLAUDE.bat |
+| `ADR-005` | Migrasi SINKRONISASI-VAULT-HARIAN ke Mode Report-Only 3-Tingkat dan Standardisasi Log SYNC-YYYYMMDD | `Accepted` | 2026-11-11 | SCRIPTS/SINKRONISASI-VAULT-HARIAN.py, SECOND-BRAIN/LOGS/, AUTOMATION-REGISTRY.md |
 
 ---
 
@@ -87,8 +89,8 @@ Pada iterasi awal arsitektur MUALNURDARZA, terjadi beberapa kelemahan struktural
    - `ARSITEKTUR-SISTEM.md` (Spesifikasi arsitektur target)
    - `RUNTIME-INVENTORY.md` (Inventaris lingkungan eksekusi aktual)
    - `AGENT-CATALOG.md` (Spesifikasi peran 10 agen spesialis)
-   - `SKILL-REGISTRY.md` (Rekonsiliasi 48 skill global dan 44 skill lokal)
-   - `MCP-REGISTRY.md` (Katalog 9 server MCP dan matriks izin operasi)
+   - `SKILL-REGISTRY.md` (Rekonsiliasi registri skill global dan skill lokal)
+   - `MCP-REGISTRY.md` (Katalog server MCP dan matriks izin operasi)
    - `SECURITY-GOVERNANCE.md` (Zona kepercayaan Z0-Z4 dan klasifikasi data)
    - `VAULT-GOVERNANCE.md` (Tata kelola folder, penamaan, dan Obsidian rules)
    - `AUTOMATION-REGISTRY.md` (Katalog tugas terjadwal dan guardrails)
@@ -118,7 +120,7 @@ Pada iterasi awal arsitektur MUALNURDARZA, terjadi beberapa kelemahan struktural
 - **Komponen Terdampak**: `.gitignore`, Git Remote `origin`, `DELIVERABLES/`, `RESOURCE/`, `TEMPLATES/`, `SCRIPTS/`
 
 ### 1. Konteks Masalah
-1. Pengguna memerlukan cadangan (*backup*) lingkungan kerja sistem AI (definisi 10 Agen, 44 Skill, SOP Workflows, blueprint Architecture, Second Brain, template kode, dan skrip utilitas) ke repositori GitHub `https://github.com/Mualnudarza/NIRWANA.git`.
+1. Pengguna memerlukan cadangan (*backup*) lingkungan kerja sistem AI (definisi 10 Agen, seluruh modul Skill di `.claude/skills/`, SOP Workflows, blueprint Architecture, Second Brain, template kode, dan skrip utilitas) ke repositori GitHub `https://github.com/Mualnudarza/NIRWANA.git`.
 2. Repositori kerja lokal sebelumnya memuat artefak proyek di folder `DELIVERABLES/` (termasuk puluhan berkas PDF tesis) dan folder `RESOURCE/` serta `TEMPLATES/DOKUMEN-TRAINING/` yang berukuran besar (>1 GB) dalam format dokumen biner (.docx, .pdf, .xlsx).
 3. Mendorong seluruh direktori vault secara membabi-buta ke GitHub akan membebani bandwidth, melanggar batas ukuran wajar repositori, serta mencampurkan lingkungan AI (*Environment*) dengan berkas hasil kerja klien/pribadi (*Deliverables*).
 4. Terdapat 16 berkas skrip Python pengujian sementara di root direktori yang mengotori struktur repositori.
@@ -148,6 +150,54 @@ Pada iterasi awal arsitektur MUALNURDARZA, terjadi beberapa kelemahan struktural
 ### 4. Konsekuensi dan Dampak
 - **Positif**: Repositori GitHub NIRWANA berukuran sangat ramping (~16 MB), bersih dari artefak biner dan deliverable, cepat di-clone, serta berfungsi murni sebagai cadangan lingkungan sistem AI.
 - **Negatif / Mitigasi**: Pengguna harus mengelola cadangan berkas deliverable dan materi biner (RESOURCE) secara terpisah di luar repositori Git NIRWANA.
+
+---
+
+## ADR-004: Penegakan Isolasi Akses Vault-Only dan Pemisahan Runtime Junction CLI
+
+- **Status**: `Accepted`
+- **Tanggal**: 2026-11-11
+- **Pemilik Keputusan**: ORKESTRATOR & PEREKAYASA
+- **Komponen Terdampak**: `E:\WORKSPACE\CLAUDE.md`, `.claude/settings.json`, `SCRIPTS/VAULT-ISOLATION-HOOK.py`, `SCRIPTS/PASANG-ISOLASI-VAULT.ps1`, `SCRIPTS/PASANG-JUNCTION-CLAUDE.bat`, `SCRIPTS/ARSIP-SESI-CLI.ps1`, `.gitignore`
+
+### 1. Konteks Masalah
+1. Induk direktori `E:\WORKSPACE\CLAUDE.md` dan `E:\WORKSPACE\.claude\settings.local.json` ikut terbaca ke konteks sesi dan mengizinkan baca/tulis lintas direktori di luar vault.
+2. Junction menyeluruh `C:\Users\DARWANZA\.claude -> E:\WORKSPACE\MUALNURDARZA\.claude` mencampurkan state runtime CLI (`projects/`, `history.jsonl`, `session-env/`, cache plugin) ke dalam folder `.claude/` vault.
+3. Tidak ada penegak deterministik di level hook yang memblokir akses ke folder di luar `E:\WORKSPACE\MUALNURDARZA` kecuali saat jalur eksternal disebutkan eksplisit oleh pengguna.
+
+### 2. Keputusan yang Diambil
+1. **Penegakan Hook Deterministik (`UserPromptSubmit` + `PreToolUse`)**:
+   - `SCRIPTS/VAULT-ISOLATION-HOOK.py` mencatat jalur eksternal eksplisit yang disebut pengguna dalam sesi aktif ke `.claude/hooks/.state/<session-id>.json` (diabaikan di `.gitignore`).
+   - Seluruh operasi `Read`, `Grep`, `Glob`, `Edit`, `Write`, `NotebookEdit`, `Bash`, dan `mcp__workspace__bash` di luar `E:\WORKSPACE\MUALNURDARZA` ditolak otomatis kecuali jalur tersebut cocok dengan jalur yang diizinkan pada sesi berjalan.
+   - `SCRIPTS/PASANG-ISOLASI-VAULT.ps1` memasang `.claude/settings.json` (termasuk `claudeMdExcludes` atas `E:/WORKSPACE/CLAUDE.md`) dan membersihkan izin liar pada `E:\WORKSPACE\.claude\settings.local.json`.
+2. **Netralisasi Instruksi Induk**:
+   - `E:\WORKSPACE\CLAUDE.md` dinetralkan menjadi pemberitahuan isolasi yang menunjuk tunggal ke `E:\WORKSPACE\MUALNURDARZA\CLAUDE.md`.
+3. **Pemisahan Junction CLI (`E:\WORKSPACE\.system-claude\CLI`)**:
+   - `SCRIPTS/PASANG-JUNCTION-CLAUDE.bat` memindahkan target utama `C:\Users\DARWANZA\.claude` ke direktori netral `E:\WORKSPACE\.system-claude\CLI` serta menautkan `.claude\agents` dan tiap folder di `.claude\skills\*` secara selektif ke vault.
+   - `SCRIPTS/ARSIP-SESI-CLI.ps1` menyediakan arsip sesi historis dengan mode `-DryRun` sambil mempertahankan sesi `MUALNURDARZA` dan 4 proyek aktif `WEB-APPS` (`DANARA`, `TERNAKSI`, `TAKARA Laravel Version`, `WABA`).
+
+### 3. Konsekuensi dan Dampak
+- **Positif**: Isolasi baca/tulis berbasis `E:\WORKSPACE\MUALNURDARZA` terjaga secara deterministik di Claude Code CLI maupun Cowork, sekaligus menghilangkan pencemaran state runtime CLI di dalam repositori vault.
+- **Negatif / Mitigasi**: Pemasangan `settings.json`, junction NTFS, dan arsip sesi CLI memerlukan eksekusi satu kali skrip `.bat`/`.ps1` di host Windows.
+
+---
+
+## ADR-005: Migrasi SINKRONISASI-VAULT-HARIAN ke Mode Report-Only 3-Tingkat dan Standardisasi Log SYNC-YYYYMMDD
+
+- **Status**: `Accepted`
+- **Tanggal**: 2026-11-11
+- **Pemilik Keputusan**: KURATOR & PEREKAYASA
+- **Komponen Terdampak**: `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py`, `SECOND-BRAIN/LOGS/`, `ARCHITECTURE/AUTOMATION-REGISTRY.md`, `WORKFLOWS/TATA-KELOLA-SISTEM.md`
+
+### 1. Konteks Masalah
+1. Skrip lama menghasilkan berkas rintisan (`status: seed`) secara otomatis sehingga memicu *false positive* di `SECOND-BRAIN/WIKI/` dari contoh di dalam blok kode atau placeholder template.
+2. Pemindaian sebelumnya belum menyaring blok kode berpagar Markdown (` ``` ` / `~~~`) dan melewatkan folder `DELIVERABLES/`.
+3. Nama log harian `DAILY-SYNC-YYYY-MM-DD.md` melanggar konvensi penamaan 1-4 kata berbatas tanda hubung tunggal (`SYNC-YYYYMMDD.md`), dan beberapa log historis memuat tautan kurung siku ganda yang menciptakan simpul hantu di Obsidian.
+
+### 2. Keputusan yang Diambil
+1. Mengubah `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` ke mode *report-only* dengan klasifikasi triase 3-tingkat (Tingkat 1 Remap, Tingkat 2 Delink, Tingkat 3 Kandidat Wiki), menyaring blok kode berpagar, mengaudit Zero-Quote Policy, serta menambahkan opsi `--dry-run`.
+2. Mengganti format berkas log harian menjadi `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md` dengan nama target terformat backtick agar log tidak pernah melahirkan tautan rusak baru.
+3. Memigrasikan seluruh 9 log historis dan menyelaraskan jadwal task `daily-vault-sync` agar memakai jalur dinamis tanpa ketergantungan path hardcoded.
 
 ---
 

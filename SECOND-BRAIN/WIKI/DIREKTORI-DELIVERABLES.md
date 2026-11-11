@@ -16,10 +16,11 @@ Tabel berikut menyajikan seluruh direktori inisiatif yang aktif di dalam folder 
 | 2 | `DWP-KNOWLEDGE-BASE/` | Pengembangan basis pengetahuan terpusat, manual operasional, dan dokumentasi sistem organisasi DWP. | Manajemen Operasional DWP | KURATOR, ANALIS | [[DWP-KNOWLEDGE-BASE]], [[DWP-DOKUMEN-INDUK]] |
 | 3 | `MCP-MERMAID/` | Eksplorasi rekayasa dan pengujian server Model Context Protocol (MCP) untuk visualisasi diagram Mermaid interaktif. | Tim Arsitektur & Rekayasa | PEREKAYASA, VISUALISATOR | [[ARSITEKTUR-SISTEM]] |
 | 4 | `TATA-KELOLA-DASARIA/` | Tata kelola mutu kelembagaan Dasaria, perumusan standar operasional prosedur (SOP), dan kepatuhan dokumen formal. | Pimpinan Eksekutif Dasaria | ANALIS, PENYUSUN, AUDITOR | [[DWP-MANUAL-MUTU]], [[DWP-SOP]] |
-| 5 | `TESIS-S2-MANAJEMEN/` | Naskah akademik, instrumen penelitian, telaah literatur, dan metodologi riset tesis Magister Manajemen (Customer Perceived Value). | Dewan Pembimbing & Peneliti | KURATOR, ANALIS | [[OBSIDIAN-PAPER-VAULT]] |
+| 5 | `TESIS-S2-MANAJEMEN/` | Naskah akademik, instrumen penelitian, telaah literatur, dan metodologi riset tesis Magister Manajemen (Customer Perceived Value). | Dewan Pembimbing & Peneliti | KURATOR, ANALIS | [[CUSTOMER-PERCEIVED-VALUE]], [[THEMATIC-ANALYSIS]] |
 | 6 | `TATA-KELOLA-RETENSI-KOHORT/` | Pemodelan proses bisnis BPMN 2.0 untuk tata kelola monitoring, investigasi, dan tindak lanjut retensi kohort P1-P4. | Aul / Tim Retensi & BP (HRBP) | VISUALISATOR, AUDITOR | [[SOP-PEMODELAN-BPMN]] |
 | 7 | `KATALIS/` | Platform portal terpadu instrumen sistematis, pemodelan proses bisnis BPMN 2.0, dan simulasi token dinamis 100% lokal offline. | Mualnudarza / Inisiator | ORKESTRATOR, PEREKAYASA, ANALIS | [[KERANGKA-SPESIFIKASI-AI-CODING]] |
 | 8 | `MANAGERIAL-ECONOMICS/` | Analisis struktur pasar lanjutan, strategi oligopoli duopoli minimarket (Indomaret vs Alfamart), efisiensi skala-cakupan, dan panduan presentasi manajerial. | Tim Mahasiswa Magister Manajemen / Peneliti | ANALIS, PENYUSUN | [[ANALISIS-STRUKTUR-PASAR]] |
+| 9 | `EVALUASI-KUALITAS-NICE/` | Penyelarasan evaluasi kualitas Work Order (WO) instalasi PSB pada sistem NICE (unit CUNI), pemetaan 5 kriteria abnormal, serta program pilot penurunan kasus ODP tidak terkunci rapat hingga maksimal 5%. | Pak Risa (Direktur BS), Tim CUNI, Mas Hasan, Mas Wawan, PA | ANALIS, AUDITOR | [[DWP-SOP]] |
 
 ## 2. Kamus Konteks Cepat Tiap Inisiatif
 
@@ -59,7 +60,7 @@ Bagian ini menyediakan ringkasan singkat konteks strategis untuk masing-masing i
 ### 2.7 Inisiatif KATALIS
 - Jalur Penyimpanan: `DELIVERABLES/KATALIS/`
 - Konteks Bisnis: Platform portal terpadu instrumen sistematis, pemodelan proses bisnis OMG BPMN 2.0, simulasi token interaktif, dan penyimpanan 100% lokal offline di hosting statis GitHub Pages.
-- Karakteristik Berkas: Spesifikasi sistem arsitektur kanonikal (`SPESIFIKASI-SISTEM-KATALIS.md`) dan ringkasan eksekutif (`README.md`) yang tersinkronisasi dengan berkas spesifikasi proyek di `PROJECT/WEB-APPS/KATALIS/docs/`.
+- Karakteristik Berkas: Spesifikasi sistem arsitektur kanonikal (`SPESIFIKASI-SISTEM-KATALIS.md`) dan ringkasan eksekutif (`README.md`) yang tersinkronisasi dengan berkas spesifikasi pada repositori kode eksternal KATALIS (di luar vault, hanya diakses apabila jalur disebutkan eksplisit oleh pengguna).
 - Rujukan Konsep: [[KERANGKA-SPESIFIKASI-AI-CODING]], [[SOP-SPESIFIKASI-SISTEM]]
 
 ### 2.8 Inisiatif Managerial Economics
@@ -67,6 +68,12 @@ Bagian ini menyediakan ringkasan singkat konteks strategis untuk masing-masing i
 - Konteks Bisnis: Analisis struktur pasar lanjutan studi kasus persaingan duopoli ritel modern (Indomaret vs Alfamart) untuk mata kuliah Ekonomi Manajerial jenjang Magister Manajemen.
 - Karakteristik Berkas: Dokumen analisis komprehensif (`ANALISIS-STRUKTUR-PASAR.md`), ringkasan materi format ADHD (slide 1-12 & 17-18), bedah mendalam teori dan empiris (slide 13-16), naskah *speaker notes* verbatim, skrip darurat saat *blank*, dan simulasi pertanyaan kritis dosen beserta berkas ringkasan eksekutif (`README.md`).
 - Rujukan Konsep: [[ANALISIS-STRUKTUR-PASAR]]
+
+### 2.9 Inisiatif Evaluasi Kualitas NICE
+- Jalur Penyimpanan: `DELIVERABLES/EVALUASI-KUALITAS-NICE/`
+- Konteks Bisnis: Evaluasi baseline kualitas WO PSB pada sistem NICE (~700-800 WO; 197 normal; ~60-70% abnormal) dan akselerasi pilot project penurunan temuan `ODP terkunci dan terputar rapat` dari ~15% (115/800) ke maksimal 5% dalam satu periode sebelum eskalasi ke BOD.
+- Karakteristik Berkas: Notulensi rapat resmi format Guidebook MoM v2.0 (`MOM-EVALUASI-KUALITAS-NICE.md`) dilengkapi klasifikasi 5 kriteria abnormal, diagram alur eskalasi Mermaid, RCA 5 Whys awal, register item konfirmasi ASR, serta ringkasan inisiatif (`README.md`).
+- Rujukan Konsep: [[DWP-SOP]]
 
 ## 3. Protokol Penambahan Inisiatif Baru
 

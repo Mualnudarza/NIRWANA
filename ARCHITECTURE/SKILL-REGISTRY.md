@@ -20,23 +20,24 @@ Dokumen ini merekonsiliasi seluruh modul kemampuan (*skills*) di dalam ekosistem
 ## 1. Ringkasan Rekonsiliasi Modul
 
 - **Total Global Skills (Tersedia di Runtime)**: 48 Modul
-  - Modul Bawaan Anthropic / Sistem: 11 Modul
-  - Modul Khusus Vault Terhubung Global: 37 Modul
-- **Total Direktori Lokal di `.claude/skills/`**: 45 Direktori
+  - Modul Bawaan Sistem Saja (tanpa direktori lokal): 11 Modul
+  - Modul Terdaftar Global & Tersedia di Disk Lokal (`36 Active` + `BRAND-GUIDELINES`): 37 Modul
+- **Total Direktori Lokal di `.claude/skills/`**: 52 Direktori (`46 eksis` + `6 terstaging` di `DELIVERABLES/TEMPORARY/STAGING-CLAUDE/skills/`)
   - Terdaftar dan Aktif di Global: 37 Modul
-  - Modul Khusus Lokal Vault: 8 Modul
+  - Modul Khusus Lokal Vault: 15 Modul (`9 Local Active` + `6 Unverified`)
 
 ```mermaid
 flowchart TD
     Total[Seluruh Modul Kemampuan]
     
     subgraph Global[Global Runtime: 48 Modul]
-        Builtin[Bawaan Sistem: 11 Modul]
-        VaultActive[Aktif dari Vault: 37 Modul]
+        Builtin[Bawaan Sistem Saja: 11 Modul]
+        VaultActive[Tersedia di Vault & Global: 37 Modul]
     end
 
-    subgraph LocalOnly[Hanya di Disk Lokal: 7 Modul]
-        Unverified[Unverified / Belum Aktif di Global]
+    subgraph LocalOnly[Hanya di Disk Lokal Vault: 15 Modul]
+        LocalActive[Local Active: 9 Modul]
+        Unverified[Unverified / Belum Aktif di Global: 6 Modul]
     end
 
     Total --> Global
@@ -100,20 +101,26 @@ flowchart TD
 
 ---
 
-## 3. Modul Skill Lokal Khusus / Tambahan (9 Modul)
+## 3. Modul Skill Lokal Khusus / Tambahan (15 Modul)
 
-Modul-modul ini secara fisik berada di `.claude/skills/` sebagai kapabilitas lokal vault:
+Modul-modul ini secara fisik berada di `.claude/skills/` atau terstaging di `DELIVERABLES/TEMPORARY/STAGING-CLAUDE/skills/` sebagai kapabilitas lokal vault:
 
 | Nama Direktori | Kategori Sasaran | Jalur Fisik | Status | Rekomendasi Tindak Lanjut |
 |---|---|---|---|---|
 | `AI-CODING-SPECS` | Engineering / Workflow | `.claude/skills/AI-CODING-SPECS` | `Local Active` | Protokol gerbang pra-koding The 4 Files Framework dan adopsi template `TEMPLATES/AI-CODING-SPECS/`. |
 | `TYPESAFE-AI` | Workflow / Decision | `.claude/skills/TYPESAFE-AI` | `Local Active` | Model keputusan truth table, System One typed questions, dan perutean agen ORKESTRATOR. |
+| `SKILL-CREATOR` | Workflow / Engineering | `.claude/skills/SKILL-CREATOR` | `Local Active` | Standar rekayasa, audit Zero-Emoji/Zero-Quote, gerbang SKILL-INSPECTOR, dan sinkronisasi registri modul skill. |
+| `STOP-SLOP` | Production / Editing | `.claude/skills/STOP-SLOP` | `Local Active` (Staged) | Menghilangkan pola prosa AI generik dan filler pada dokumen teks berbahasa Inggris/umum (diimpor dari induk workspace). |
+| `PONYTAIL` | Engineering | `.claude/skills/PONYTAIL` | `Local Active` (Staged) | Panduan inti prinsip YAGNI dan pengurangan kompleksitas desain kode. |
+| `PONYTAIL-DEBT` | Engineering / Validation | `.claude/skills/PONYTAIL-DEBT` | `Local Active` (Staged) | Penandaan utang penyederhanaan (*ponytail comments*) dan evaluasi kapan upgrade abstraksi diperlukan. |
+| `PONYTAIL-GAIN` | Engineering | `.claude/skills/PONYTAIL-GAIN` | `Local Active` (Staged) | Estimasi dampak pengurangan kompleksitas dan baris kode sebelum/sesudah penyederhanaan. |
+| `PONYTAIL-HELP` | Workflow | `.claude/skills/PONYTAIL-HELP` | `Local Active` (Staged) | Ringkasan perintah dan panduan penggunaan seluruh keluarga skill `PONYTAIL*`. |
+| `PONYTAIL-REVIEW` | Validation | `.claude/skills/PONYTAIL-REVIEW` | `Local Active` (Staged) | Tinjauan perubahan kode (*diff review*) berbasis ketahanan YAGNI dan standar stdlib-first. |
 | `CONTENT-RESEARCH-WRITER` | Workflow | `.claude/skills/CONTENT-RESEARCH-WRITER` | `Unverified` | Registrasi jika diperlukan riset konten publik. |
 | `D3JS-VISUALIZATION` | Production | `.claude/skills/D3JS-VISUALIZATION` | `Unverified` | Aktifkan untuk visualisasi grafik data tingkat lanjut. |
 | `INVOICE-ORGANIZER` | Workflow | `.claude/skills/INVOICE-ORGANIZER` | `Unverified` | Evaluasi untuk integrasi modul keuangan Danara. |
 | `MCP-BUILDER` | Engineering | `.claude/skills/MCP-BUILDER` | `Unverified` | Berguna saat merancang server MCP lokal kustom. |
 | `SHADCN-UI` | Engineering | `.claude/skills/SHADCN-UI` | `Unverified` | Integrasikan dengan PERANCANG & PEREKAYASA. |
-| `SKILL-CREATOR` | Workflow | `.claude/skills/SKILL-CREATOR` | `Unverified` | Utilitas pembungkus pembuatan modul skill baru. |
 | `WEB-ARTIFACTS-BUILDER` | Production | `.claude/skills/WEB-ARTIFACTS-BUILDER` | `Unverified` | Gunakan bersama `mcp__cowork__create_artifact`. |
 
 ---
@@ -121,8 +128,8 @@ Modul-modul ini secara fisik berada di `.claude/skills/` sebagai kapabilitas lok
 ## 4. Aturan Pemeliharaan Skill
 
 1. **Prinsip Least-Privilege**: Modul skill hanya berisi panduan kerja; eksekusi alat tetap terikat izin runtime.
-2. **Uji Keamanan Wajib**: Modul skill eksternal baru wajib dipindai menggunakan `SKILL-INSPECTOR` (NVIDIA SkillSpector) sebelum diizinkan masuk ke repositori `.claude/skills/`.
-3. **Penyelarasan Lockfile**: Setiap dependensi eksternal wajib dicatatkan pada `skills-lock.json`.
+2. **Uji Keamanan Wajib**: Modul skill eksternal baru wajib dipindai menggunakan `SKILL-INSPECTOR` (NVIDIA SkillSpector) atau tinjauan semantik menyeluruh jika biner venv belum tersedia, serta mematuhi alur `SKILL-CREATOR` sebelum diizinkan masuk ke `.claude/skills/`.
+3. **Penyelarasan Lockfile & Staging Cowork**: Setiap dependensi eksternal wajib dicatatkan pada `skills-lock.json`. Saat `.claude/skills/` berstatus baca-saja di Cowork, pembaruan disimpan ke `DELIVERABLES/TEMPORARY/STAGING-CLAUDE/skills/` lalu diterapkan via `SCRIPTS/PASANG-ISOLASI-VAULT.ps1`.
 
 ---
 

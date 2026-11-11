@@ -1,6 +1,6 @@
 # TATA KELOLA SISTEM DAN ATURAN OPERASIONAL TERPADU VAULT MUALNURDARZA
 
-Dokumen ini memuat aturan baku tata kelola, kebijakan operasional, gaya komunikasi, dan protokol integrasi lintas agen AI dalam ekosistem vault `MUALNURDARZA`. Dokumen ini menyatukan keunggulan operasional lingkungan lama (`GLOBAL-VAULT`) dengan arsitektur 10 Agen Terpadu `MUALNURDARZA`.
+Dokumen ini memuat aturan baku tata kelola, kebijakan operasional, gaya komunikasi, dan protokol integrasi lintas agen AI dalam ekosistem vault `MUALNURDARZA`. Dokumen ini menetapkan standar tunggal operasional terpadu untuk arsitektur 10 Agen `MUALNURDARZA`.
 
 Rujukan kanonikal: [[VAULT-GOVERNANCE]].
 
@@ -53,7 +53,7 @@ flowchart TD
    Dilarang keras menggunakan atau menyematkan karakter emoji maupun emoticon dalam bentuk apa pun di seluruh respon obrolan, berkas teks, diagram alur, maupun dokumen deliverable resmi.
 
 3. **Obsidian Zero-Quote Policy**:
-   Tautan internal `[[wikilinks]]` dilarang dibungkus oleh tanda petik tunggal (`'...'`), tanda petik ganda (`"..."`), maupun tanda backtick (` `...` `).
+   Tautan internal Obsidian berformat kurung siku ganda dilarang dibungkus oleh tanda petik tunggal (`'...'`), tanda petik ganda (`"..."`), maupun tanda backtick.
 
 4. **Clean Deliverable Layer**:
    Dokumen biner resmi yang diekspor untuk pihak luar (.docx, .xlsx, .pptx, .pdf) harus bersih dari sintaks kurung siku wikilink internal Obsidian.
@@ -75,9 +75,8 @@ flowchart TD
    - **Promosi Terarah**: Pemindahan ke folder deliverable definitif (eksis maupun inisiatif baru) hanya dilakukan atas perintah eksplisit pengguna.
    - Penentuan penempatan berkas, pembuatan folder baru, dan penyusunan `README.md` ringkasan konteks 4 bagian wajib mematuhi [[PROTOKOL-ROUTING-TASK]] dan merujuk pada katalog induk [[DIREKTORI-DELIVERABLES]].
 
-4. **Pemisahan Repositori Web Apps**:
-   Seluruh basis kode fisik, node_modules, dan runtime aplikasi web ditempatkan di luar vault pada:
-   `E:\WORKSPACE\PROJECT\WEB-APPS\`.
+4. **Pemisahan & Isolasi Repositori Web Apps (Vault-Only Guardrail)**:
+   Seluruh basis kode fisik, `node_modules`, dan runtime aplikasi web ditempatkan di luar folder vault. Agen di dalam vault `MUALNURDARZA` **DILARANG KERAS** membaca atau menulis berkas proyek di luar `E:\WORKSPACE\MUALNURDARZA`, **KECUALI** apabila pengguna menyebutkan jalur proyek eksternal tersebut secara eksplisit di dalam prompt sesi aktif.
 
 5. **Staging Log Terpadu**:
    - Ide kasar, draf awal, dan kliping informasi masuk ke `SECOND-BRAIN/INBOX/`.
@@ -131,7 +130,7 @@ Setiap akhir respon dari eksekusi tugas oleh agen di Cowork wajib menyematkan fo
 ## 8. Otomasi Scheduled Task Harian
 
 Vault dipelihara secara otomatis oleh task terjadwal `daily-vault-sync` yang berjalan setiap tengah malam (00:00 WIB) untuk:
-1. Memindai dan melaporkan *broken wikilinks*.
+1. Memindai dan mengelompokkan *broken wikilinks* serta pelanggaran *Zero-Quote Policy* melalui triase 3-tingkat mode *report-only* (tanpa pembuatan berkas stub otomatis di `SECOND-BRAIN/WIKI/`).
 2. Memeriksa berkas yang belum diproses di `SECOND-BRAIN/INBOX/`.
 3. Memeriksa kebersihan *root* vault dari berkas liar.
-4. Memeriksa status repositori Git lokal dan mencatat riwayat pembaruan ke `SECOND-BRAIN/LOGS/DAILY-SYNC-YYYY-MM-DD.md`.
+4. Memeriksa status repositori Git lokal dan mencatat riwayat pembaruan ke `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md`.

@@ -185,7 +185,7 @@ Inline editing is a lightweight post-draft affordance. Do not ask the user wheth
 HTML:
 ```html
 <div class="edit-hotzone"></div>
-<button class="edit-toggle" id="editToggle" title="Edit mode (E)">✏️</button>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">Edit</button>
 ```
 
 CSS (visibility controlled by JS classes only):

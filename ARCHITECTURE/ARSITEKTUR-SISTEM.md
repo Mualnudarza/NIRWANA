@@ -768,7 +768,7 @@ MUALNURDARZA/
 
 Dua lokasi berikut harus dibedakan:
 
-- **External Intake (`E:\INBOX` atau mount setara):** lokasi file mentah yang berasal dari pengguna atau sumber luar.
+- **External Intake (sumber eksternal di luar vault, hanya diakses bila jalur disebutkan eksplisit oleh pengguna):** lokasi file mentah yang berasal dari pengguna atau sumber luar.
 - **Knowledge Processing Queue (`SECOND-BRAIN/INBOX/`):** lokasi catatan yang sedang diklasifikasikan, diringkas, atau dikurasi menjadi pengetahuan.
 
 File mentah tidak otomatis dipindahkan menjadi pengetahuan. File yang dicurigai berbahaya ditempatkan dalam proses karantina tersendiri yang memiliki aturan akses dan pemulihan; jangan menyamakan karantina keamanan dengan antrian kurasi pengetahuan.
@@ -810,11 +810,9 @@ Sumber diagram harus disimpan apabila diagram perlu dipelihara. Gambar hasil eks
 
 Otomasi harus deterministik, terbatas, dapat diamati, dan dapat dipulihkan. Penjadwalan tidak sama dengan jaminan keberhasilan eksekusi.
 
-### 10.2 Revisi konsep `daily-vault-sync`
+### 10.2 Penamaan dan ruang lingkup `daily-vault-sync`
 
-Berdasarkan operasi yang pernah dideskripsikan, task tersebut lebih dekat ke pemeliharaan dan pemeriksaan kesehatan Vault daripada sinkronisasi. Karena itu, nama target yang disarankan adalah `daily-vault-maintenance` atau `daily-vault-health-check`.
-
-Nama final ditetapkan setelah memeriksa konfigurasi scheduler dan script aktual. Jangan mengganti nama job aktif sebelum dependensi dan pemanggilnya diketahui.
+Task ID `daily-vault-sync` dipertahankan sebagai identifier operasional untuk pemeliharaan harian vault (audit root, broken wikilinks, dan INBOX dalam mode report-only). Jangan mengubah Task ID aktif tanpa memperbarui seluruh definisi di scheduler dan `ARCHITECTURE/AUTOMATION-REGISTRY.md`.
 
 ### 10.3 Katalog otomasi
 

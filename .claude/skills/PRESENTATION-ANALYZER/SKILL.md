@@ -21,12 +21,12 @@ Slide presentasi bisnis maupun akademik pada umumnya hanya memuat butir-butir ri
      - Ganti kata *"nomenklatur"* menjadi *"istilah baku"* atau *"penamaan"*.
      - Ganti kata *"dekomposisi"* menjadi *"pemecahan tahapan"* atau *"penguraian"*.
 2. **Kebijakan Ketat Tautan Neuron (Strict Anti-Ghost Link Policy)**:
-   - **HANYA Tautkan Simpul yang Nyata Ada di Second Brain**: Sintaks kurung siku ganda [[...]] **HANYA diizinkan** jika berkas catatannya BENAR-BENAR EKSIS di `_SYSTEM/CLAUDE-BRAIN/SECOND-BRAIN/` (`CONCEPTS/`, `DOMAINS/`, atau `ENTITIES/`), seperti [[MANUFAKTUR-DAN-MANAJEMEN-OPERASI]], [[BPMN-2.0]], [[7-QC-TOOLS]], [[MANAJEMEN-KUALITAS-OPERASIONAL]].
-   - **Larangan Mutlak Tanda Petik (Zero-Quote Policy)**: DILARANG KERAS membungkus wikilink dengan tanda petik tunggal (`'`), tanda petik ganda (`"`), atau backtick (`` ` ``) baik di luar maupun di dalam kurung siku ganda. Tautan wajib murni: `[[NAMA-SIMPUL]]`.
+   - **HANYA Tautkan Simpul yang Nyata Ada di Vault**: Sintaks kurung siku ganda hanya diizinkan jika berkas catatannya benar-benar eksis di `SECOND-BRAIN/WIKI/`, `WORKFLOWS/`, `ARCHITECTURE/`, atau `TEMPLATES/` (misalnya tautan ke dokumen kanonikal yang sudah terverifikasi).
+   - **Larangan Mutlak Tanda Petik (Zero-Quote Policy)**: DILARANG KERAS membungkus wikilink dengan tanda petik tunggal (`'`), tanda petik ganda (`"`), atau backtick baik di luar maupun di dalam kurung siku ganda. Tautan wajib murni tanpa pembungkus tambahan.
    - **Prioritas Tautan di Batang Tubuh (Body Links Priority)**: Seluruh relasi pengetahuan dan keterkaitan dokumen wajib ditempatkan pada isi dokumen (body markdown), bukan semata-mata di dalam frontmatter YAML.
-   - **DILARANG KERAS Membungkus Kata Umum atau Istilah Sembarangan**: Dilarang membungkus kata benda umum, istilah asing, nama buku/paper, nama pengarang/tokoh, nama stasiun kerja, judul slide, atau konsep yang belum memiliki berkas catatan Second Brain dengan kurung siku ganda [[...]]. Kata-kata tersebut wajib ditulis sebagai teks biasa, cetak miring (*italics*), atau cetak tebal (**bold**). Pelanggaran aturan ini menyebabkan ratusan simpul hantu (*unresolved broken links*) yang mengotori Graph View Obsidian.
-   - **Daftar Isi Bersih Tanpa Anchor Rusak**: Daftar isi wajib berupa penomoran dan teks bersih profesional tanpa tautan anchor kurung siku ganda [[#...]].
-   - **Diagram Mermaid Bersih**: DILARANG menyematkan kurung siku ganda [[...]] di dalam label kotak diagram Mermaid (`graph TD/LR`, dll.) untuk mencegah kegagalan render (*parse error*).
+   - **DILARANG KERAS Membungkus Kata Umum atau Istilah Sembarangan**: Dilarang membungkus kata benda umum, istilah asing, nama buku/paper, nama pengarang/tokoh, nama stasiun kerja, judul slide, atau konsep yang belum memiliki berkas catatan di `SECOND-BRAIN/WIKI/` dengan kurung siku ganda. Kata-kata tersebut wajib ditulis sebagai teks biasa, cetak miring (*italics*), atau cetak tebal (**bold**). Pelanggaran aturan ini menyebabkan ratusan simpul hantu (*unresolved broken links*) yang mengotori Graph View Obsidian.
+   - **Daftar Isi Bersih Tanpa Anchor Rusak**: Daftar isi wajib berupa penomoran dan teks bersih profesional tanpa tautan anchor berformat kurung siku ganda.
+   - **Diagram Mermaid Bersih**: DILARANG menyematkan kurung siku ganda di dalam label kotak diagram Mermaid (`graph TD/LR`, dll.) untuk mencegah kegagalan render (*parse error*).
    - **Integritas Penulisan Rumus LaTeX**: Seluruh rumus matematika wajib ditulis menggunakan string mentah (*raw string* / escaped) agar tidak terkorupsi oleh karakter kontrol ASCII (`\frac`, `\approx`, `\alpha`, `\bar`, `\times`, `\rho`).
 3. **Larangan Mutlak Emoticon / Emoji**:
    - Dilarang keras menggunakan emoticon atau karakter emoji apa pun di seluruh judul, sub-judul, teks, rumus, maupun tabel. Format tulisan wajib bersih dan profesional.
@@ -94,8 +94,8 @@ Saat pengguna meminta untuk membedah presentasi:
    - **Jika Format PDF**:
      Gunakan pustaka ekstraksi dokumen (`pdfplumber` atau `pypdf`) untuk mengekstrak teks halaman per halaman. Periksa tata letak visual untuk memetakan grafik atau bagan alur.
 2. **Tahap Pencocokan Second Brain & Referensi Eksternal**:
-   - Pindai kata kunci slide terhadap katalog `INDEX-MOC.md` di `_SYSTEM/CLAUDE-BRAIN/SECOND-BRAIN/`.
-   - Tautkan simpul terkait HANYA jika berkasnya sudah eksis di Second Brain (misal: [[MANUFAKTUR-DAN-MANAJEMEN-OPERASI]], [[BPD]], [[TOPSIS]], [[BPMN-2.0]]).
+   - Pindai berkas catatan nyata di `SECOND-BRAIN/WIKI/`, `WORKFLOWS/`, dan `ARCHITECTURE/`.
+   - Tautkan simpul terkait HANYA jika berkasnya sudah eksis di vault (contoh catatan yang terverifikasi eksis di `SECOND-BRAIN/WIKI/`).
    - Dilarang membuat wikilink untuk konsep/istilah yang belum ada filenya.
    - Lakukan penelusuran referensi ringkas untuk memastikan keakuratan kerangka kerja atau formula resmi.
 3. **Tahap Penyusunan Naskah Markdown**:
@@ -103,6 +103,6 @@ Saat pengguna meminta untuk membedah presentasi:
    - Terapkan kebijakan Dual-Track: sajikan framework/matriks untuk topik kualitatif, dan rumus resmi hanya untuk topik kuantitatif. Hindari pemaksaan rumus semu.
    - Pastikan simulasi Q&A defense tersedia untuk poin-poin kritis di setiap slide.
 4. **Tahap Penyimpanan Berkas**:
-   - Simpan berkas hasil bedah ke folder staging harian:
-     `E:\WORKSPACE\GLOBAL-VAULT\DAILY-LOGS/YYYY-MM-DD/PEMBAHASAN-DETAIL-SLIDE-[NAMA-TOPIK].md`
-   - Jika pengguna memberikan instruksi lokasi khusus (misal di folder proyek atau kuliah magister), simpan langsung ke path tujuan tersebut.
+   - Simpan berkas hasil bedah ke folder staging sementara:
+     `DELIVERABLES/TEMPORARY/PEMBAHASAN-DETAIL-SLIDE-[NAMA-TOPIK].md`
+   - Jika pengguna memberikan instruksi lokasi khusus di dalam vault (`DELIVERABLES/<NAMA-PROYEK>/`), simpan langsung ke path tujuan tersebut.
