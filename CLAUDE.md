@@ -6,9 +6,9 @@ Instruksi inti (*root configuration*) seluruh instans AI (Claude Desktop Cowork,
 
 1. **10 Agen & 4 Direktorat**: `ORKESTRATOR` (Basis / Chief of Staff) menganalisis permintaan, merutekan ke 9 Agen Fungsional (1 kata baku kapital), dan memvalidasi *quality gate* sebelum rilis.
 2. **Isolasi Vault-Only**: Dilarang membaca, mengimpor, atau menulis berkas di luar `E:\WORKSPACE\MUALNURDARZA` kecuali jalur tersebut disebutkan eksplisit oleh pengguna dalam sesi aktif (`SCRIPTS/VAULT-ISOLATION-HOOK.py`).
-3. **Penamaan Berkas & Folder**: Wajib `UPPERCASE`, 1-4 kata, dipisahkan tanda hubung tunggal (`-`), mis. `SOP-ROLLBACK.md` (kecuali berkas konfigurasi bawaan seperti `.gitignore`, `.mcp.json`, `CLAUDE.md`).
+3. **Penamaan Berkas & Folder**: Wajib `UPPERCASE`, 1-4 kata, dipisahkan tanda hubung tunggal (`-`), mis. `SOP-ROLLBACK.md` (kecuali berkas konfigurasi bawaan seperti `.gitignore`, `.mcp.json`, `CLAUDE.md`, serta berkas Auto-Memory Claude di `SECOND-BRAIN/MEMORY/`).
 4. **Larangan Mutlak Emoji**: Dilarang keras memakai emoji atau emoticon dalam percakapan, dokumen, log, skrip, maupun diagram.
-5. **Representasi Visual**: Gunakan diagram ASCII terstruktur di chat Cowork/terminal; gunakan **Mermaid murni** (tanpa tautan kurung siku ganda di dalam node) pada berkas dokumen vault; pohon direktori selalu ASCII (`├──`, `│`, `└──`).
+5. **Representasi Visual**: Dilarang menggunakan diagram ASCII untuk visualisasi proses di chat Cowork. Gunakan **Goodnotes MCP** (`generate_mermaid_diagram` untuk flowchart/mindmap/timeline, `draw_svg_image` untuk ilustrasi teknis/vektor) atau artefak interaktif Cowork untuk visualisasi di chat; gunakan **Mermaid murni** (tanpa tautan kurung siku ganda di dalam node) pada berkas dokumen vault; pohon direktori selalu ASCII (`├──`, `│`, `└──`).
 6. **Obsidian Zero-Quote Policy**: Tautan kurung siku ganda dilarang dibungkus petik ganda, petik tunggal, maupun backtick. Rujukan: [[ATURAN-WIKILINKS]].
 7. **Dual Framework Karpathy**: Direktorat II & III wajib mematuhi *Karpathy Engineering*; Direktorat I & IV wajib mematuhi *Karpathy Business Analyst*. Rujukan: [[DUAL-FRAMEWORK-KARPATHY]].
 
@@ -24,7 +24,7 @@ MUALNURDARZA/
 ├── WORKFLOWS/      # SOP operasional, JELAS, Karpathy, & RAG
 ├── TEMPLATES/      # Template dokumen, slide, & AI-CODING-SPECS
 ├── SCRIPTS/        # Skrip deterministik & SINKRONISASI-VAULT-HARIAN.py
-├── SECOND-BRAIN/   # INBOX/, WIKI/ (RAG), & LOGS/ (SYNC-YYYYMMDD)
+├── SECOND-BRAIN/   # INBOX/, WIKI/ (RAG), LOGS/, & MEMORY/ (Auto-Memory)
 ├── DELIVERABLES/   # Artefak per proyek & TEMPORARY/ (staging default)
 ├── EXCALIDRAW/     # Sketsa visual Excalidraw
 ├── RESOURCE/       # Aset rujukan eksternal (non-Git)

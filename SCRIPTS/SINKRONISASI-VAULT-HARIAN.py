@@ -60,11 +60,12 @@ def resolve_vault_root() -> Path:
 
 VAULT = resolve_vault_root()
 SCAN_DIRS = ["SECOND-BRAIN", "WORKFLOWS", "TEMPLATES", "ARCHITECTURE", "DELIVERABLES"]
-SKIP_DIR_NAMES = {"STAGING-CLAUDE", ".git", ".obsidian", ".claude", "TOOLS", "node_modules"}
+SKIP_DIR_NAMES = {"STAGING-CLAUDE", ".git", ".obsidian", ".claude", "TOOLS", "node_modules", "MEMORY"}
 
 WIKI_DIR = VAULT / "SECOND-BRAIN" / "WIKI"
 INBOX_DIR = VAULT / "SECOND-BRAIN" / "INBOX"
 LOGS_DIR = VAULT / "SECOND-BRAIN" / "LOGS"
+MEMORY_DIR = VAULT / "SECOND-BRAIN" / "MEMORY"
 SKILLS_DIR = VAULT / ".claude" / "skills"
 AGENTS_DIR = VAULT / ".claude" / "agents"
 
@@ -137,6 +138,8 @@ def iter_markdown_files(base_dirs: list[str], include_logs: bool = False) -> lis
             dirs[:] = sorted(d for d in dirs if d not in SKIP_DIR_NAMES)
             rel_root = Path(root).relative_to(VAULT).as_posix()
             if not include_logs and (rel_root == "SECOND-BRAIN/LOGS" or rel_root.startswith("SECOND-BRAIN/LOGS/")):
+                continue
+            if rel_root == "SECOND-BRAIN/MEMORY" or rel_root.startswith("SECOND-BRAIN/MEMORY/"):
                 continue
             for fn in sorted(filenames):
                 if fn.endswith(".md"):

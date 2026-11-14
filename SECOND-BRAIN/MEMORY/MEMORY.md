@@ -1,0 +1,24 @@
+- [User Role](user_role.md) — Profil pengguna: Business Analyst, L&D, Operations & Finance, dan Riset Magister.
+- [Dapur Claude State](dapur_claude_state.md) — Status operasional, metrik arsitektur, dan ringkasan ekosistem Claude Cowork.
+- [Genesis Squad State](genesis_squad_state.md) — Struktur arsitektur terpadu 10 Agen MUALNURDARZA dan 4 Direktorat Strategis.
+- [Architecture Vault & Web Apps](architecture_vault_and_web_apps.md) — Pemisahan arsitektur antara vault pengetahuan dan repositori kode web.
+- [Dev Logs Subfolders](dev_logs_thematic_subfolders.md) — Tata kelola pengarsipan log pengembangan tematik di SECOND-BRAIN.
+- [Project ERP Danara](project_erp_ternaksi_danara.md) — Catatan arsitektur dan konteks inisiatif proyek ERP Peternakan Danara.
+- [Daily Activity Pipeline](daily_activity_pipeline.md) — Pipeline aktivitas harian, review inbox, dan kristalisasi catatan.
+- [Neural Second Brain](neural_second_brain.md) — Konsep arsitektur jejaring pengetahuan Second Brain Obsidian.
+- [Reference BPD Standard](reference_bpd_standard.md) — Standar struktur naskah Brainstorming Proposal Document versi 2.0.
+- [Reference Dasaria Formal Doc](reference_dasaria_formal_doc.md) — Standar dokumen formal Dasaria, cover page, watermark, dan tipografi.
+- [Reference Presentation Analyzer](reference_presentation_deep_analyzer.md) — Rujukan metodologi telaah mendalam presentasi eksekutif dan Q&A defense.
+- [Reference Supabase & Strix](reference_supabase_strix_stack.md) — Rujukan arsitektur database Supabase, Docker, dan security pentest Strix.
+- [Reference Web Dev Standards](reference_web_dev_standards.md) — Standar rekayasa aplikasi web TALL Stack dan static site generator.
+- [Reference ReelMimic Studio](reference_direclaud_reelmimic.md) — Rujukan orkestrasi lini produksi video animasi 2D ReelMimic multi-agent.
+- [Reference Presentation Routing](reference_valkonen_ppt_routing.md) — Rujukan penyusunan naskah dan perancangan slide presentasi eksekutif.
+- [Feedback Language Style](feedback_language_style.md) — Panduan gaya komunikasi: santai bersahabat di obrolan, formal di dokumen.
+- [Roast Manual Mutu V2](roast_guidebook_manual_mutu_v2.md) — Catatan evaluasi kritis naskah guidebook manual mutu versi 2.
+- [Roast Manual Mutu V3](roast_guidebook_manual_mutu_v3.md) — Catatan evaluasi kritis naskah guidebook manual mutu versi 3.
+- [Roast Lapor Dosen Rektor](roast_lapor_dosen_rektor.md) — Evaluasi kritis rancangan inisiatif sistem pelaporan dosen dan rektorat.
+- [Vault Restructuring V2 State](vault_restructuring_v2_state.md) — Arsitektur V2 MUALNURDARZA, pemisahan WORKFLOWS vs ARCHITECTURE, dan RAG WIKI.
+- [Roast Tesis Perceived Value](roast_tesis_perceived_value_worthit.md) — Evaluasi kritis rancangan riset magister customer perceived value.
+- [Preferensi Visualisasi Chat](feedback_diagram_format.md) — Gunakan Goodnotes MCP (Mermaid/SVG) di chat; Mermaid murni untuk dokumen vault.
+- [Reference TypeSafe Decision Model](reference_typesafe_decision_model.md) — Rujukan model keputusan TypeSafe System One dan truth table routing agen ORKESTRATOR.
+
