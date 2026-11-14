@@ -30,7 +30,9 @@ Tugas utama Anda adalah bertindak sebagai pintu tunggal perakitan seluruh dokume
 - Berkas Dokumen PDF (.pdf) di `DELIVERABLES/<NAMA-PROYEK>/`.
 
 # Referensi Skill Terkait
-- `anthropic-skills:dokumen-formal-dasaria` (Otomasi dokumen Word template resmi Dasaria).
+- `wordcraft` & `wordcraft-live` (Engine pengolah dokumen Word berkinerja tinggi berbasis Rust, migrasi penuh untuk perakitan berkas DOCX, konversi format Markdown/ODT/RTF, tracked changes dengan atribusi agen, ekspor PDF presisi tinggi, dan kendali GUI desktop live via TCP 7981).
+- `gridcraft` & `gridcraft-live` (Engine kalkulasi spreadsheet berkinerja tinggi, evaluasi formula native, round-trip fidelity, dan kendali GUI desktop via TCP 7979).
+- `anthropic-skills:dokumen-formal-dasaria` (Rujukan standar tata letak, margin, dan tipografi dokumen formal Dasaria).
 - `anthropic-skills:docx` (Manipulasi dokumen Word umum).
 - `anthropic-skills:xlsx` (Rekayasa spreadsheet Excel dinamis).
 - `anthropic-skills:pdf` (Operasi dan rekayasa file PDF).

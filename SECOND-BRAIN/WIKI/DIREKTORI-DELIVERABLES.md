@@ -20,7 +20,8 @@ Tabel berikut menyajikan seluruh direktori inisiatif yang aktif di dalam folder 
 | 6 | `TATA-KELOLA-RETENSI-KOHORT/` | Pemodelan proses bisnis BPMN 2.0 untuk tata kelola monitoring, investigasi, dan tindak lanjut retensi kohort P1-P4. | Aul / Tim Retensi & BP (HRBP) | VISUALISATOR, AUDITOR | [[SOP-PEMODELAN-BPMN]] |
 | 7 | `KATALIS/` | Platform portal terpadu instrumen sistematis, pemodelan proses bisnis BPMN 2.0, dan simulasi token dinamis 100% lokal offline. | Mualnudarza / Inisiator | ORKESTRATOR, PEREKAYASA, ANALIS | [[KERANGKA-SPESIFIKASI-AI-CODING]] |
 | 8 | `MANAGERIAL-ECONOMICS/` | Analisis struktur pasar lanjutan, strategi oligopoli duopoli minimarket (Indomaret vs Alfamart), efisiensi skala-cakupan, dan panduan presentasi manajerial. | Tim Mahasiswa Magister Manajemen / Peneliti | ANALIS, PENYUSUN | [[ANALISIS-STRUKTUR-PASAR]] |
-| 9 | `EVALUASI-KUALITAS-NICE/` | Penyelarasan evaluasi kualitas Work Order (WO) instalasi PSB pada sistem NICE (unit CUNI), pemetaan 5 kriteria abnormal, serta program pilot penurunan kasus ODP tidak terkunci rapat hingga maksimal 5%. | Pak Risa (Direktur BS), Tim CUNI, Mas Hasan, Mas Wawan, PA | ANALIS, AUDITOR | [[DWP-SOP]] |
+| 9 | `EVALUASI-KUALITAS-NICE/` | Penyelarasan evaluasi kualitas WO instalasi PSB sistem NICE (audit aktual 885 WO / 881 valid: 212 normal, 669 abnormal), 4 Klaster 24 Rule Penilaian, penundaan (On-Hold) Opsi 5, monitoring Superset, & matriks survei prioritas/target untuk keputusan rapat User & Direksi. | Pak Risa (Direktur BS), BA, Tim CUNI, Tim BI, Mas Hasan, Mas Wawan, BL, PCO | ANALIS, PENYUSUN, AUDITOR | [[DWP-SOP]] |
+| 10 | `RANCANGAN-DARWANZA/` | Perancangan ekosistem web pribadi 1 domain terpadu multi-subdomain: Nareka (portofolio publik), Danara (keuangan privat), Katalis (tools), dan modul bisnis. | Mualnudarza / Inisiator | ORKESTRATOR, ANALIS, PEREKAYASA, PERANCANG | [[KERANGKA-SPESIFIKASI-AI-CODING]] |
 
 ## 2. Kamus Konteks Cepat Tiap Inisiatif
 
@@ -71,9 +72,15 @@ Bagian ini menyediakan ringkasan singkat konteks strategis untuk masing-masing i
 
 ### 2.9 Inisiatif Evaluasi Kualitas NICE
 - Jalur Penyimpanan: `DELIVERABLES/EVALUASI-KUALITAS-NICE/`
-- Konteks Bisnis: Evaluasi baseline kualitas WO PSB pada sistem NICE (~700-800 WO; 197 normal; ~60-70% abnormal) dan akselerasi pilot project penurunan temuan `ODP terkunci dan terputar rapat` dari ~15% (115/800) ke maksimal 5% dalam satu periode sebelum eskalasi ke BOD.
-- Karakteristik Berkas: Notulensi rapat resmi format Guidebook MoM v2.0 (`MOM-EVALUASI-KUALITAS-NICE.md`) dilengkapi klasifikasi 5 kriteria abnormal, diagram alur eskalasi Mermaid, RCA 5 Whys awal, register item konfirmasi ASR, serta ringkasan inisiatif (`README.md`).
+- Konteks Bisnis: Evaluasi berbasis data aktual kualitas WO PSB pada sistem NICE (`885` WO tercatat; `881` tervalidasi penuh: `212` normal / `24,1%`, `669` abnormal / `75,9%`, `4` pending; `1.560` slot gagal di `24` rule pada `15` cabang dan `50` teknisi), pengelompokan ke **4 Klaster Opsi Solusi** (*Optik*, *Fisik/Kerapian ODP-Modem*, *Foto/Label*, *Splicing*), penundaan **Opsi 5 (Pemisahan Aset)** pada status *On-Hold* hingga verifikasi lapangan `-21.50 dBm` rampung, pemantauan rutin *Superset*, serta **matriks survei keputusan rapat** agar User dan Direksi menentukan prioritas dan target OKR resmi.
+- Karakteristik Berkas: Notulensi rapat resmi (`MOM-EVALUASI-KUALITAS-NICE.md`), arsip Draf 1 (`BPD - OPTIMASI PSB CUNI.docx`), Draf 3 BPD format Markdown (`BPD-OPTIMASI-PSB-CUNI.md`), serta ringkasan inisiatif (`README.md`).
 - Rujukan Konsep: [[DWP-SOP]]
+
+### 2.10 Inisiatif Rancangan Darwanza
+- Jalur Penyimpanan: `DELIVERABLES/RANCANGAN-DARWANZA/`
+- Konteks Bisnis: Perancangan ekosistem web pribadi 1 domain (`darwanza.com`) berbasis subdomain modular yang menyatukan Nareka (portofolio publik), Danara (keuangan privat), Katalis (tools), dan bisnis dengan pemanfaatan dan modifikasi basis data Supabase eksisting KATALIS serta The 4 Files Framework.
+- Karakteristik Berkas: Berkas The 4 Files Framework lengkap (`README.md`, `AGENTS.md`, `CLAUDE.md`, `DOCS/PRD.md`, `DOCS/DESIGN-SYSTEM.md`, `DOCS/ARCHITECTURE.md`, `DOCS/DATABASE-SCHEMA.md`) dan naskah kanonikal `SPESIFIKASI-ARSITEKTUR-DARWANZA.md`.
+- Rujukan Konsep: [[KERANGKA-SPESIFIKASI-AI-CODING]]
 
 ## 3. Protokol Penambahan Inisiatif Baru
 

@@ -1,47 +1,36 @@
-﻿{
-  "mcpServers": {
-    "rea": {
-      "command": "cmd.exe",
-      "args": [
-        "/d",
-        "/c",
-        "npx",
-        "-y",
-        "rea-agents@6.7.0",
-        "mcp"
-      ]
-    },
-    "exa": {
-      "type": "http",
-      "url": "https://mcp.exa.ai/mcp"
-    },
-    "gridcraft": {
-      "command": "E:\\WORKSPACE\\MUALNURDARZA\\TOOLS\\GRIDCRAFT\\gridcraft-cli.exe",
-      "args": [
-        "mcp"
-      ]
-    },
-    "gridcraft-live": {
-      "command": "E:\\WORKSPACE\\MUALNURDARZA\\TOOLS\\GRIDCRAFT\\gridcraft-cli.exe",
-      "args": [
-        "mcp",
-        "--connect",
-        "7979"
-      ]
-    },
-    "wordcraft": {
-      "command": "E:\\WORKSPACE\\MUALNURDARZA\\TOOLS\\WORDCRAFT\\wordcraft-cli.exe",
-      "args": [
-        "mcp"
-      ]
-    },
-    "wordcraft-live": {
-      "command": "E:\\WORKSPACE\\MUALNURDARZA\\TOOLS\\WORDCRAFT\\wordcraft-cli.exe",
-      "args": [
-        "mcp",
-        "--connect",
-        "7981"
-      ]
-    }
-  }
+{
+    "mcpServers":  {
+                       "exa":  {
+                                   "type":  "http",
+                                   "url":  "https://mcp.exa.ai/mcp"
+                               },
+                       "gridcraft":  {
+                                         "command":  "E:\\WORKSPACE\\MUALNURDARZA\\TOOLS\\GRIDCRAFT\\gridcraft-cli.exe",
+                                         "args":  [
+                                                      "mcp"
+                                                  ]
+                                     },
+                       "gridcraft-live":  {
+                                              "command":  "E:\\WORKSPACE\\MUALNURDARZA\\TOOLS\\GRIDCRAFT\\gridcraft-cli.exe",
+                                              "args":  [
+                                                           "mcp",
+                                                           "--connect",
+                                                           "7979"
+                                                       ]
+                                          },
+                       "wordcraft":  {
+                                         "command":  "E:\\WORKSPACE\\MUALNURDARZA\\TOOLS\\WORDCRAFT\\wordcraft-cli.exe",
+                                         "args":  [
+                                                      "mcp"
+                                                  ]
+                                     },
+                       "wordcraft-live":  {
+                                              "command":  "E:\\WORKSPACE\\MUALNURDARZA\\TOOLS\\WORDCRAFT\\wordcraft-cli.exe",
+                                              "args":  [
+                                                           "mcp",
+                                                           "--connect",
+                                                           "7981"
+                                                       ]
+                                          }
+                   }
 }

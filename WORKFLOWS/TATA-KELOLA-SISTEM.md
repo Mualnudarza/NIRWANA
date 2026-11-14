@@ -55,8 +55,8 @@ flowchart TD
 3. **Obsidian Zero-Quote Policy**:
    Tautan internal Obsidian berformat kurung siku ganda dilarang dibungkus oleh tanda petik tunggal (`'...'`), tanda petik ganda (`"..."`), maupun tanda backtick.
 
-4. **Clean Deliverable Layer**:
-   Dokumen biner resmi yang diekspor untuk pihak luar (.docx, .xlsx, .pptx, .pdf) harus bersih dari sintaks kurung siku wikilink internal Obsidian.
+4. **Markdown-First Output & Clean Deliverable Layer**:
+   Seluruh luaran dokumen (termasuk BPD, analisis, notulensi, dan laporan) wajib diserahkan dalam format **Markdown (`.md`) saja** secara default; pembuatan berkas `.docx` dilarang dilakukan kecuali pengguna memerintahkan secara eksplisit. Apabila pengguna meminta ekspor dokumen biner resmi (`.docx`, `.xlsx`, `.pptx`, `.pdf`), berkas tersebut harus bersih dari sintaks kurung siku wikilink internal Obsidian.
 
 ---
 

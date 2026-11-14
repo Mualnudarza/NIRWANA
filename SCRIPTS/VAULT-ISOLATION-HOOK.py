@@ -47,6 +47,9 @@ BARE_SCAN_CMD_RE = re.compile(
 
 
 def _vault_root() -> Path:
+    env_dir = os.environ.get("CLAUDE_PROJECT_DIR")
+    if env_dir and (Path(env_dir) / "CLAUDE.md").is_file():
+        return Path(env_dir).resolve()
     here = Path(__file__).resolve()
     for parent in here.parents:
         if (parent / "CLAUDE.md").is_file() and (parent / ".claude").is_dir():

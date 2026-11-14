@@ -80,7 +80,7 @@ Saat pengguna menanyakan konsep, arsitektur, perbedaan metodologi, atau fungsi a
 
 ## 8. Tata Kelola Sistem, Biner Lokal (ADR-003), & MCP
 
-1. **Komunikasi & Biner**: Bahasa santai-bersahabat di chat; formal membumi bebas sintaks wikilink mentah di deliverable biner (`.docx`/`.xlsx`/`.pptx`/`.pdf`).
+1. **Komunikasi & Format Default Luaran (Markdown-First)**: Bahasa santai-bersahabat di chat; formal membumi bebas sintaks wikilink mentah di deliverable resmi. Seluruh dokumen luaran **wajib dibuat dalam format Markdown (`.md`) saja** secara default; konversi atau pembuatan `.docx` **dilarang dilakukan** kecuali pengguna memerintahkan secara eksplisit untuk membuat `.docx` (karena proses kompilasi `.docx` lambat). Jika `.docx`/biner diminta eksplisit, pastikan bebas sintaks wikilink mentah.
 2. **Isolasi Biner & Web Apps**: Kode web apps disimpan di luar vault; biner di `TOOLS/` dan isi `DELIVERABLES/` diabaikan Git (biner dipulihkan via `SCRIPTS/PASANG-*.py`).
 3. **MCP & Pemeliharaan**: Spreadsheet oleh `ANALIS`/`PENYUSUN` memakai `gridcraft`/`gridcraft-live` (7979); Word/PDF oleh `PENYUSUN` memakai `wordcraft`/`wordcraft-live` (7981); task `daily-vault-sync` menulis `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md`. Rujukan: [[ARSITEKTUR-SISTEM]] dan [[TATA-KELOLA-SISTEM]].
 
