@@ -121,9 +121,9 @@ Aturan ini mencegah tampilan blok kode Mermaid yang tidak terrender pada jendela
 
 | Kebutuhan Pengguna | Bentuk Visualisasi | Fungsi Pembelajaran |
 |:---|:---|:---|
-| Model Mental Sistem | Mermaid flowchart TD / subgraph (dokumen) atau ASCII box (chat) | Memahami interaksi komponen |
-| Urutan Kejadian / Protokol | Mermaid sequenceDiagram (dokumen) atau ASCII sequence (chat) | Memahami aliran data antar-aktor |
-| Prosedur dan Keputusan | Mermaid flowchart diamond (dokumen) atau ASCII branch (chat) | Memahami percabangan kondisi |
+| Model Mental Sistem | Mermaid murni di dokumen; Mermaid Chart MCP di chat | Memahami interaksi komponen |
+| Urutan Kejadian / Protokol | Mermaid sequenceDiagram di dokumen; Mermaid Chart MCP di chat | Memahami aliran data antar-aktor |
+| Prosedur dan Keputusan | Mermaid flowchart di dokumen; Mermaid Chart MCP di chat | Memahami percabangan kondisi |
 | Relasi Entitas Data | Mermaid erDiagram (dokumen) | Memahami hubungan struktural data |
 | Perbandingan Solusi | Tabel Komparasi Markdown | Memahami trade-off secara objektif |
 | Siklus Operasional | Mermaid stateDiagram-v2 (dokumen) | Memahami transisi status |

@@ -810,9 +810,9 @@ Sumber diagram harus disimpan apabila diagram perlu dipelihara. Gambar hasil eks
 
 Otomasi harus deterministik, terbatas, dapat diamati, dan dapat dipulihkan. Penjadwalan tidak sama dengan jaminan keberhasilan eksekusi.
 
-### 10.2 Penamaan dan ruang lingkup `daily-vault-sync`
+### 10.2 Status prosedur `daily-vault-sync`
 
-Task ID `daily-vault-sync` dipertahankan sebagai identifier operasional untuk pemeliharaan harian vault (audit root, broken wikilinks, dan INBOX dalam mode report-only). Jangan mengubah Task ID aktif tanpa memperbarui seluruh definisi di scheduler dan `ARCHITECTURE/AUTOMATION-REGISTRY.md`.
+`daily-vault-sync` tidak memiliki task terjadwal aktif per pemeriksaan 2026-11-16. Scheduler engine tetap tersedia. Skrip pemeliharaan dijalankan manual dan argumen aktual harus diperiksa karena mode normal dapat memindahkan berkas root serta menulis log. Jangan menyatakan task aktif tanpa verifikasi scheduler langsung.
 
 ### 10.3 Katalog otomasi
 

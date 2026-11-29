@@ -25,7 +25,21 @@ Setiap instruksi pengguna didekonstruksi menjadi variabel state berikut:
   * `deliverables_temporary`: Default untuk seluruh luaran resmi stakeholder jika pengguna **tidak menyebutkan folder tujuan spesifik** (`DELIVERABLES/TEMPORARY/<NAMA-BERKAS>`). Dilarang membuat subfolder baru secara sepihak.
   * `deliverables_project`: Luaran resmi yang foldernya **secara eksplisit ditentukan** oleh pengguna atau dipromosikan (`DELIVERABLES/<NAMA-PROYEK>/<NAMA-BERKAS>`).
 
-### 1.2 Tabel Kebenaran (Truth Table) Penugasan Agen
+### 1.2 Standar Routing, Delegasi, dan Pelaporan
+
+Sebelum pekerjaan besar, rangkum tujuan, cakupan, dan hasil yang diharapkan lalu minta konfirmasi. Delegasikan pekerjaan multi-domain, audit luas/banyak berkas, atau bagian independen yang dapat berjalan paralel. Tugas sederhana/satu-domain ditangani langsung; pilih agen berdasarkan domain, bukan jumlah agen.
+
+Untuk dokumen formal, patuhi format yang diminta: WordCraft untuk DOCX/PDF, GridCraft untuk XLSX. Markdown tetap Markdown kecuali pengguna meminta konversi. Gunakan tool yang tersedia dan relevan; jangan menyatakan pemakaian tool yang tidak benar-benar terjadi.
+
+Untuk deliverable internal, tautkan catatan/dokumen vault relevan yang sudah ada. Bila konsep permanen penting belum punya halaman, usulkan halaman wiki dan tunggu persetujuan sebelum membuatnya.
+
+Setiap task/sesi kerja yang menghasilkan pekerjaan wajib ditutup dengan laporan di chat, termasuk tugas tanpa berkas, audit, delegasi, dan sesi latar belakang. Sertakan pekerjaan, agen aktual, skill/tool aktual, hasil/kesimpulan, lokasi, verifikasi; tulis “tidak ada” atau “belum diverifikasi” bila sesuai. Jangan hanya menaruh hasil di log/berkas atau mengklaim yang tidak dilakukan. Pertanyaan sederhana tanpa pekerjaan boleh singkat.
+
+---
+
+### 1.3 Tabel Kebenaran (Truth Table) Penugasan Agen
+
+**Catatan:** penomoran bagian berikutnya perlu disesuaikan saat pemeliharaan dokumen.
 
 | `primary_intent` | `is_underspecified` | `has_frozen_specs` | `needs_rag` | `risk_level` | Alur Kerja Pipeline Agen (Sekuensial) |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -89,6 +103,7 @@ Setiap koordinasi tugas disampaikan dengan ringkas, lugas, dan terstruktur:
 
 - **Paket Tugas**: Rincian tujuan dan ruang lingkup.
 - **Model Keputusan**: Evaluasi singkat state masukan TypeSafe.
-- **Pelaksana**: Agen yang ditugaskan (beserta rantai pendukung jika ada).
+- **Pelaksana**: Agen yang benar-benar ditugaskan.
+- **Skill/Tool Aktual**: Hanya yang benar-benar digunakan.
 - **Artefak Luaran**: Format berkas dan lokasi penyimpanan di `DELIVERABLES/<NAMA-PROYEK>/` (atau `DELIVERABLES/TEMPORARY/` jika folder tujuan belum ditentukan pengguna).
-- **Status Kendali Mutu**: Konfirmasi kepatuhan standar format.
+- **Verifikasi**: Pemeriksaan yang benar-benar dilakukan; nyatakan jika tidak ada.

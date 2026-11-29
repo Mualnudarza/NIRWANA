@@ -104,7 +104,7 @@ Ketika pengguna meminta penjelasan konsep, pembedaan arsitektur, fungsi alat, at
 2. Penjelasan wajib mengikuti 5 babak alur pedagogis JELAS:
    - **[J] Jelaskan Tujuan**: Orientasi pembuka yang ramah dan menegaskan solusi.
    - **[E] Eksplorasi Intuisi**: Analogi nyata konkret dari masalah yang familier sebelum istilah teknis.
-   - **[L] Lihat Struktur**: Dekomposisi visual (ASCII di chat, Mermaid di berkas vault).
+   - **[L] Lihat Struktur**: Dekomposisi visual (Mermaid Chart MCP di chat, Mermaid murni di berkas vault). ASCII hanya untuk pohon direktori.
    - **[A] Aplikasikan**: Kasus nyata, opsi implementasi, dan tabel skenario.
    - **[S] Selangkah Berikutnya**: Tindakan awal praktis yang dapat diverifikasi serta 2-3 pertanyaan pemandu.
 Rujukan konsep kanonikal: [[KERANGKA-JELAS]].
@@ -113,24 +113,25 @@ Rujukan konsep kanonikal: [[KERANGKA-JELAS]].
 
 ## 7. Format Wajib Catatan Eksekusi (Squad Execution Log)
 
-Setiap akhir respon dari eksekusi tugas oleh agen di Cowork wajib menyematkan footer berikut:
+Setiap task/sesi yang menghasilkan pekerjaan wajib ditutup dengan laporan di chat, bukan hanya log/berkas. Wajib untuk semua task nontrivial, termasuk audit, delegasi, pekerjaan tanpa berkas, dan sesi latar belakang. Cantumkan pekerjaan, agen aktual, skill/tool aktual, hasil/kesimpulan, lokasi, dan verifikasi; nyatakan “tidak ada” atau “belum diverifikasi” jika sesuai. Jangan mengklaim penggunaan yang tidak terjadi. Pertanyaan sederhana tanpa pekerjaan boleh singkat.
+
+Gunakan satu footer saja. Untuk task agen Cowork, judul footer dapat berupa **Squad Execution Log**; selain itu gunakan **Laporan Pelaksanaan**.
 
 ```markdown
 ---
-**Squad Execution Log:**
-- **Direktorat**: [Direktorat I / II / III / IV]
-- **Agent Pelaksana**: [NAMA-AGEN] ([Bidang Spesialisasi])
-- **Tugas**: [Ringkasan 1 kalimat pekerjaan yang diselesaikan]
-- **Skill Terkait**: [NAMA-SKILL] (jika ada)
-- **Lokasi Berkas**: [Path folder / Berkas yang dihasilkan atau diperbarui]
+**Laporan Pelaksanaan:**
+- **Pekerjaan**: [Apa yang dikerjakan]
+- **Agen/kontributor**: [Nama aktual atau tidak ada]
+- **Skill**: [Skill aktual atau tidak ada]
+- **Tool**: [Tool aktual atau tidak ada]
+- **Hasil/kesimpulan**: [Hasil utama]
+- **Verifikasi**: [Pemeriksaan aktual atau belum diverifikasi]
+- **Berkas**: [Path aktual atau tidak ada]
 ```
 
+dengan **Squad Execution Log** sebagai judul pengganti bila agen Cowork yang melaksanakan.
 ---
 
-## 8. Otomasi Scheduled Task Harian
+## 8. Otomasi Scheduled Task
 
-Vault dipelihara secara otomatis oleh task terjadwal `daily-vault-sync` yang berjalan setiap tengah malam (00:00 WIB) untuk:
-1. Memindai dan mengelompokkan *broken wikilinks* serta pelanggaran *Zero-Quote Policy* melalui triase 3-tingkat mode *report-only* (tanpa pembuatan berkas stub otomatis di `SECOND-BRAIN/WIKI/`).
-2. Memeriksa berkas yang belum diproses di `SECOND-BRAIN/INBOX/`.
-3. Memeriksa kebersihan *root* vault dari berkas liar.
-4. Memeriksa status repositori Git lokal dan mencatat riwayat pembaruan ke `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md`.
+Scheduler engine tersedia, tetapi tidak ada task aktif `daily-vault-sync` per pemeriksaan 2026-11-16. Skrip sinkronisasi dijalankan manual; gunakan `--dry-run` untuk simulasi karena mode normal dapat memindahkan berkas root dan menulis log.

@@ -77,7 +77,7 @@ Tabel berikut memetakan representasi jalur antara lingkungan Host Windows dengan
 | Directory Junction Drive C-E (Opsi A) | `CONFIGURED` | Diatur via `SCRIPTS/PASANG-JUNCTION-CLAUDE.bat` & `SCRIPTS/REMEDIASI-COMPACT-HOST.ps1` (verifikasi akhir di host via `MONITOR-SISTEM.ps1`) |
 | Bash Tool (`mcp__workspace__bash`) | `FUNCTIONAL` | Uji eksekusi perintah shell Linux berhasil |
 | Python VM Runtime | `FUNCTIONAL` | Python 3.10 merespon eksekusi skrip stdlib |
-| Scheduled Task Engine | `FUNCTIONAL` | Terdaftar 1 tugas aktif `daily-vault-sync` |
+| Scheduled Task Engine | `AVAILABLE` | Tidak ada task terjadwal aktif pada pemeriksaan 2026-11-16 |
 | File Deletion Protocol | `VERIFIED` | Izin hapus berkas connected folder disetujui |
 | GridCraft Spreadsheet Engine | `VERIFIED` | Evaluasi 500+ formula native, round-trip fidelity ok, remote GUI TCP 7979 |
 | WordCraft Document Engine | `VERIFIED` | Reimplementasi Word Rust native, ekspor DOCX/PDF, tracked changes, remote GUI TCP 7981 |

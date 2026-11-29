@@ -87,7 +87,7 @@ flowchart TD
     GateAudit -->|"Q_total < 0.85 atau Ada Tabrakan/Deadlock"| Fix["Refinement Loop: Perbaiki Koordinat / Logika Gateway"]
     Fix --> Step3
     
-    GateAudit -->|"Q_total >= 0.85 & Valid Geometri"| Preview["[6] Presentasi Preview Swimlane ASCII di Chat Cowork"]
+    GateAudit -->|"Q_total >= 0.85 & Valid Geometri"| Preview["[6] Presentasi Preview Diagram di Chat Cowork"]
     
     Preview --> Approve{"Persetujuan Pengguna?"}
     Approve -->|"Revisi Alur"| Step2
@@ -105,7 +105,7 @@ flowchart TD
 | 3. Desain Notasi, Sub-Process, & Anti-Deadlock | I | C | R | C |
 | 4. Konstruksi XML & Tata Letak Bebas Tabrakan | I | I | R | I |
 | 5. Pengujian Gerbang Mutu BEF4LLM & Geometri | A | I | C | R |
-| 6. Penyajian Preview Swimlane ASCII di Chat | I | I | R | I |
+| 6. Penyajian Preview Diagram di Chat (Mermaid Chart MCP jika kompatibel) | I | I | R | I |
 | 7. Rilis Artefak Resmi ke Deliverables | A | I | R | C |
 
 *Keterangan: R = Responsible (Pelaksana), A = Accountable (Penanggung Jawab Tunggal), C = Consulted (Konsultasi), I = Informed (Penerima Laporan).*

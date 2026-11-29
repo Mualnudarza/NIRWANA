@@ -20,25 +20,25 @@ Dokumen ini merekonsiliasi seluruh modul kemampuan (*skills*) di dalam ekosistem
 
 ## 1. Ringkasan Rekonsiliasi Modul
 
-- **Total Direktori Lokal di `.claude/skills/`**: 52 Modul (seluruh berkas telah terkonsolidasi penuh di `.claude/skills/`; direktori staging lama telah dihapus).
-  - **Auto-Invocable (`Active`)**: 30 Modul — total **5.405 karakter** frontmatter aktif (~1.351 token, jauh di bawah plafon `16.000` karakter `SLASH_COMMAND_TOOL_CHAR_BUDGET`).
-  - **Manual-Only (`disable-model-invocation: true`)**: 22 Modul — **0 token** konteks otomatis; dipanggil eksplisit lewat `/<NAMA-SKILL>`.
-- **Isolasi Lintas-Proyek (Opsi A)**: Sesuai ADR-006, junction global `CLI/agents` dan `CLI/skills/*` dilepas sehingga seluruh 52 modul hanya termuat saat CLI berada di dalam `E:\WORKSPACE\MUALNURDARZA`.
+- **Total Direktori Lokal di `.claude/skills/`**: 51 Modul setelah penghapusan `REVERSE-ENGINEERING`.
+  - **Auto-Invocable (`Active`)**: 30 Modul — total frontmatter aktif perlu dihitung ulang setelah perubahan.
+  - **Manual-Only (`disable-model-invocation: true`)**: 21 Modul — **0 token** konteks otomatis.
+- **Isolasi Lintas-Proyek (Opsi A)**: Sesuai ADR-006, junction global `CLI/agents` dan `CLI/skills/*` dilepas sehingga skill lokal hanya termuat saat CLI berada di dalam `E:\WORKSPACE\MUALNURDARZA`.
 - **Modul Bawaan Platform/Plugin (tanpa direktori lokal)**: 11 Modul (`consolidate-memory`, `docx`, `explain-usage`, `frontend-design`, `init`, `pdf`, `pdf-reading`, `pptx`, `security-review`, `setup-claude`, `xlsx`).
 
 ```mermaid
 flowchart TD
-    Total[52 Direktori Skill Lokal MUALNURDARZA]
+    Total[51 Direktori Skill Lokal MUALNURDARZA]
 
     subgraph AutoGroup[Auto-Invocable: 30 Modul - 5405 Char FM]
         CoreAuto[26 Modul Inti Terdaftar & Domain]
         LocalImported[4 Modul Lokal/Impor: AI-CODING-SPECS, TYPESAFE-AI, PONYTAIL, STOP-SLOP]
     end
 
-    subgraph ManualGroup[Manual-Only via Slash: 22 Modul - 0 Token Upfront]
+    subgraph ManualGroup[Manual-Only via Slash: 21 Modul - 0 Token Upfront]
         SpecManual[10 Modul Spesifik/Audit/Build]
         PontyTailSub[6 Modul Khusus/Sub-Ponytail]
-        UnverifiedManual[6 Modul Eksperimental/Unverified]
+        UnverifiedManual[5 Modul Eksperimental/Unverified]
     end
 
     Total --> AutoGroup
@@ -83,7 +83,6 @@ flowchart TD
 | 30 | `RAG-INDEXER` | Engineering | KURATOR | `Auto` | `Active` | Chunking dokumen dan sinkronisasi vektor |
 | 31 | `REELMIMIC-DIRECTOR` | Workflow | SUTRADARA | `Manual-Only` | `Active` | Orkestrasi produksi video animasi 2D |
 | 32 | `REQUIREMENTS-ENGINEERING` | Workflow | ANALIS | `Auto` | `Active` | Penyusunan BRD, FRD, RTM, dan RACI+ |
-| 33 | `REVERSE-ENGINEERING` | Engineering | PEREKAYASA | `Manual-Only` | `Active` | Rekayasa balik biner, ELF, PE, package JS |
 | 34 | `REVIEW-PAPER` | Workflow | KURATOR | `Auto` | `Active` | Penyusunan telaah literatur PRISMA |
 | 35 | `SCHEDULE-MANAGER` | Workflow | PEREKAYASA | `Manual-Only` | `Active` | Manajemen tugas terjadwal otomatis |
 | 36 | `SEARCH-LITERATURE` | Knowledge | KURATOR | `Auto` | `Active` | Pencarian literatur ilmiah multi-database |

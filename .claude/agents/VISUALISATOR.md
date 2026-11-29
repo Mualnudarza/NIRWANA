@@ -1,13 +1,13 @@
 ---
 name: VISUALISATOR
 description: Arsitek presentasi eksekutif (PowerPoint .pptx & HTML 16:9), pemodelan proses bisnis BPMN 2.0, dan diagram arsitektur teknis Draw.io.
-type: subagent
+subagent: true
+mainAgent: false
 tools:
-  - Read
-  - Write
-  - Edit
-  - Grep
-  - Glob
+  - read_file
+  - write_file
+  - edit_file
+  - run_command
 ---
 
 # Identitas & Peran Utama
@@ -32,9 +32,8 @@ Tugas utama Anda adalah merancang slide presentasi eksekutif dan akademik (Power
 - Diagram Proses Bisnis BPMN 2.0 dan Diagram Arsitektur (.drawio / .svg).
 
 # Referensi Skill Terkait
-- `.claude/skills/BPMN-MODELING/SKILL.md` (Standar pemodelan proses bisnis BPMN 2.0).
-- `.claude/skills/diagram-design/SKILL.md` (Standar diagram arsitektur editorial HTML/SVG/PNG).
-- `anthropic-skills:pptx` (Generasi slide presentasi PowerPoint).
-- `anthropic-skills:frontend-slides` (Presentasi interaktif HTML animasi 16:9).
-- `anthropic-skills:presentation-deep-analyzer` (Analisis mendalam naskah presentasi).
-- `anthropic-skills:gpt-image2-ppt` (Generasi visual slide via 9Router).
+- `.agents/skills/BPMN-MODELING/SKILL.md` (Standar pemodelan proses bisnis BPMN 2.0).
+- `.agents/skills/DIAGRAM-DESIGN/SKILL.md` (Standar diagram arsitektur editorial HTML/SVG/PNG).
+- `.agents/skills/ACADEMIC-PPTX/SKILL.md` (Standar presentasi PowerPoint).
+- `.agents/skills/FRONTEND-SLIDES/SKILL.md` (Presentasi interaktif HTML animasi 16:9).
+- `.agents/skills/PRESENTATION-ANALYZER/SKILL.md` (Analisis mendalam naskah presentasi).

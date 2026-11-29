@@ -18,31 +18,16 @@ Dokumen ini mendata seluruh skrip otomasi deterministik, tugas terjadwal (*sched
 
 ---
 
-## 1. Katalog Tugas Terjadwal Aktif
+## 1. Status Scheduler dan Skrip Pemeliharaan
 
-```mermaid
-flowchart TD
-    Scheduler[Claude Scheduled Task Engine] -- "Cron: 0 0 * * * (00:00 WIB)" --> Trigger[Trigger Eksekusi Harian]
-    Trigger --> Script[SCRIPTS/SINKRONISASI-VAULT-HARIAN.py]
-    
-    Script --> Q[1. Auto-Quarantine Berkas Liar Root]
-    Script --> W[2. Pemindaian Broken Wikilinks & Zero-Quote]
-    Script --> S[3. Triase Tautan Rusak 3-Tingkat Report-Only]
-    Script --> G[4. Pemeriksaan Status Repositori Git]
-    Script --> L[5. Penulisan Log ke SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md]
-```
+Scheduler engine tetap tersedia. Pemeriksaan pada 2026-11-16 menemukan **tidak ada task terjadwal aktif**; `daily-vault-sync` di bawah ini adalah prosedur skrip manual, bukan jadwal yang sedang berjalan.
 
-### 1.1 Spesifikasi Tugas: `daily-vault-sync` (Target: `daily-vault-maintenance`)
-- **Task ID**: `daily-vault-sync`
-- **Tujuan**: Pemeliharaan berkala kebersihan root vault, audit broken wikilinks & Zero-Quote Policy mode report-only 3-tingkat, sweep INBOX, dan penulisan status kesehatan sistem.
-- **Pemicu (Trigger)**: Terjadwal setiap hari pukul 00:00 WIB (`cronExpression: 0 0 * * *`).
-- **Skrip Entrypoint**: `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` (mendukung flag `--dry-run`)
-- **Pelaksana Teknis**: Agen `KURATOR` didukung `PEREKAYASA`.
-- **Cakupan Pembacaan (Read Scope)**: `CLAUDE.md`, `SECOND-BRAIN/`, `WORKFLOWS/`, `TEMPLATES/`, `DELIVERABLES/`, `ARCHITECTURE/`.
-- **Cakupan Pengubahan (Write Scope)**:
-  - Pemindahan berkas `.md` liar di root ke `SECOND-BRAIN/INBOX/`.
-  - Penulisan berkas log harian di `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md` (mode report-only; dilarang membuat berkas stub otomatis di `SECOND-BRAIN/WIKI/`).
-- **Karakteristik Idempoten**: Dijalankan berulang kali pada hari yang sama tidak menimbulkan duplikasi stub, duplikasi file, ataupun kerusakan berkas.
+### 1.1 Prosedur Skrip: `SINKRONISASI-VAULT-HARIAN.py`
+- **Entrypoint**: `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` (mendukung `--dry-run`).
+- **Tujuan**: Audit broken wikilinks/Zero-Quote, sweep INBOX, status Git, dan laporan.
+- **Cakupan pembacaan**: `CLAUDE.md`, `SECOND-BRAIN/`, `WORKFLOWS/`, `TEMPLATES/`, `DELIVERABLES/`, `ARCHITECTURE/`.
+- **Cakupan perubahan saat mode normal**: dapat memindahkan berkas `.md` liar dari root ke `SECOND-BRAIN/INBOX/` dan menulis log `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md`.
+- **Pengamanan**: gunakan `--dry-run` untuk simulasi; jangan anggap skrip berjalan otomatis atau report-only tanpa memeriksa implementasi dan argumen aktual.
 
 ---
 
@@ -64,7 +49,7 @@ Setiap otomasi yang memodifikasi sistem berkas wajib menerapkan lapisan pengaman
 6. **No Secrets Logging**:
    Log hanya mencatat ringkasan jumlah berkas dan nama tautan dalam teks berformat backtick tanpa menyimpan kredensial, isi dokumen sensitif, atau tautan hantu berformat kurung siku ganda.
 7. **Context Anti-Regression Guardrails**:
-   Skrip memeriksa ukuran `CLAUDE.md` (`<= 10.240 B`), kebersihan `.mcp.json` (bebas UTF-8 BOM dan bebas `rea`), status `ENABLE_TOOL_SEARCH=true`, anggaran frontmatter skill aktif (`<= 12.000` char), serta isolasi direktori skill induk (`0` modul liar) pada setiap siklus harian.
+   Saat dijalankan, skrip memeriksa ukuran `CLAUDE.md` (`<= 10.240 B`), kebersihan `.mcp.json` (bebas UTF-8 BOM dan bebas `rea`), status `ENABLE_TOOL_SEARCH=true`, anggaran frontmatter skill aktif (`<= 12.000` char), serta isolasi direktori skill induk (`0` modul liar). Pemeriksaan ini bukan task terjadwal.
 
 ---
 

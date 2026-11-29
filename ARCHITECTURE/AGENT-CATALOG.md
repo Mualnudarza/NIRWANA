@@ -102,7 +102,7 @@ Untuk tugas komputasi intensif dan pencarian paralel, sistem memanfaatkan subage
    - Kriteria Keberterimaan (Acceptance Criteria terukur)
    - Kebutuhan Izin dan Alat (Tools & Permission Level)
 3. **Format Catatan Eksekusi**:
-   Setiap tindakan deliverable wajib diakhiri dengan blok Squad Execution Log standar.
+   Setiap tugas nontrivial wajib diakhiri laporan berbasis fakta tentang kontributor aktual, skill/tool yang benar-benar dipakai, hasil, lokasi, dan verifikasi. Tugas agen Cowork yang dipicu eksplisit memakai Squad Execution Log sebagaimana didefinisikan di `CLAUDE.md`.
 
 ---
 

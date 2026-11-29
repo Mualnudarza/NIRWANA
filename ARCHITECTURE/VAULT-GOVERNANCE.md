@@ -83,7 +83,7 @@ Dilarang keras menyematkan karakter emoji atau emoticon apa pun dalam seluruh re
 ## 3. Standar Representasi Visual
 
 1. **Respon Obrolan Claude Desktop Cowork**:
-   Menggunakan diagram teks ASCII terstruktur agar langsung terbaca tanpa bergantung pada engine rendering blok kode visual.
+   Gunakan Mermaid Chart MCP untuk visualisasi proses/alur; jangan gunakan diagram ASCII. ASCII hanya untuk pohon direktori. Jika MCP tidak tersedia, jelaskan dengan teks atau tabel.
 2. **Dokumen Resmi Vault (WIKI, WORKFLOWS, ARCHITECTURE, DELIVERABLES)**:
    Menggunakan blok sintaks **Mermaid murni** agar otomatis dirender grafis oleh Obsidian dan penampil dokumen Markdown.
 3. **Pohon Direktori**:

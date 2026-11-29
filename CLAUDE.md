@@ -49,19 +49,28 @@ flowchart TD
 2. **Larangan Folder Spekulatif**: Dilarang membuat subfolder baru di `DELIVERABLES/` secara sepihak atau meletakkan berkas di root vault / root `DELIVERABLES/`.
 3. **Promosi Terarah**: Berkas di `TEMPORARY/` tidak membutuhkan `README.md` dan dilarang didaftarkan ke [[DIREKTORI-DELIVERABLES]] sampai pengguna memerintahkan promosi. Rujukan: [[PROTOKOL-ROUTING-TASK]].
 
-## 5. Protokol Agen Cowork & Squad Execution Log
+## 5. Delegasi & Pelaporan Pelaksanaan
 
-Pemicu eksplisit agen: `Gunakan agen [NAMA-AGEN]`, `Bertindaklah sebagai [NAMA-AGEN]`, atau `@[NAMA-AGEN] [instruksi]`. Agen wajib membaca `.claude/agents/[NAMA-AGEN].md` dan menutup setiap respon tugas agen di Cowork dengan footer berikut:
+1. Untuk pekerjaan besar, rangkum tujuan, cakupan, dan hasil yang diharapkan lalu minta konfirmasi sebelum mulai; klarifikasi hanya pilihan yang berdampak pada hasil.
+2. Delegasikan pekerjaan multi-domain, audit luas/banyak berkas, atau bagian independen yang dapat berjalan paralel. Tugas sederhana atau satu-domain dikerjakan langsung; jangan membuat delegasi serial tanpa manfaat.
+3. **Setiap task atau sesi kerja yang menghasilkan pekerjaan wajib ditutup dengan laporan di chat**—termasuk sesi tanpa berkas, tugas delegasi, audit, dan sesi latar belakang. Jangan berhenti pada jawaban inti atau mengandalkan log di berkas. Cantumkan ringkasan pekerjaan, agen/kontributor yang benar-benar terlibat (atau “tidak ada”), skill dan tool yang benar-benar digunakan (atau “tidak ada”), hasil/kesimpulan, lokasi berkas (atau “tidak ada”), serta verifikasi (atau “belum diverifikasi”). Jangan mengklaim penggunaan yang tidak terjadi. Pertanyaan sederhana tanpa pekerjaan tetap boleh dijawab singkat.
+4. Baca `.claude/agents/[NAMA-AGEN].md` untuk agen vault yang terlibat, lalu tutup laporan task dengan format:
 
 ```markdown
 ---
-**Squad Execution Log:**
-- **Direktorat**: [Direktorat I / II / III / IV]
-- **Agent Pelaksana**: [NAMA-AGEN] ([Bidang Spesialisasi])
-- **Tugas**: [Ringkasan 1 kalimat pekerjaan yang diselesaikan]
-- **Skill Terkait**: [NAMA-SKILL] (jika ada)
-- **Lokasi Berkas**: [Path folder / Berkas yang dihasilkan]
+**Laporan Pelaksanaan:**
+- **Pekerjaan**: [Apa yang dikerjakan]
+- **Agen/kontributor**: [Nama aktual atau tidak ada]
+- **Skill**: [Skill aktual atau tidak ada]
+- **Tool**: [Tool aktual atau tidak ada]
+- **Hasil/kesimpulan**: [Hasil utama]
+- **Verifikasi**: [Pemeriksaan aktual atau belum diverifikasi]
+- **Berkas**: [Path aktual atau tidak ada]
 ```
+
+Untuk tugas eksplisit oleh agen Cowork, gunakan judul **Squad Execution Log** dengan field yang sama. Jangan menggandakan dua footer.
+
+4. Untuk tugas eksplisit oleh agen Cowork, gunakan judul **Squad Execution Log** pada footer yang sama; sertakan direktorate dan nama agen aktual. Jangan menggandakan footer.
 
 ## 6. Gerbang Spesifikasi Sistem (The 4 Files Framework Gate)
 
@@ -76,13 +85,13 @@ Setiap inisiasi atau penambahan fitur perangkat lunak **DILARANG MENULIS KODE IM
 Saat pengguna menanyakan konsep, arsitektur, perbedaan metodologi, atau fungsi alat (*"apa fungsi..."*, *"jelaskan..."*, *"bagaimana cara kerja..."*, *"mengapa..."*, *"bedakan..."*):
 
 1. **Override Total**: Mode ringkas, *ultra-terse*, telegrafis, dan caveman **DILARANG DIGUNAKAN (SUSPENDED)** otomatis tanpa perlu menyebut nama agen.
-2. **Alur 5 Babak JELAS**: Sajikan lengkap dengan 5 subjudul wajib: `1. Hakikat & Masalah yang Diselesaikan` (analogi konkret), `2. Arsitektur & Model Mental Sistem` (ASCII di chat / Mermaid di vault), `3. Penerapan Praktis pada Kasus Nyata` (opsi & tabel skenario), `4. Langkah Awal yang Dapat Dijalankan` (1-2 perintah verifikasi), dan `5. Penentuan Arah Selanjutnya` (2-3 pertanyaan pemandu). Rujukan: [[KERANGKA-JELAS]].
+2. **Alur 5 Babak JELAS**: Sajikan lengkap dengan 5 subjudul wajib: `1. Hakikat & Masalah yang Diselesaikan` (analogi konkret), `2. Arsitektur & Model Mental Sistem` (Mermaid Chart MCP di chat / Mermaid murni di vault), `3. Penerapan Praktis pada Kasus Nyata` (opsi & tabel skenario), `4. Langkah Awal yang Dapat Dijalankan` (1-2 perintah verifikasi), dan `5. Penentuan Arah Selanjutnya` (2-3 pertanyaan pemandu). Rujukan: [[KERANGKA-JELAS]].
 
 ## 8. Tata Kelola Sistem, Biner Lokal (ADR-003), & MCP
 
 1. **Komunikasi & Format Default Luaran (Markdown-First)**: Bahasa santai-bersahabat di chat; formal membumi bebas sintaks wikilink mentah di deliverable resmi. Seluruh dokumen luaran **wajib dibuat dalam format Markdown (`.md`) saja** secara default; konversi atau pembuatan `.docx` **dilarang dilakukan** kecuali pengguna memerintahkan secara eksplisit untuk membuat `.docx` (karena proses kompilasi `.docx` lambat). Jika `.docx`/biner diminta eksplisit, pastikan bebas sintaks wikilink mentah.
 2. **Isolasi Biner & Web Apps**: Kode web apps disimpan di luar vault; biner di `TOOLS/` dan isi `DELIVERABLES/` diabaikan Git (biner dipulihkan via `SCRIPTS/PASANG-*.py`).
-3. **MCP & Pemeliharaan**: Spreadsheet oleh `ANALIS`/`PENYUSUN` memakai `gridcraft`/`gridcraft-live` (7979); Word/PDF oleh `PENYUSUN` memakai `wordcraft`/`wordcraft-live` (7981); task `daily-vault-sync` menulis `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md`. Rujukan: [[ARSITEKTUR-SISTEM]] dan [[TATA-KELOLA-SISTEM]].
+3. **MCP & Pemeliharaan**: Spreadsheet oleh `ANALIS`/`PENYUSUN` memakai `gridcraft`/`gridcraft-live` (7979); Word/PDF oleh `PENYUSUN` memakai `wordcraft`/`wordcraft-live` (7981). Skrip sinkronisasi vault dijalankan manual; scheduler engine tetap tersedia tetapi tidak ada task aktif per pemeriksaan 2026-11-16. Rujukan: [[ARSITEKTUR-SISTEM]] dan [[TATA-KELOLA-SISTEM]].
 
 ## 9. Aturan Anti-Bias LLM (Dual Framework Karpathy)
 

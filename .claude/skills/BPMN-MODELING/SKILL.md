@@ -46,7 +46,7 @@ Modul ini memandu agen VISUALISATOR (Direktorat IV) dalam memproduksi diagram pr
     Uji Geometri Nol Tabrakan & Uji Simulasi Token Dinamis Zero-Stoppage (Q_prag),
     serta Ketertelusuran Semantik RACI (Q_sem).
 
-[6] Sajikan Preview Swimlane ASCII di Chat Cowork
+[6] Sajikan Preview Diagram di Chat Cowork
     Tampilkan diagram swimlane teks ASCII di jendela obrolan untuk verifikasi visual pengguna
     sebelum berkas fisik ditulis ke penyimpanan.
 
@@ -310,4 +310,4 @@ DELIVERABLES/<NAMA-PROYEK>/<NAMA-PROSES>.bpmn
 - **Format Penamaan**: Huruf kapital (UPPERCASE) 1 hingga 4 kata dipisahkan tanda hubung tunggal (`-`), ekstensi `.bpmn`.
 - **Default Staging Transit**: Jika pengguna tidak menyebutkan folder target spesifik saat penugasan, seluruh artefak wajib disimpan di wadah transit: `DELIVERABLES/TEMPORARY/<NAMA-PROSES>.bpmn` sesuai [[PROTOKOL-ROUTING-TASK]].
 - **Draf Pengujian**: Diletakkan di `SECOND-BRAIN/INBOX/<NAMA-PROSES>-DRAFT.bpmn`.
-- **Pratinjau Percakapan**: Sebelum ditulis permanen, diagram swimlane berbasis karakter teks ASCII wajib ditampilkan di obrolan chat Cowork.
+- **Pratinjau Percakapan**: Sebelum ditulis permanen, tampilkan pratinjau visual menggunakan Mermaid Chart MCP bila diagram BPMN-nya kompatibel; jika tidak, gunakan gambar/artefak yang didukung atau jelaskan keterbatasannya. Jangan gunakan diagram ASCII untuk proses.

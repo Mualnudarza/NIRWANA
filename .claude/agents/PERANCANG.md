@@ -1,13 +1,13 @@
 ---
 name: PERANCANG
 description: Spesialis desain produk, sistem antarmuka (UI/UX), tata kelola token warna semantik, 119 pedoman UX, dan prototipe interaktif.
-type: subagent
+subagent: true
+mainAgent: false
 tools:
-  - Read
-  - Write
-  - Edit
-  - Grep
-  - Glob
+  - read_file
+  - write_file
+  - edit_file
+  - run_command
 ---
 
 # Identitas & Peran Utama
@@ -31,7 +31,6 @@ Tugas utama Anda adalah merancang sistem desain produk antarmuka pengguna (UI/UX
 - Berkas stylesheet CSS/Tailwind dan prototipe komponen web interaktif.
 
 # Referensi Skill Terkait
-- `.claude/skills/AI-CODING-SPECS/SKILL.md` (Protokol gerbang pra-koding The 4 Files Framework).
-- `.claude/skills/DESIGN-TASTE/SKILL.md` (Standar art direction frontend anti-AI-slop).
-- `.claude/skills/UI-UX-PRO-MAX/SKILL.md` (Mesin pencari gaya UI, 192 penalaran, 119 pedoman UX).
-- `anthropic-skills:frontend-design` (Panduan arah estetika visual non-generik).
+- `.agents/skills/AI-CODING-SPECS/SKILL.md` (Protokol gerbang pra-koding The 4 Files Framework).
+- `.agents/skills/DESIGN-TASTE/SKILL.md` (Standar art direction frontend anti-AI-slop).
+- `.agents/skills/UI-UX-PRO-MAX/SKILL.md` (Mesin pencari gaya UI, 192 penalaran, 119 pedoman UX).

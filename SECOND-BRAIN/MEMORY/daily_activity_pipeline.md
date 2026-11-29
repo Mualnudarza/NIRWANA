@@ -1,6 +1,6 @@
 ---
 name: daily_activity_pipeline
-description: Pipeline pemeliharaan harian vault daily-vault-sync pukul 00:00 WIB berbasis report-only dengan log SYNC-YYYYMMDD.md
+description: Prosedur manual sinkronisasi vault berbasis report-only dengan log SYNC-YYYYMMDD.md; scheduler daily-vault-sync saat ini tidak aktif.
 metadata:
   node_type: memory
   type: project
@@ -12,12 +12,11 @@ Alur staging dan pemeliharaan harian di vault `MUALNURDARZA`:
 1. **Staging Harian & Deliverable**:
    - Draf catatan mentah dan ide cepat masuk ke `SECOND-BRAIN/INBOX/`.
    - Artefak deliverable tanpa folder tujuan spesifik disimpan ke `DELIVERABLES/TEMPORARY/`.
-2. **Task Terjadwal `daily-vault-sync` (Setiap Hari pukul 00:00 WIB, `0 0 * * *`)**:
-   - Menjalankan `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` dalam mode **report-only** (tanpa mutasi destruktif, tanpa auto-stub ke `SECOND-BRAIN/WIKI/`, dan tanpa pemindahan paksa file root).
-   - Mendukung mode `--dry-run` untuk verifikasi tanpa penulisan disk.
-   - Mengabaikan fenced code blocks saat memindai wikilink, memfilter placeholder template, dan menerapkan klasifikasi triage 3 tingkat (*broken links*, *empty nodes*, *zero-quote violations*).
-   - Memeriksa antrean `SECOND-BRAIN/INBOX/`, file liar di root, kepatuhan Zero-Emoji, dan status Git.
-   - Menyimpan laporan ringkas berformat `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md`.
+2. **Prosedur Sinkronisasi Manual**:
+   - Scheduler engine tetap tersedia, tetapi `daily-vault-sync` tidak aktif per 2026-11-16 (daftar scheduler kosong saat diaudit).
+   - Skrip `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` mendukung `--dry-run`; eksekusi normal dapat memindahkan berkas Markdown liar dari root dan menulis log, jadi tinjau cakupan sebelum menjalankan.
+   - Audit wikilink mengecualikan fenced code blocks, memfilter placeholder template, dan menerapkan triage 3 tingkat.
+   - Tindak lanjuti log `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md` secara manual; jangan mengasumsikan task berjalan otomatis.
 
-**Why:** Mencegah pencemaran `SECOND-BRAIN/WIKI/` oleh auto-stub liar dan mencegah pemindahan file secara diam-diam saat cron berjalan otomatis.
-**How to apply:** Tindak lanjuti temuan pada `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md` melalui kurasi `KURATOR` atau promosi eksplisit oleh pengguna.
+**Why:** Mencegah klaim jadwal yang usang dan mutasi berkas tanpa task aktif.
+**How to apply:** Jalankan sinkronisasi manual hanya saat diminta; gunakan `--dry-run` untuk pemeriksaan non-mutatif.

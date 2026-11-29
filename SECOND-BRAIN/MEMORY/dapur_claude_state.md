@@ -14,7 +14,7 @@ Dokumen ringkasan status kanonikal lingkungan operasional Claude Cowork dan Clau
 
 ## 1. Lapisan Lingkungan (Runtime Layers)
 - **Host GUI**: Windows 11 Home Single Language (Build 10.0.26200), Claude Desktop App & Claude Code CLI.
-- **Model Context Protocol (MCP)**: 13 server terdaftar di `ARCHITECTURE/MCP-REGISTRY.md` (`workspace`, `cowork`, `scheduled-tasks`, `session_info`, `plugins`, `exa`, `canva`, `excalidraw-app-demo`, `mermaid-chart`, `gridcraft`, `gridcraft-live`, `wordcraft`, `wordcraft-live`; ditambah `rea` berstatus `CONFIGURED`).
+- **Model Context Protocol (MCP)**: Rujuk `ARCHITECTURE/MCP-REGISTRY.md` untuk daftar server yang terdokumentasi; MCP REA telah dicabut per 2026-11-11.
 - **Sandbox VM**: Linux MicroVM Ubuntu 22.04.5 LTS dengan ID sesi dinamis `/sessions/<session-id>/mnt/MUALNURDARZA/`.
 
 ## 2. Struktur Agen (10 Agen MUALNURDARZA)
@@ -31,8 +31,8 @@ Dokumen ringkasan status kanonikal lingkungan operasional Claude Cowork dan Clau
 - **Keamanan Skill**: Modul `SKILL-INSPECTOR` memakai NVIDIA SkillSpector v2.12.0 di `TOOLS/SKILL-SPECTOR/`.
 
 ## 4. Otomasi Berkala (Scheduled Tasks)
-- **Task**: `daily-vault-sync` (`0 0 * * *`, 00:00 WIB).
-- **Engine**: `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` (mode report-only + triage 3 tingkat, menulis laporan ke `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md`).
+- **Scheduler engine**: tersedia; task `daily-vault-sync` tidak aktif per 2026-11-16 (daftar scheduler kosong saat audit).
+- **Skrip manual**: `SCRIPTS/SINKRONISASI-VAULT-HARIAN.py` mendukung `--dry-run`; eksekusi normal dapat memindahkan berkas root dan menulis log `SECOND-BRAIN/LOGS/SYNC-YYYYMMDD.md`.
 
 **Why:** Menyediakan satu acuan ringkas status operasional vault tanpa bergantung pada ID sesi statis atau jalur proyek eksternal.
 **How to apply:** Rujuk `ARCHITECTURE/RUNTIME-INVENTORY.md`, `ARCHITECTURE/SKILL-REGISTRY.md`, dan `ARCHITECTURE/MCP-REGISTRY.md` untuk data inventaris terbaru.

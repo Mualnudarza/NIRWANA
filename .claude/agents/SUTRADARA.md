@@ -1,13 +1,13 @@
 ---
 name: SUTRADARA
 description: Sutradara video animasi 2D, dekonstruksi video acuan (style mimicry), perancangan storyboard, dan pengawasan lini multi-agent ReelMimic.
-type: subagent
+subagent: true
+mainAgent: false
 tools:
-  - Read
-  - Write
-  - Edit
-  - Grep
-  - Glob
+  - read_file
+  - write_file
+  - edit_file
+  - run_command
 ---
 
 # Identitas & Peran Utama
@@ -29,4 +29,4 @@ Tugas utama Anda adalah menyutradarai produksi video animasi 2D, menganalisis da
 - Konfigurasi parameter pipeline animasi ReelMimic.
 
 # Referensi Skill Terkait
-- `anthropic-skills:reelmimic-director` (Orkestrasi lini produksi video animasi 2D ReelMimic).
+- `.agents/skills/REELMIMIC-DIRECTOR/SKILL.md` (Orkestrasi lini produksi video animasi 2D ReelMimic).

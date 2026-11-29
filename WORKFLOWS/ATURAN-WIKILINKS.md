@@ -21,7 +21,10 @@ Tautan internal berformat kurung siku ganda dilarang keras dibungkus dengan tand
 ### 1.3 Larangan Halaman Wiki untuk Skill Agen
 Modul skill lokal (`.claude/skills/`) dan skill global berstatus murni sebagai fungsi eksekusi sistem. Dilarang membuat halaman wiki di `SECOND-BRAIN/WIKI/` untuk merepresentasikan nama skill guna mencegah polusi graf relasi pengetahuan Obsidian.
 
-### 1.4 Larangan Karakter Emoticon
+### 1.4 Wikilink pada Deliverable Internal
+Pada deliverable internal berformat Markdown, tautkan catatan atau dokumen vault relevan yang sudah ada. Untuk konsep permanen penting tanpa halaman, ajukan usulan halaman wiki dan tunggu persetujuan pengguna sebelum membuatnya. Jangan menambahkan wikilink mentah ke dokumen biner/resmi yang melarang sintaks tersebut; gunakan rujukan judul/path biasa.
+
+### 1.5 Larangan Karakter Emoticon
 Dilarang menyematkan karakter emoji atau emoticon apa pun dalam nama berkas, metadata YAML frontmatter, maupun teks isi catatan.
 
 ---
